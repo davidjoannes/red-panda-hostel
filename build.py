@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219p'
+VER = '20261219q'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -132,7 +132,7 @@ FOOTER = f'''<footer class="site-footer">
 <a href="reviews.html">{t("Reviews", "รีวิว")}</a><br>
 <a href="gallery.html">{t("Photos", "รูปภาพ")}</a><br>
 <a href="location.html">{t("Location", "ที่ตั้ง")}</a><br>
-<a href="https://thefusion.center/redpanda" target="_blank" rel="noopener">{t("Red Panda Café at the Fusion Center", "เรดแพนด้าคาเฟ่ ที่ฟิวชั่นเซ็นเตอร์")}</a>
+<a href="https://redpanda.business" target="_blank" rel="noopener">{t("Red Panda Café at the Fusion Center", "เรดแพนด้าคาเฟ่ ที่ฟิวชั่นเซ็นเตอร์")}</a>
 </div>
 </div>
 <p class="copy">© 2026 Fusion Global Co., Ltd. · {t("Red Panda Hostel &amp; Café, Chiang Mai", "เรดแพนด้า โฮสเทลแอนด์คาเฟ่ เชียงใหม่")}</p>
@@ -410,7 +410,7 @@ def home():
 <p class="eyebrow ink">{t("Our other location", "อีกหนึ่งสาขา")}</p>
 <h2 class="h-lg" style="font-size:clamp(26px,3vw,40px)">{t("Red Panda Café at the Fusion Center", "เรดแพนด้าคาเฟ่ ที่ฟิวชั่นเซ็นเตอร์")}</h2>
 <p class="muted" style="margin:14px 0 0;font-size:17px">{t("Our award-winning burger café across from Chiang Mai University, with co-working rooms and a free game room.", "คาเฟ่เบอร์เกอร์รางวัล ตรงข้ามมหาวิทยาลัยเชียงใหม่ มีห้องทำงานและห้องเกมฟรี")}</p>
-<div class="row"><a href="https://thefusion.center/redpanda" class="btn btn-dark" target="_blank" rel="noopener">{t("Visit thefusion.center", "ไปที่ thefusion.center")}</a></div>
+<div class="row" style="gap:12px;flex-wrap:wrap"><a href="https://redpanda.business" class="btn btn-dark" target="_blank" rel="noopener">{t("Visit redpanda.business", "ไปที่ redpanda.business", "访问 redpanda.business")}</a><a href="https://thefusion.center" class="btn btn-outline" target="_blank" rel="noopener">{t("The Fusion Center", "ฟิวชั่นเซ็นเตอร์", "Fusion Center")}</a></div>
 </div></div></div>
 </section>'''
     return page('index', 'Red Panda Hostel &amp; Café · Chiang Mai', 'Boutique hostel and café in Chiang Mai: curtained bunks, a female-only floor, free breakfast, and 4.9 stars on Google. Book on Booking.com, Agoda, Hostelworld, or Trip.com.', body)
