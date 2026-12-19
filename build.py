@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219q'
+VER = '20261219r'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -342,7 +342,7 @@ def home():
 
 <section class="section cream">
 <div class="wrap">
-<div class="sec-head"><div><p class="eyebrow ink">{t("Rooms", "ห้องพัก")}</p><h2 class="h-lg">{t('Four ways to <span class="hl">stay.</span>', 'สี่แบบให้<span class="hl">เลือกพัก</span>')}</h2></div>
+<div class="sec-head"><div><p class="eyebrow ink">{t("Rooms", "ห้องพัก")}</p><h2 class="h-lg">{t('Available <span class="hl">beds.</span>', 'เตียง<span class="hl">ว่าง</span>', '可订<span class="hl">床位。</span>')}</h2></div>
 <a href="rooms.html" class="btn btn-dark">{t("All room details", "รายละเอียดห้องทั้งหมด")}</a></div>
 <div class="grid" style="margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">{''.join(room_card(r) for r in ROOMS)}</div>
 </div>
