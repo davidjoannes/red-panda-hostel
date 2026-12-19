@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219i'
+VER = '20261219j'
 
 def t(en, th):
     return f'<span lang="en">{en}</span><span lang="th">{th}</span>'
@@ -580,17 +580,54 @@ def wrg():
 <div class="wrap">
 <p class="eyebrow">{t("WRG staff only", "สำหรับทีมงาน WRG เท่านั้น")}</p>
 <h1 class="h-xl">{t('Request a <span class="hl">team stay.</span>', 'ขอจอง<span class="hl">ที่พักสำหรับทีม</span>')}</h1>
-<p class="lead" style="margin:22px 0 0">{t("Send the team, dates, and how many women and men. The hostel blocks the beds and invoices WRG after the stay, so there is nothing to pay now.", "ส่งชื่อทีม วันที่ และจำนวนผู้หญิงและผู้ชาย โฮสเทลจะบล็อกเตียงไว้และออกใบแจ้งหนี้ให้ WRG หลังเข้าพัก ไม่ต้องชำระเงินตอนนี้")}</p>
+<p class="lead" style="margin:22px 0 0">{t("Pick the team, then send the dates and how many women and men. The hostel blocks the beds and invoices WRG after the stay, so there is nothing to pay now.", "ส่งชื่อทีม วันที่ และจำนวนผู้หญิงและผู้ชาย โฮสเทลจะบล็อกเตียงไว้และออกใบแจ้งหนี้ให้ WRG หลังเข้าพัก ไม่ต้องชำระเงินตอนนี้")}</p>
 </div>
 </section>
 <section class="section" style="padding-top:48px">
 <div class="wrap" style="max-width:760px">
-<iframe data-tally-src="https://tally.so/embed/J1RZjK?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="WRG team stay request"></iframe>
+<div class="team-pick">
+<label for="team-pick" class="tp-label">{t("1. Which team is this for?", "1. สำหรับทีมไหน?")}</label>
+<select id="team-pick" disabled><option value="">{t("Loading teams…", "กำลังโหลดรายชื่อทีม…")}</option></select>
+<p class="tp-note">{t("Teams come from WRG's HubSpot. Picking the team marks its beds as requested there, so everyone can see this step is done.", "รายชื่อทีมมาจาก HubSpot ของ WRG การเลือกทีมจะบันทึกว่าได้ขอเตียงแล้ว")}</p>
+</div>
+<div id="stay-form" hidden>
+<p class="tp-label" style="margin-top:28px">{t("2. Stay details", "2. รายละเอียดการเข้าพัก")}</p>
+<iframe id="stay-frame" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="WRG team stay request"></iframe>
+</div>
 <p class="updated">{t("Trouble with the form? Email", "มีปัญหากับแบบฟอร์ม? อีเมล")} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </div>
 </section>
+<style>
+.team-pick{{background:#fff;border:1px solid var(--line,#e5dfd3);border-radius:18px;padding:22px 22px 18px}}
+.tp-label{{font-weight:700;font-size:15px;margin:0 0 10px;display:block}}
+#team-pick{{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #cfc6b6;background:#fffdf9;color:inherit}}
+.tp-note{{font-size:13.5px;color:#6b5e52;margin:10px 0 0}}
+</style>
 <script async src="https://tally.so/widgets/embed.js"></script>
-<script>document.addEventListener("DOMContentLoaded",function(){{if(typeof Tally==="undefined"){{document.querySelectorAll("iframe[data-tally-src]").forEach(function(e){{e.src=e.dataset.tallySrc}})}}}});</script>'''
+<script>
+(function(){{
+  var API="https://script.google.com/macros/s/AKfycby7DhnGsC82suWXMz4rYlZIsTynIJ-0jVN9auegfEyc1EgIFNsYluyBC4oPE9HWArmlLg/exec?beds=teams";
+  var FORM="https://tally.so/embed/J1RZjK?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
+  var sel=document.getElementById("team-pick"), box=document.getElementById("stay-form"), fr=document.getElementById("stay-frame");
+  function fmt(d){{ if(!d) return ""; var x=new Date(d+"T12:00:00Z"); return x.toLocaleDateString("en-US",{{month:"short",day:"numeric"}}); }}
+  function fill(teams){{
+    sel.innerHTML='<option value="">Choose a team…</option>'+teams.map(function(t){{
+      return '<option value="'+t.id+'" data-name="'+t.team.replace(/"/g,"&quot;")+'">'+t.team+(t.start?" · "+fmt(t.start)+(t.end?"–"+fmt(t.end):""):"")+'</option>';
+    }}).join("")+'<option value="guest">Another WRG guest (not a team)</option>';
+    sel.disabled=false;
+  }}
+  fetch(API).then(function(r){{return r.json();}}).then(function(j){{ fill((j&&j.teams)||[]); }}).catch(function(){{ fill([]); }});
+  sel.addEventListener("change",function(){{
+    var v=sel.value; if(!v){{ box.hidden=true; return; }}
+    var name=v==="guest"?"":sel.options[sel.selectedIndex].getAttribute("data-name");
+    var src=FORM+(v==="guest"?"":"&team_id="+encodeURIComponent(v)+"&team="+encodeURIComponent(name));
+    box.hidden=false;
+    var nf=fr.cloneNode(false); nf.removeAttribute("src"); fr.parentNode.replaceChild(nf,fr); fr=nf;
+    if(window.Tally&&Tally.loadEmbeds){{ fr.setAttribute("data-tally-src",src); Tally.loadEmbeds(); }}
+    else fr.src=src;
+  }});
+}})();
+</script>'''
     html_out = page('wrg', 'WRG team stays · Red Panda Hostel', 'Private request page for WRG team stays.', body)
     return html_out.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1).replace('<body>', '<body class="no-fab">', 1)
 
