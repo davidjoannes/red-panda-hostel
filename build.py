@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219b'
+VER = '20261219c'
 
 def t(en, th):
     return f'<span lang="en">{en}</span><span lang="th">{th}</span>'
@@ -54,20 +54,21 @@ def page(slug, title, desc, body, og='exterior-evening'):
 <meta property="og:url" content="https://redpandahostel.com/{"" if slug == "index" else slug}">
 <link rel="canonical" href="https://redpandahostel.com/{"" if slug == "index" else slug}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14110F">
+<meta name="theme-color" content="#F7F3EC">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Kanit:wght@600;800&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Albert+Sans:wght@400;500;600;700&family=Kanit:wght@500;600&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v={VER}">
 <link rel="stylesheet" href="assets/hostel.css?v={VER}">
+<link rel="stylesheet" href="assets/theme.css?v={VER}">
 {SCHEMA if slug == 'index' else ''}
 </head>
 <body>
 <a href="#main" class="hp">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
-<a href="./" class="logo" aria-label="Red Panda Hostel and Café home"><img src="images/logos/logo-red-panda-sticker.png" alt="Red Panda" width="628" height="210"><span class="logo-sub">{t("Hostel &amp; Café · Chiang Mai", "โฮสเทลและคาเฟ่ · เชียงใหม่")}</span></a>
+<a href="./" class="logo" aria-label="Red Panda Hostel and Café home"><img src="images/logos/logo-red-panda.png" alt="Red Panda" width="600" height="182"><span class="logo-sub">{t("Hostel &amp; Café · Chiang Mai", "โฮสเทลและคาเฟ่ · เชียงใหม่")}</span></a>
 <div class="mob-bar"><button type="button" class="lang-btn">ไทย</button>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button></div>
 <nav class="nav" id="main-nav" aria-label="Main">
@@ -88,7 +89,7 @@ def page(slug, title, desc, body, og='exterior-evening'):
 </html>
 '''
 
-SEARCH = '<meta name="claude:search" content="Website for a boutique hostel and café in Chiang Mai, Thailand. Visitors see the dorms and private room, read guest ratings and reviews from Google and booking sites, browse a photo gallery, and pick dates that open the hostel on Booking.com, Agoda, Hostelworld, Trip.com, or Hotels.com. Dark and cream look with bold rounded type and yellow highlighter words. A hotel landing page and booking hub.">'
+SEARCH = '<meta name="claude:search" content="Website for a boutique hostel and café in Chiang Mai, Thailand. Visitors see the dorms and private room, read guest ratings and reviews from Google and booking sites, browse a photo gallery, and pick dates that open the hostel on Booking.com, Agoda, Hostelworld, Trip.com, or Hotels.com. Warm sage green, walnut brown, and ivory look taken from the building, with wide bold type and sage highlighted words. A hotel landing page and booking hub.">'
 
 SCHEMA = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hostel","name":"Red Panda Hostel & Café","image":"https://redpandahostel.com/images/exterior-evening.jpg","url":"https://redpandahostel.com/",
@@ -213,22 +214,22 @@ def quote(r):
 
 # ---------- rooms ----------
 ROOMS = [
-    dict(id='female-4', tag='f', tag_en='Women only · 3rd floor', tag_th='ผู้หญิงเท่านั้น · ชั้น 3',
+    dict(id='female-4', spec_en='4 bunks · 15 m²', spec_th='เตียงสองชั้น 4 เตียง · 15 ตร.ม.', tag='f', tag_en='Women only · 3rd floor', tag_th='ผู้หญิงเท่านั้น · ชั้น 3',
          en='4-Bed Female Dorm', th='ห้องรวมหญิง 4 เตียง', price='520',
          d_en='Our quietest dorm: four curtained bunks on the female-only floor. Great for friends traveling together.',
          d_th='ห้องรวมที่เงียบที่สุด เตียงสองชั้นมีม่าน 4 เตียง บนชั้นผู้หญิงล้วน เหมาะกับเพื่อนที่เดินทางด้วยกัน',
          pics=[('dorm-friends', 'Friends in a female dorm'), ('bed-reading', 'Guest reading in a curtained bunk'), ('bunk-ab', 'Bunks A and B with a locker')]),
-    dict(id='female-8', tag='f', tag_en='Women only · 3rd floor', tag_th='ผู้หญิงเท่านั้น · ชั้น 3',
+    dict(id='female-8', spec_en='8 bunks · 20 m²', spec_th='เตียงสองชั้น 8 เตียง · 20 ตร.ม.', tag='f', tag_en='Women only · 3rd floor', tag_th='ผู้หญิงเท่านั้น · ชั้น 3',
          en='8-Bed Female Dorm', th='ห้องรวมหญิง 8 เตียง', price='550',
          d_en='Eight bunks with thick curtains, reading lights, and lockers, on a floor with its own women’s bathrooms.',
          d_th='เตียงสองชั้น 8 เตียง ม่านหนา ไฟอ่านหนังสือ และล็อกเกอร์ บนชั้นที่มีห้องน้ำหญิงแยก',
          pics=[('bed-curtain', 'Curtained bunk with reading light'), ('dorm-aisle', 'Dorm aisle with curtained bunks'), ('bathroom', 'Shared bathroom with three sinks')]),
-    dict(id='male-8', tag='m', tag_en='Men · 2nd floor', tag_th='ผู้ชาย · ชั้น 2',
+    dict(id='male-8', spec_en='8 bunks · 20 m² · 2 rooms', spec_th='เตียงสองชั้น 8 เตียง · 20 ตร.ม. · 2 ห้อง', tag='m', tag_en='Men · 2nd floor', tag_th='ผู้ชาย · ชั้น 2',
          en='8-Bed Male Dorm', th='ห้องรวมชาย 8 เตียง', price='520',
          d_en='Two eight-bed dorms on the second floor, one with a mountain view. Same comfy bunks, curtains, and lockers.',
          d_th='ห้องรวม 8 เตียง 2 ห้องที่ชั้น 2 หนึ่งห้องมองเห็นวิวดอย เตียงนุ่ม มีม่านและล็อกเกอร์เหมือนกัน',
          pics=[('dorm-bunks', 'Eight-bed dorm with bunks'), ('dorm-aisle', 'Dorm aisle'), ('bunk-ab', 'Bunks with a locker and coat rack')]),
-    dict(id='private', tag='', tag_en='Private · sleeps 2', tag_th='ห้องส่วนตัว · พักได้ 2 คน',
+    dict(id='private', spec_en='Sleeps 2 · shared bathroom', spec_th='พักได้ 2 คน · ห้องน้ำรวม', tag='', tag_en='Private · sleeps 2', tag_th='ห้องส่วนตัว · พักได้ 2 คน',
          en='Private Room', th='ห้องส่วนตัว', price='700',
          d_en='A private room for one or two, with a shared bathroom down the hall. Breakfast included, like every stay.',
          d_th='ห้องส่วนตัวสำหรับ 1–2 คน ใช้ห้องน้ำรวม รวมอาหารเช้าเหมือนทุกการเข้าพัก',
@@ -245,6 +246,7 @@ def room_full(r):
 <div class="room-pics">{pics}</div>
 <div class="room-body">{tag}
 <h3>{t(r["en"], r["th"])}</h3>
+<p class="spec">{t(r["spec_en"], r["spec_th"])}</p>
 <p class="muted" style="margin:0">{t(r["d_en"], r["d_th"])}</p>
 <ul class="ticks">{ticks}</ul>
 <div class="room-foot"><span class="from">{t("From about", "เริ่มต้นประมาณ")}<b>฿{r["price"]}</b>{t("per night, with breakfast", "ต่อคืน รวมอาหารเช้า")}</span>
@@ -255,53 +257,80 @@ def room_card(r):
     n, a = r['pics'][0]
     return f'''<a class="rcard" href="rooms.html#{r["id"]}"><div class="pic">{img(n, a)}</div><div class="body">
 <span class="room-tag {r["tag"]}" style="align-self:flex-start;font-size:12px">{t(r["tag_en"], r["tag_th"])}</span>
-<h3>{t(r["en"], r["th"])}</h3><p>{t(r["d_en"], r["d_th"])}</p>
+<h3>{t(r["en"], r["th"])}</h3><p class="spec">{t(r["spec_en"], r["spec_th"])}</p><p>{t(r["d_en"], r["d_th"])}</p>
 <span class="price-line">{t(f"From ฿{r['price']} / night →", f"เริ่มต้น ฿{r['price']} / คืน →")}</span></div></a>'''
 
 # ---------- pages ----------
+AMEN = [
+    ('M4 11h16M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 11v6M19 11v6M8 17h8', 'Free breakfast', 'อาหารเช้าฟรี'),
+    ('M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01', 'Free WiFi', 'WiFi ฟรี'),
+    ('M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4', 'Air conditioning', 'เครื่องปรับอากาศ'),
+    ('M5 4h14v16H5zM5 12h14M12 8v.01M12 16v.01', 'Personal lockers', 'ล็อกเกอร์ส่วนตัว'),
+    ('M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z', 'Keycode entry', 'เข้าออกด้วยรหัส'),
+    ('M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z', 'Daily housekeeping', 'ทำความสะอาดทุกวัน'),
+    ('M6 7h12l-1 14H7zM9 7V5a3 3 0 0 1 6 0v2', 'Luggage storage', 'ฝากกระเป๋า'),
+    ('M5 17h14M6 17V9l3-4h6l3 4v8M8 13h.01M16 13h.01', 'Free parking', 'ที่จอดรถฟรี'),
+]
+
+def amenities():
+    return '<ul class="amen">' + ''.join(
+        f'<li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{p}"/></svg><span>{t(a, b)}</span></li>'
+        for p, a, b in AMEN) + '</ul>'
+
+SLIDES = [('exterior-evening', 'Red Panda Hostel and Café at dusk'), ('welcome', 'A guest arriving at the front door'),
+          ('breakfast-table', 'Friends at breakfast in the café'), ('dorm-friends', 'Friends in a dorm room')]
+
+def bookbar():
+    return f'''<div class="bookbar-wrap" id="book" data-avail>
+<form class="bookbar" onsubmit="return false">
+<label>{t('Check-in', 'เช็คอิน')}<input type="date" name="checkin"></label>
+<label>{t('Check-out', 'เช็คเอาท์')}<input type="date" name="checkout"></label>
+<label>{t('Guests', 'ผู้เข้าพัก')}<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
+<button type="button" class="btn" data-open-rates>{t('Check rates', 'เช็คราคา')}</button>
+</form>
+<p class="bookbar-note">{t('Free breakfast with every stay · <span data-nights>2</span> nights selected · Groups: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้าฟรีทุกการเข้าพัก · <span data-nights>2</span> คืน · จองกลุ่ม: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
+<div class="rates" data-rates hidden>
+<div class="rates-panel" role="dialog" aria-modal="true" aria-label="Choose where to book">
+<button type="button" class="rates-x" data-close-rates aria-label="Close">×</button>
+<p class="eyebrow ink">{t('Your dates are filled in', 'วันที่ของคุณถูกกรอกแล้ว')}</p>
+<h2 class="h-md" style="font-size:28px">{t('Where would you like to book?', 'ต้องการจองผ่านเว็บไหน?')}</h2>
+<p class="muted" style="margin:8px 0 0">{t('Same rooms and free breakfast on every site. Pick the one you already use.', 'ห้องเดียวกันและอาหารเช้าฟรีทุกเว็บไซต์ เลือกเว็บที่คุณใช้อยู่')}</p>
+<div class="ota-grid">{OTAS}</div>
+</div></div>
+</div>'''
+
 def home():
+    slides = ''.join(f'<img src="images/{n}.jpg" alt="{a}"{" fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)} style="--i:{i}">' for i, (n, a) in enumerate(SLIDES))
     marquee = ''.join(quote(r) for r in REVIEWS[:10])
     body = f'''
-<section class="hero-rph">
-<picture><source media="(max-width:700px)" srcset="images/exterior-sign.jpg"><img src="images/exterior-evening.jpg" alt="Red Panda Hostel and Café on Hussadhisawee Road at dusk" fetchpriority="high"></picture>
+<section class="hero-rph hero-slides">
+<div class="slides">{slides}</div>
 <div class="wrap">
-<p class="eyebrow">{t("Chiang Mai · 400 m from the old city", "เชียงใหม่ · 400 เมตรจากเมืองเก่า")}</p>
+<p class="eyebrow">{t("Boutique hostel &amp; café · Chiang Mai", "โฮสเทลบูติกและคาเฟ่ · เชียงใหม่")}</p>
 <h1 class="h-xl">{t('Sleep soft. <span class="hl">Wake up to breakfast.</span>', 'นอนหลับสบาย <span class="hl">ตื่นมามีอาหารเช้า</span>')}</h1>
-<p class="lead" style="margin:22px 0 0">{t("A calm, spotless boutique hostel with a café downstairs, curtained bunks, a female-only floor, and the friendliest team in town.", "โฮสเทลบูติกที่เงียบสงบและสะอาด มีคาเฟ่ชั้นล่าง เตียงมีม่าน ชั้นสำหรับผู้หญิง และทีมงานที่เป็นมิตรที่สุดในเมือง")}</p>
 {rate_chips()}
-<div class="row" style="margin-top:26px"><a href="#book" class="btn">{t("Check availability", "เช็คห้องว่าง")}</a><a href="rooms.html" class="btn btn-outline">{t("See the rooms", "ดูห้องพัก")}</a></div>
+</div>
+</section>
+<div class="bookbar-band"><div class="wrap">{bookbar()}</div></div>
+
+<section class="section">
+<div class="wrap split">
+<div class="photo-stack"><div class="photo" style="aspect-ratio:4/5;max-height:640px">{img("welcome", "A guest at Red Panda’s front door", sm=False)}</div></div>
+<div>
+<p class="eyebrow ink">{t("Welcome to Red Panda", "ยินดีต้อนรับสู่เรดแพนด้า")}</p>
+<h2 class="h-lg">{t('A calm place to land in <span class="hl">Chiang Mai.</span>', 'ที่พักสงบๆ <span class="hl">ในเชียงใหม่</span>')}</h2>
+<p class="lead" style="margin:20px 0 0">{t("A café on the ground floor, two quiet floors of rooms above, and a team guests keep naming in their reviews. We’re across the road from Wat Santitham, a short walk to the old city.", "คาเฟ่ที่ชั้นล่าง ห้องพักเงียบสงบสองชั้นด้านบน และทีมงานที่ผู้เข้าพักพูดถึงในรีวิว ตรงข้ามวัดสันติธรรม เดินไม่ไกลถึงเมืองเก่า")}</p>
+{amenities()}
+<div class="row"><a href="rooms.html" class="btn">{t("Explore the rooms", "ดูห้องพัก")}</a><a href="gallery.html" class="btn btn-outline" style="color:var(--walnut)">{t("See photos", "ดูรูปภาพ")}</a></div>
+</div>
 </div>
 </section>
 
 <section class="section cream">
-<div class="wrap split" style="align-items:flex-start">
-<div>
-<p class="eyebrow ink">{t("Book direct from here", "จองได้จากที่นี่")}</p>
-<h2 class="h-lg">{t('Your bed is <span class="hl">waiting.</span>', 'เตียงของคุณ<span class="hl">รออยู่</span>')}</h2>
-<p class="lead" style="margin:20px 0 0">{t("Dorm beds from about ฿520 and private rooms from about ฿700 a night, breakfast included. Book on the site you already use and trust.", "เตียงหอพักเริ่มต้นประมาณ ฿520 ห้องส่วนตัวประมาณ ฿700 ต่อคืน รวมอาหารเช้า จองผ่านเว็บไซต์ที่คุณใช้และไว้ใจ")}</p>
-<div class="facts three">
-<div class="fact"><small>{t("Check-in", "เช็คอิน")}</small><b>2 PM</b></div>
-<div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>11 AM</b></div>
-<div class="fact"><small>{t("Café", "คาเฟ่")}</small><b>8 AM–7 PM</b></div>
-</div>
-</div>
-<div>{avail()}</div>
-</div>
-</section>
-
-<section class="section">
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow ink">{t("Rooms", "ห้องพัก")}</p><h2 class="h-lg">{t('Four ways to <span class="hl">stay.</span>', 'สี่แบบให้<span class="hl">เลือกพัก</span>')}</h2></div>
 <a href="rooms.html" class="btn btn-dark">{t("All room details", "รายละเอียดห้องทั้งหมด")}</a></div>
 <div class="grid" style="margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">{''.join(room_card(r) for r in ROOMS)}</div>
-</div>
-</section>
-
-<section class="section dark">
-<div class="wrap">
-<p class="eyebrow">{t("Why guests love it", "ทำไมผู้เข้าพักถึงชอบ")}</p>
-<h2 class="h-lg">{t('Small details, <span class="hl">big sleep.</span>', 'ใส่ใจทุกรายละเอียด <span class="hl">หลับสบาย</span>')}</h2>
-{feats()}
 </div>
 </section>
 
@@ -314,41 +343,40 @@ def home():
 <div class="marquee"><div class="marquee-track">{marquee}{marquee.replace('<figure class="quote">', '<figure class="quote" aria-hidden="true">')}</div></div>
 </section>
 
-<section class="section cream">
+<section class="section dark">
 <div class="wrap split">
-<div class="photo-stack"><div class="photo" style="aspect-ratio:4/3">{img("breakfast-table", "Guests laughing over breakfast in the café", sm=False)}</div>
-<div class="badge-float"><b>{t("Free", "ฟรี")}</b>{t("breakfast daily", "อาหารเช้าทุกวัน")}</div></div>
 <div>
-<p class="eyebrow ink">{t("The café downstairs", "คาเฟ่ชั้นล่าง")}</p>
+<p class="eyebrow">{t("The café downstairs", "คาเฟ่ชั้นล่าง")}</p>
 <h2 class="h-lg">{t('Coffee first. <span class="hl">Then Chiang Mai.</span>', 'กาแฟก่อน <span class="hl">แล้วค่อยเที่ยวเชียงใหม่</span>')}</h2>
-<p class="lead" style="margin:20px 0 0">{t("Breakfast is made to order every morning. Stay for a latte made with beans from farms near Chiang Mai, homemade sodas, and a quiet table to work at.", "อาหารเช้าทำสดทุกเช้า นั่งต่อกับลาเต้จากเมล็ดกาแฟฟาร์มใกล้เชียงใหม่ โซดาโฮมเมด และโต๊ะเงียบๆ สำหรับทำงาน")}</p>
-<div class="row"><a href="gallery.html" class="btn">{t("See the café", "ดูคาเฟ่")}</a></div>
+<p class="lead" style="margin:20px 0 0">{t("Breakfast is made to order every morning and included with every stay. Stay for a latte made with beans from farms near Chiang Mai, homemade sodas, and a quiet table to work at.", "อาหารเช้าทำสดทุกเช้า รวมในทุกการเข้าพัก นั่งต่อกับลาเต้จากเมล็ดกาแฟฟาร์มใกล้เชียงใหม่ โซดาโฮมเมด และโต๊ะเงียบๆ สำหรับทำงาน")}</p>
+<div class="facts"><div class="fact"><small>{t("Café", "คาเฟ่")}</small><b>8 AM–7 PM</b></div><div class="fact"><small>{t("Check-in", "เช็คอิน")}</small><b>2 PM</b></div><div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>11 AM</b></div></div>
 </div>
+<div class="cafe-pics">{img("breakfast-table", "Guests laughing over breakfast", sm=False)}{img("barista", "Barista at the espresso machine")}{img("iced-coffee", "Iced coffee with honey")}</div>
 </div>
 </section>
 
 <section class="section">
 <div class="wrap">
-<div class="sec-head"><div><p class="eyebrow ink">{t("Take a look", "ชมบรรยากาศ")}</p><h2 class="h-lg">{t('Come on <span class="hl">in.</span>', 'เชิญ<span class="hl">ข้างใน</span>')}</h2></div>
+<div class="sec-head"><div><p class="eyebrow ink">{t("Gallery", "แกลเลอรี")}</p><h2 class="h-lg">{t('Come on <span class="hl">in.</span>', 'เชิญ<span class="hl">ข้างใน</span>')}</h2></div>
 <a href="gallery.html" class="btn btn-dark">{t("All photos", "รูปทั้งหมด")}</a></div>
 <div class="mosaic">
-<a class="w2 h2" href="images/welcome.jpg" data-lb="home">{img("welcome", "Guest arriving at the front door", sm=False)}</a>
+<a class="w2 h2" href="images/lobby-friends.jpg" data-lb="home">{img("lobby-friends", "Guests in the lobby", sm=False)}</a>
 <a href="images/barista.jpg" data-lb="home">{img("barista", "Barista pulling an espresso")}</a>
 <a class="h2" href="images/team.jpg" data-lb="home">{img("team", "The Red Panda team")}</a>
-<a href="images/iced-coffee.jpg" data-lb="home">{img("iced-coffee", "Iced coffee with honey")}</a>
+<a href="images/bed-curtain.jpg" data-lb="home">{img("bed-curtain", "Curtained bunk with reading light")}</a>
 <a class="w2" href="images/bike-wall.jpg" data-lb="home">{img("bike-wall", "Lobby wall with a bicycle")}</a>
 <a href="images/lounge.jpg" data-lb="home">{img("lounge", "Guest lounge")}</a>
-<a href="images/bed-curtain.jpg" data-lb="home">{img("bed-curtain", "Curtained bunk with reading light")}</a>
+<a href="images/bathroom.jpg" data-lb="home">{img("bathroom", "Shared bathroom")}</a>
 </div>
 </div>
 </section>
 
-<section class="section dark">
+<section class="section cream">
 <div class="wrap split">
 <div>
-<p class="eyebrow">{t("Location", "ที่ตั้ง")}</p>
+<p class="eyebrow ink">{t("Location", "ที่ตั้ง")}</p>
 <h2 class="h-lg">{t('Quiet street. <span class="hl">Close to everything.</span>', 'ถนนเงียบ <span class="hl">ใกล้ทุกที่</span>')}</h2>
-<p class="lead" style="margin:20px 0 0">{t("Across from Wat Santitham, a short walk to the old city walls, and a quick ride to Nimman, Chiang Mai University, and the airport.", "ตรงข้ามวัดสันติธรรม เดินไม่ไกลถึงกำแพงเมืองเก่า และใกล้นิมมาน มหาวิทยาลัยเชียงใหม่ และสนามบิน")}</p>
+<p class="lead" style="margin:20px 0 0">{t("34/5 Hussadhisawee Road, across from Wat Santitham.", "34/5 ถนนหัสดิเสวี ตรงข้ามวัดสันติธรรม")}</p>
 <ul class="near" style="max-width:520px">
 <li><span>{t("Old city (Chang Phueak Gate)", "เมืองเก่า (ประตูช้างเผือก)")}</span><span>{t("5 min walk", "เดิน 5 นาที")}</span></li>
 <li><span>{t("Wat Phra Singh", "วัดพระสิงห์")}</span><span>1.2 km</span></li>
@@ -542,7 +570,7 @@ def location():
 </section>'''
     return page('location', 'Location · Red Panda Hostel &amp; Café, Chiang Mai', 'Red Panda Hostel is at 34/5 Hussadhisawee Road, across from Wat Santitham, a short walk to Chiang Mai’s old city.', body, og='exterior-sign')
 
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#8D1711"/><path d="M18 46V18h15a9 9 0 0 1 0 18h-6v10z" fill="#FFF8EC"/><circle cx="46.5" cy="44.5" r="5" fill="#F5C518"/></svg>'
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5D6A54"/><path d="M18 46V18h15a9 9 0 0 1 0 18h-6v10z" fill="#FFF8EC"/><circle cx="46.5" cy="44.5" r="5" fill="#F5C518"/></svg>'
 
 if __name__ == '__main__':
     open(os.path.join(OUT, 'assets/favicon.svg'), 'w').write(FAVICON)

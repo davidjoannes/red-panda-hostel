@@ -122,3 +122,14 @@
     }, { threshold: 0.1 }).observe(box);
   }
 })();
+
+// Booking bar: "Check rates" opens the list of booking sites with the dates filled in
+(function () {
+  var wrap = document.querySelector('[data-rates]');
+  if (!wrap) return;
+  function open() { wrap.hidden = false; document.body.style.overflow = 'hidden'; var x = wrap.querySelector('[data-close-rates]'); if (x) x.focus(); }
+  function close() { wrap.hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-open-rates]').forEach(function (b) { b.addEventListener('click', open); });
+  wrap.addEventListener('click', function (e) { if (e.target === wrap || e.target.closest('[data-close-rates]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wrap.hidden) close(); });
+})();
