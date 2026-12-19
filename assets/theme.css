@@ -114,20 +114,21 @@ input:focus,select:focus{outline:2px solid var(--sage-mist);border-color:var(--s
 .hero-rph .rate-chip,.hero-rph .btn{text-shadow:none}
 @media (max-width:700px){
   .hero-rph{min-height:92vh}
-  .hero-rph picture img{object-position:center top;height:62%}
   .hero-rph::after{background:linear-gradient(180deg,rgba(42,31,24,0) 18%,rgba(42,31,24,.75) 46%,var(--walnut-deep) 62%)}
   .hero-rph .h-xl{font-size:38px}
 }
 
 /* ---------- hotel-style home ---------- */
 .hero-slides{min-height:min(92vh,860px)}
-.hero-slides .slides{position:absolute;inset:0}
-.hero-slides .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 24s infinite;animation-delay:calc(var(--i) * 6s - 1s)}
-.hero-slides .slides img:first-child{opacity:1}
+.hero-slides .slides{position:absolute;inset:0;z-index:0}
+.hero-rph::after{z-index:1}
+.hero-rph .wrap{z-index:2}
+.hero-slides .slides picture{position:absolute;inset:0;opacity:0;z-index:var(--i);animation:fade 24s infinite;animation-delay:calc(var(--i) * 6s - 1s)}
+.hero-slides .slides img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-slides .slides picture:first-child{opacity:1}
 @keyframes fade{0%{opacity:0;transform:scale(1.05)}4%{opacity:1}29%{opacity:1}33%{opacity:0;transform:scale(1)}100%{opacity:0}}
-.hero-slides .slides img{z-index:var(--i)}
 
-@media (prefers-reduced-motion:reduce){.hero-slides .slides img{animation:none}.hero-slides .slides img:not(:first-child){display:none}}
+@media (prefers-reduced-motion:reduce){.hero-slides .slides picture{animation:none}.hero-slides .slides picture:not(:first-child){display:none}}
 .hero-slides .wrap{padding-bottom:110px}
 .hero-slides .h-xl{font-size:clamp(40px,6vw,86px);max-width:1000px}
 .hero-slides .eyebrow{color:#E9D9BF}
@@ -172,3 +173,9 @@ input:focus,select:focus{outline:2px solid var(--sage-mist);border-color:var(--s
 .quote footer .src svg{height:16px!important;width:16px!important}
 .score .s-logo svg{height:28px!important;width:28px!important}
 .rates .ota-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media (max-width:700px){
+  .hero-slides .slides img{object-position:center 25%}
+  .hero-slides::after{background:linear-gradient(180deg,rgba(42,31,24,0) 30%,rgba(42,31,24,.55) 55%,rgba(42,31,24,.92) 80%)}
+  .hero-slides .h-xl{font-size:40px}
+}

@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219g'
+VER = '20261219h'
 
 def t(en, th):
     return f'<span lang="en">{en}</span><span lang="th">{th}</span>'
@@ -279,8 +279,8 @@ def amenities():
         f'<li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{p}"/></svg><span>{t(a, b)}</span></li>'
         for p, a, b in AMEN) + '</ul>'
 
-SLIDES = [('exterior-evening', 'Red Panda Hostel and Café at dusk'), ('welcome', 'A guest arriving at the front door'),
-          ('breakfast-table', 'Friends at breakfast in the café'), ('dorm-friends', 'Friends in a dorm room')]
+SLIDES = [('exterior-evening', 'dorm-friends', 'Red Panda Hostel and Café'), ('welcome', 'welcome', 'A guest arriving at the front door'),
+          ('breakfast-table', 'breakfast-table', 'Friends at breakfast in the café'), ('lobby-friends', 'team', 'The Red Panda team and guests')]
 
 def bookbar():
     return f'''<div class="bookbar-wrap" id="book" data-avail>
@@ -302,7 +302,7 @@ def bookbar():
 </div>'''
 
 def home():
-    slides = ''.join(f'<img src="images/{n}.jpg" alt="{a}"{" fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)} style="--i:{i}">' for i, (n, a) in enumerate(SLIDES))
+    slides = ''.join(f'<picture style="--i:{i}"><source media="(max-width:700px)" srcset="images/{m}.jpg"><img src="images/{d}.jpg" alt="{alt}"{"" if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)}></picture>' for i, (d, m, alt) in enumerate(SLIDES))
     marquee = ''.join(quote(r) for r in REVIEWS[:10])
     body = f'''
 <section class="hero-rph hero-slides">

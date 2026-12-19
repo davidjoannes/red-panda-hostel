@@ -113,13 +113,13 @@
     fills.forEach(function (f) { f.style.width = f.getAttribute('data-w'); });
   }
 
-  // Hide the floating Book button while the booking box is on screen
+  // The floating Book button shows only once the booking box has scrolled out of view above
   var fab = document.querySelector('.book-fab');
   var box = document.querySelector('#book');
-  if (fab && box && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      document.body.classList.toggle('no-fab', entries[0].isIntersecting);
-    }, { threshold: 0.1 }).observe(box);
+  if (fab && box) {
+    var onScroll = function () { document.body.classList.toggle('no-fab', box.getBoundingClientRect().bottom > 0); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 })();
 
