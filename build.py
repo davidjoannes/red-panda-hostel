@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219k'
+VER = '20261219n'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -291,8 +291,8 @@ def amenities():
         f'<li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{p}"/></svg><span>{t(a, b)}</span></li>'
         for p, a, b in AMEN) + '</ul>'
 
-SLIDES = [('exterior-evening', 'dorm-friends', 'Red Panda Hostel and Café'), ('welcome', 'welcome', 'A guest arriving at the front door'),
-          ('breakfast-table', 'breakfast-table', 'Friends at breakfast in the café'), ('lobby-friends', 'team', 'The Red Panda team and guests')]
+SLIDES = [('exterior-evening', 'dorm-friends', 'Red Panda Hostel and Café'), ('welcome', 'welcome-m', 'A guest arriving at the front door'),
+          ('breakfast-table', 'breakfast-table-m', 'Friends at breakfast in the café'), ('lobby-friends', 'team-m', 'The Red Panda team and guests')]
 
 def bookbar():
     return f'''<div class="bookbar-wrap" id="book" data-avail>
