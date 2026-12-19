@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219c'
+VER = '20261219f'
 
 def t(en, th):
     return f'<span lang="en">{en}</span><span lang="th">{th}</span>'
@@ -55,7 +55,9 @@ def page(slug, title, desc, body, og='exterior-evening'):
 <link rel="canonical" href="https://redpandahostel.com/{"" if slug == "index" else slug}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F3EC">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Albert+Sans:wght@400;500;600;700&family=Kanit:wght@500;600&family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -573,7 +575,6 @@ def location():
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5D6A54"/><path d="M18 46V18h15a9 9 0 0 1 0 18h-6v10z" fill="#FFF8EC"/><circle cx="46.5" cy="44.5" r="5" fill="#F5C518"/></svg>'
 
 if __name__ == '__main__':
-    open(os.path.join(OUT, 'assets/favicon.svg'), 'w').write(FAVICON)
     for name, fn in [('index', home), ('rooms', rooms), ('reviews', reviews), ('gallery', gallery), ('location', location)]:
         open(os.path.join(OUT, name + '.html'), 'w').write(fn())
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
