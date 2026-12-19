@@ -50,7 +50,9 @@ def page(slug, title, desc, body, og='exterior-evening'):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Red Panda Hostel &amp; Café">
-<meta property="og:image" content="images/{og}.jpg">
+<meta property="og:image" content="https://redpandahostel.com/images/{og}.jpg">
+<meta property="og:url" content="https://redpandahostel.com/{"" if slug == "index" else slug}">
+<link rel="canonical" href="https://redpandahostel.com/{"" if slug == "index" else slug}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14110F">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -89,7 +91,7 @@ def page(slug, title, desc, body, og='exterior-evening'):
 SEARCH = '<meta name="claude:search" content="Website for a boutique hostel and café in Chiang Mai, Thailand. Visitors see the dorms and private room, read guest ratings and reviews from Google and booking sites, browse a photo gallery, and pick dates that open the hostel on Booking.com, Agoda, Hostelworld, Trip.com, or Hotels.com. Dark and cream look with bold rounded type and yellow highlighter words. A hotel landing page and booking hub.">'
 
 SCHEMA = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Hostel","name":"Red Panda Hostel & Café","image":"images/exterior-evening.jpg",
+{"@context":"https://schema.org","@type":"Hostel","name":"Red Panda Hostel & Café","image":"https://redpandahostel.com/images/exterior-evening.jpg","url":"https://redpandahostel.com/",
 "address":{"@type":"PostalAddress","streetAddress":"34/5 Hussadhisawee Road, Si Phum","addressLocality":"Mueang Chiang Mai","addressRegion":"Chiang Mai","postalCode":"50200","addressCountry":"TH"},
 "geo":{"@type":"GeoCoordinates","latitude":18.7988155,"longitude":98.9797444},
 "checkinTime":"14:00","checkoutTime":"11:00","email":"redpanda.cnx@gmail.com","priceRange":"฿520–฿800",
