@@ -214,3 +214,6 @@ html[data-lang="zh"] .nav a:not(.btn){font-family:'Albert Sans','Noto Sans SC',s
   .site-header .logo-sub{display:none}
   .mob-bar .lang-sw button{padding:6px 8px;font-size:13px}
 }
+
+/* Chinese headlines: a bit smaller, and lines break only between phrases (at <wbr>, ，, and 。) */
+html[data-lang="zh"] h1 [lang="zh"],html[data-lang="zh"] h2 [lang="zh"],html[data-lang="zh"] .h-xl [lang="zh"],html[data-lang="zh"] .h-lg [lang="zh"]{font-size:.8em;word-break:keep-all;overflow-wrap:anywhere;line-height:1.3}
