@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219o'
+VER = '20261219p'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -405,7 +405,7 @@ def home():
 
 <section class="section">
 <div class="wrap"><div class="sister">
-{img("cafe-christmas", "Guests with drinks in the Red Panda café")}
+{img("fusion-cafe", "Red Panda Café at the Fusion Center, across from Chiang Mai University")}
 <div>
 <p class="eyebrow ink">{t("Our other location", "อีกหนึ่งสาขา")}</p>
 <h2 class="h-lg" style="font-size:clamp(26px,3vw,40px)">{t("Red Panda Café at the Fusion Center", "เรดแพนด้าคาเฟ่ ที่ฟิวชั่นเซ็นเตอร์")}</h2>
