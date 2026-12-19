@@ -592,7 +592,7 @@ def wrg():
 <script async src="https://tally.so/widgets/embed.js"></script>
 <script>document.addEventListener("DOMContentLoaded",function(){{if(typeof Tally==="undefined"){{document.querySelectorAll("iframe[data-tally-src]").forEach(function(e){{e.src=e.dataset.tallySrc}})}}}});</script>'''
     html_out = page('wrg', 'WRG team stays · Red Panda Hostel', 'Private request page for WRG team stays.', body)
-    return html_out.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+    return html_out.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1).replace('<body>', '<body class="no-fab">', 1)
 
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5D6A54"/><path d="M18 46V18h15a9 9 0 0 1 0 18h-6v10z" fill="#FFF8EC"/><circle cx="46.5" cy="44.5" r="5" fill="#F5C518"/></svg>'
 
