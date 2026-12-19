@@ -4,14 +4,25 @@
   function getSaved() { try { return localStorage.getItem('rph-lang'); } catch (e) { return null; } }
   function save(l) { try { localStorage.setItem('rph-lang', l); } catch (e) {} }
 
-  var lang = getSaved() || ((navigator.language || '').toLowerCase().indexOf('th') === 0 ? 'th' : 'en');
+  var LANGS = ['en', 'th', 'zh'];
+  function detect() {
+    var list = (navigator.languages || [navigator.language || '']).map(function (x) { return String(x).toLowerCase(); });
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].indexOf('zh') === 0) return 'zh';
+      if (list[i].indexOf('th') === 0) return 'th';
+      if (list[i].indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  }
+  var saved = getSaved();
+  var lang = LANGS.indexOf(saved) >= 0 ? saved : detect();
+  var htmlLang = { en: 'en', th: 'th', zh: 'zh-Hans' };
   function apply(l) {
     lang = l;
     root.setAttribute('data-lang', l);
-    root.setAttribute('lang', l);
-    document.querySelectorAll('.lang-btn').forEach(function (b) {
-      b.textContent = l === 'en' ? 'ไทย' : 'EN';
-      b.setAttribute('aria-label', l === 'en' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English');
+    root.setAttribute('lang', htmlLang[l]);
+    document.querySelectorAll('.lang-sw button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false');
     });
     document.dispatchEvent(new CustomEvent('fc:lang', { detail: l }));
   }
@@ -19,8 +30,8 @@
   apply(lang);
 
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.lang-btn');
-    if (b) { var next = lang === 'en' ? 'th' : 'en'; save(next); apply(next); }
+    var b = e.target.closest('.lang-sw button');
+    if (b) { var next = b.getAttribute('data-l'); save(next); apply(next); }
   });
 
   // Mobile menu

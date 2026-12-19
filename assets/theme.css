@@ -179,3 +179,17 @@ input:focus,select:focus{outline:2px solid var(--sage-mist);border-color:var(--s
   .hero-slides::after{background:linear-gradient(180deg,rgba(42,31,24,0) 30%,rgba(42,31,24,.55) 55%,rgba(42,31,24,.92) 80%)}
   .hero-slides .h-xl{font-size:40px}
 }
+
+/* language switch: EN / ไทย / 中文 */
+.lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #CDBFAE;border-radius:999px;background:rgba(255,253,249,.6)}
+.lang-sw button{border:0;background:transparent;color:var(--ink);font:600 13.5px var(--body);padding:6px 11px;border-radius:999px;cursor:pointer;min-height:32px;line-height:1}
+.lang-sw button:hover{background:var(--sage-soft)}
+.lang-sw button[aria-pressed="true"]{background:var(--sage-deep);color:#fff}
+.lang-sw button[data-l="zh"]{font-family:'Noto Sans SC',sans-serif}
+.lang-sw button[data-l="th"]{font-family:'Anuphan',sans-serif}
+
+/* Chinese */
+html[data-lang="zh"]{--body:'Albert Sans','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+html[data-lang="zh"] h1,html[data-lang="zh"] h2,html[data-lang="zh"] h3,html[data-lang="zh"] .h-xl,html[data-lang="zh"] .h-lg,html[data-lang="zh"] .h-md{font-family:'Archivo','Noto Sans SC','PingFang SC',sans-serif;font-weight:900;letter-spacing:0;line-height:1.25}
+html[data-lang="zh"] .eyebrow{letter-spacing:.06em}
+html[data-lang="zh"] .nav a:not(.btn){font-family:'Albert Sans','Noto Sans SC',sans-serif}
