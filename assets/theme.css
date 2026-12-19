@@ -167,3 +167,8 @@ input:focus,select:focus{outline:2px solid var(--sage-mist);border-color:var(--s
 .cafe-pics img:first-child{grid-row:1/3}
 @media (max-width:700px){.cafe-pics{height:360px}}
 .photo-stack .photo{box-shadow:0 30px 60px -30px rgba(42,31,24,.6)}
+.ota .ota-logo svg{height:24px!important;width:24px!important;flex:none}
+.rate-chip svg{height:22px!important;width:22px!important}
+.quote footer .src svg{height:16px!important;width:16px!important}
+.score .s-logo svg{height:28px!important;width:28px!important}
+.rates .ota-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
