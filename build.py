@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219s'
+VER = '20261219t'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -227,6 +227,9 @@ def quote(r):
 <footer><span class="avatar" aria-hidden="true">{html.escape(name[0].upper())}</span>{html.escape(name)}<span class="src">{logo}{label}</span></footer></figure>'''
 
 # ---------- rooms ----------
+USD_RATE = 33  # baht per US dollar (Dec 2026); update if the rate moves a lot
+def usd(price): return f'US${round(int(price) / USD_RATE)}'
+
 ROOMS = [
     dict(id='female-4', spec_en='4 bunks · 15 m²', spec_th='เตียงสองชั้น 4 เตียง · 15 ตร.ม.', tag='f', tag_en='Women only · 3rd floor', tag_th='ผู้หญิงเท่านั้น · ชั้น 3',
          en='4-Bed Female Dorm', th='ห้องรวมหญิง 4 เตียง', price='520',
@@ -263,7 +266,7 @@ def room_full(r):
 <p class="spec">{t(r["spec_en"], r["spec_th"])}</p>
 <p class="muted" style="margin:0">{t(r["d_en"], r["d_th"])}</p>
 <ul class="ticks">{ticks}</ul>
-<div class="room-foot"><span class="from">{t("From about", "เริ่มต้นประมาณ")}<b>฿{r["price"]}</b>{t("per night, with breakfast", "ต่อคืน รวมอาหารเช้า")}</span>
+<div class="room-foot"><span class="from">{t("From about", "เริ่มต้นประมาณ")}<b>฿{r["price"]}<span class="usd">≈ {usd(r["price"])}</span></b>{t("per night, with breakfast", "ต่อคืน รวมอาหารเช้า")}</span>
 <a href="./#book" class="btn">{t("Check dates", "เช็ควันว่าง")}</a></div>
 </div></article>'''
 
@@ -272,7 +275,7 @@ def room_card(r):
     return f'''<a class="rcard" href="rooms.html#{r["id"]}"><div class="pic">{img(n, a)}</div><div class="body">
 <span class="room-tag {r["tag"]}" style="align-self:flex-start;font-size:12px">{t(r["tag_en"], r["tag_th"])}</span>
 <h3>{t(r["en"], r["th"])}</h3><p class="spec">{t(r["spec_en"], r["spec_th"])}</p><p>{t(r["d_en"], r["d_th"])}</p>
-<span class="price-line">{t(f"From ฿{r['price']} / night →", f"เริ่มต้น ฿{r['price']} / คืน →")}</span></div></a>'''
+<span class="price-line">{t(f"From ฿{r['price']} (≈ {usd(r['price'])}) / night →", f"เริ่มต้น ฿{r['price']} (≈ {usd(r['price'])}) / คืน →", f"每晚 ฿{r['price']}（≈ {usd(r['price'])}）起 →")}</span></div></a>'''
 
 # ---------- pages ----------
 AMEN = [
@@ -430,7 +433,7 @@ def rooms():
 </section>
 <section class="section" style="padding-top:56px">
 <div class="wrap">{''.join(room_full(r) for r in ROOMS)}
-<p class="updated">{t("Prices are typical nightly rates and change with the season. You’ll see the exact price on the booking site.", "ราคาเป็นราคาโดยประมาณต่อคืนและเปลี่ยนตามฤดูกาล ดูราคาจริงได้ที่เว็บไซต์จอง")}</p>
+<p class="updated">{t("Prices are typical nightly rates and change with the season. You’ll see the exact price on the booking site. US dollar prices are approximate.", "ราคาเป็นราคาโดยประมาณต่อคืนและเปลี่ยนตามฤดูกาล ดูราคาจริงได้ที่เว็บไซต์จอง ราคาดอลลาร์สหรัฐเป็นราคาโดยประมาณ", "价格为每晚参考价，随季节变化。确切价格以预订网站为准。美元价格为约数。")}</p>
 </div>
 </section>
 <section class="section dark">
