@@ -16,7 +16,7 @@
       return 'https://www.hostelworld.com/hostels/p/329655/red-panda-hostel-and-cafe/?from=' + a + '&to=' + b + '&guests=' + g;
     },
     trip: function (a, b, g) {
-      return 'https://www.trip.com/hotels/list?keyword=' + encodeURIComponent('Red Panda Hostel & Cafe Chiang Mai') + '&checkin=' + a.replace(/-/g, '/') + '&checkout=' + b.replace(/-/g, '/') + '&adult=' + g;
+      return 'https://www.trip.com/hotels/chiang-mai-hotel-detail-114781917/red-panda-hostel-cafe/?checkIn=' + a + '&checkOut=' + b + '&adult=' + g + '&crn=1';
     },
     hotels: function (a, b, g) {
       return 'https://www.hotels.com/ho3883352320/?chkin=' + a + '&chkout=' + b + '&rm1=a' + g;

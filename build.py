@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219f'
+VER = '20261219g'
 
 def t(en, th):
     return f'<span lang="en">{en}</span><span lang="th">{th}</span>'
@@ -24,7 +24,7 @@ LINKS = {
     'agoda': 'https://www.agoda.com/partners/partnersearch.aspx?hid=41592561',
     'booking': 'https://www.booking.com/hotel/th/redpanda-hostel-amp-cafe.html',
     'hostelworld': 'https://www.hostelworld.com/hostels/p/329655/red-panda-hostel-and-cafe/',
-    'trip': 'https://www.trip.com/hotels/list?keyword=Red%20Panda%20Hostel%20%26%20Cafe%20Chiang%20Mai',
+    'trip': 'https://www.trip.com/hotels/chiang-mai-hotel-detail-114781917/red-panda-hostel-cafe/',
     'hotels': 'https://www.hotels.com/ho3883352320/',
 }
 EMAIL = 'redpanda.cnx@gmail.com'
@@ -136,7 +136,7 @@ RATINGS = [
     ('google', 'Google', '4.9', '5', '152', GOOGLE_G),
     ('agoda', 'Agoda', '9.1', '10', '224', '<img src="images/logos/logo-agoda.png" alt="Agoda">'),
     ('booking', 'Booking.com', '9.1', '10', '87', '<img src="images/logos/logo-booking.png" alt="Booking.com">'),
-    ('trip', 'Trip.com', '4.8', '5', '34', TRIP),
+    ('trip', 'Trip.com', '9.1', '10', '44', TRIP),
 ]
 
 def rate_chips():
@@ -156,7 +156,7 @@ OTAS = ''.join([
     ota_card('booking', '<img src="images/logos/logo-booking.png" alt="Booking.com">', t('9.1 Wonderful · 87 reviews', '9.1 ยอดเยี่ยม · 87 รีวิว')),
     ota_card('agoda', '<img class="tall" src="images/logos/logo-agoda.png" alt="Agoda">', t('9.1 Exceptional · 224 reviews', '9.1 ยอดเยี่ยม · 224 รีวิว')),
     ota_card('hostelworld', '<span class="ota-hw">hostelworld</span>', t('Dorm beds and privates', 'เตียงหอพักและห้องส่วนตัว')),
-    ota_card('trip', TRIP + '<span>Trip.com</span>', t('4.8/5 · 34 reviews', '4.8/5 · 34 รีวิว')),
+    ota_card('trip', TRIP + '<span>Trip.com</span>', t('9.1 Great · 44 reviews', '9.1 ดีมาก · 44 รีวิว')),
     ota_card('hotels', HOTELS + '<span>Hotels.com</span>', t('Also on Expedia', 'มีบน Expedia ด้วย')),
 ])
 
@@ -339,7 +339,7 @@ def home():
 <section class="section">
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow ink">{t("Guest reviews", "รีวิวจากผู้เข้าพัก")}</p><h2 class="h-lg">{t('Rated <span class="hl">4.9</span> on Google', 'คะแนน <span class="hl">4.9</span> บน Google')}</h2>
-<p class="lead">{t("152 Google reviews, 9.1 on Agoda and Booking.com, and 4.8 on Trip.com.", "152 รีวิวบน Google คะแนน 9.1 บน Agoda และ Booking.com และ 4.8 บน Trip.com")}</p></div>
+<p class="lead">{t("152 Google reviews, and 9.1 on Agoda, Booking.com, and Trip.com.", "152 รีวิวบน Google และคะแนน 9.1 บน Agoda, Booking.com และ Trip.com")}</p></div>
 <a href="reviews.html" class="btn btn-dark">{t("Read all reviews", "อ่านรีวิวทั้งหมด")}</a></div>
 </div>
 <div class="marquee"><div class="marquee-track">{marquee}{marquee.replace('<figure class="quote">', '<figure class="quote" aria-hidden="true">')}</div></div>
@@ -486,7 +486,7 @@ def reviews():
 </div>
 </div>
 </section>'''
-    return page('reviews', 'Reviews · Red Panda Hostel &amp; Café, Chiang Mai', 'Rated 4.9 on Google, 9.1 on Agoda and Booking.com, and 4.8 on Trip.com. Read what guests say about Red Panda Hostel in Chiang Mai.', body, og='front-group')
+    return page('reviews', 'Reviews · Red Panda Hostel &amp; Café, Chiang Mai', 'Rated 4.9 on Google and 9.1 on Agoda, Booking.com, and Trip.com. Read what guests say about Red Panda Hostel in Chiang Mai.', body, og='front-group')
 
 GALLERY = [
     ('welcome', 'Guest arriving at the front door', 'cafe'), ('exterior-evening', 'Red Panda Hostel at dusk', 'outside'),
