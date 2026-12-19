@@ -52,7 +52,11 @@ def page(slug, title, desc, body, og='exterior-evening'):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Red Panda Hostel &amp; Café">
-<meta property="og:image" content="https://redpandahostel.com/images/{og}.jpg">
+<meta property="og:image" content="https://redpandahostel.com/images/og/{slug}.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}">
+<meta name="twitter:image" content="https://redpandahostel.com/images/og/{slug}.jpg?v=1">
 <meta property="og:url" content="https://redpandahostel.com/{"" if slug == "index" else slug}">
 <link rel="canonical" href="https://redpandahostel.com/{"" if slug == "index" else slug}">
 <meta name="twitter:card" content="summary_large_image">
