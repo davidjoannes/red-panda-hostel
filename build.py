@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219r'
+VER = '20261219s'
 
 from zh import ZH
 MISSING_ZH = set()
