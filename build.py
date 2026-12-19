@@ -574,10 +574,30 @@ def location():
 </section>'''
     return page('location', 'Location · Red Panda Hostel &amp; Café, Chiang Mai', 'Red Panda Hostel is at 34/5 Hussadhisawee Road, across from Wat Santitham, a short walk to Chiang Mai’s old city.', body, og='exterior-sign')
 
+def wrg():
+    body = f'''
+<section class="page-hero dark" style="padding-bottom:56px">
+<div class="wrap">
+<p class="eyebrow">{t("WRG staff only", "สำหรับทีมงาน WRG เท่านั้น")}</p>
+<h1 class="h-xl">{t('Request a <span class="hl">team stay.</span>', 'ขอจอง<span class="hl">ที่พักสำหรับทีม</span>')}</h1>
+<p class="lead" style="margin:22px 0 0">{t("Send the team, dates, and how many women and men. The hostel blocks the beds and invoices WRG after the stay, so there is nothing to pay now.", "ส่งชื่อทีม วันที่ และจำนวนผู้หญิงและผู้ชาย โฮสเทลจะบล็อกเตียงไว้และออกใบแจ้งหนี้ให้ WRG หลังเข้าพัก ไม่ต้องชำระเงินตอนนี้")}</p>
+</div>
+</section>
+<section class="section" style="padding-top:48px">
+<div class="wrap" style="max-width:760px">
+<iframe data-tally-src="https://tally.so/embed/J1RZjK?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="WRG team stay request"></iframe>
+<p class="updated">{t("Trouble with the form? Email", "มีปัญหากับแบบฟอร์ม? อีเมล")} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div>
+</section>
+<script async src="https://tally.so/widgets/embed.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){{if(typeof Tally==="undefined"){{document.querySelectorAll("iframe[data-tally-src]").forEach(function(e){{e.src=e.dataset.tallySrc}})}}}});</script>'''
+    html_out = page('wrg', 'WRG team stays · Red Panda Hostel', 'Private request page for WRG team stays.', body)
+    return html_out.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5D6A54"/><path d="M18 46V18h15a9 9 0 0 1 0 18h-6v10z" fill="#FFF8EC"/><circle cx="46.5" cy="44.5" r="5" fill="#F5C518"/></svg>'
 
 if __name__ == '__main__':
-    for name, fn in [('index', home), ('rooms', rooms), ('reviews', reviews), ('gallery', gallery), ('location', location)]:
+    for name, fn in [('index', home), ('rooms', rooms), ('reviews', reviews), ('gallery', gallery), ('location', location), ('wrg', wrg)]:
         open(os.path.join(OUT, name + '.html'), 'w').write(fn())
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     print('built')
