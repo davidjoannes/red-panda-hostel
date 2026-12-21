@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261219t'
+VER = '20261221b'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -109,7 +109,7 @@ SCHEMA = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hostel","name":"Red Panda Hostel & Café","image":"https://redpandahostel.com/images/exterior-evening.jpg","url":"https://redpandahostel.com/",
 "address":{"@type":"PostalAddress","streetAddress":"34/5 Hussadhisawee Road, Si Phum","addressLocality":"Mueang Chiang Mai","addressRegion":"Chiang Mai","postalCode":"50200","addressCountry":"TH"},
 "geo":{"@type":"GeoCoordinates","latitude":18.7988155,"longitude":98.9797444},
-"checkinTime":"14:00","checkoutTime":"11:00","email":"redpandahostel@gmail.com","priceRange":"฿520–฿800",
+"checkinTime":"14:00","checkoutTime":"11:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿520–฿800",
 "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Air conditioning","value":true},{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],
 "sameAs":["https://www.instagram.com/redpanda_hostel","https://www.facebook.com/redpandahostel"]}
 </script>'''
@@ -122,6 +122,7 @@ FOOTER = f'''<footer class="site-footer">
 <p style="margin:10px 0 0">{t("Check-in 2 PM · Check-out 11 AM · Café 8 AM–7 PM daily", "เช็คอิน 14:00 · เช็คเอาท์ 11:00 · คาเฟ่ 8:00–19:00 ทุกวัน")}</p>
 </div>
 <div style="flex:1 1 200px;line-height:1.9">
+<a href="tel:{PHONE_TEL}">{PHONE}</a><br>
 <a href="mailto:{EMAIL}">{EMAIL}</a><br>
 <a href="{IG}" target="_blank" rel="noopener">Instagram</a><br>
 <a href="{FB}" target="_blank" rel="noopener">Facebook</a><br>
@@ -305,7 +306,7 @@ def bookbar():
 <label>{t('Guests', 'ผู้เข้าพัก')}<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
 <button type="button" class="btn" data-open-rates>{t('Check rates', 'เช็คราคา')}</button>
 </form>
-<p class="bookbar-note">{t('Free breakfast with every stay · <span data-nights>2</span> nights selected · Questions or groups: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้าฟรีทุกการเข้าพัก · <span data-nights>2</span> คืน · สอบถามหรือจองกลุ่ม: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
+<p class="bookbar-note">{t('Free breakfast with every stay · <span data-nights>2</span> nights selected · Questions or groups: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้าฟรีทุกการเข้าพัก · <span data-nights>2</span> คืน · สอบถามหรือจองกลุ่ม: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', '每次入住含免费早餐 · 已选 <span data-nights>2</span> 晚 · 团体或问题请致电 <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> 或邮件 <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
 <div class="rates" data-rates hidden>
 <div class="rates-panel" role="dialog" aria-modal="true" aria-label="Choose where to book">
 <button type="button" class="rates-x" data-close-rates aria-label="Close">×</button>
@@ -450,7 +451,7 @@ def rooms():
 <div class="feat"><h3>{t("Arriving late?", "มาถึงดึก?")}</h3><p>{t("Message us before 5 PM and we’ll get you in smoothly.", "ส่งข้อความหาเราก่อน 17:00 เราจะช่วยให้เข้าพักได้สะดวก")}</p></div>
 <div class="feat"><h3>{t("Free extras", "บริการฟรี")}</h3><p>{t("Breakfast, WiFi, towels, drinking water, lockers, luggage storage, and parking.", "อาหารเช้า WiFi ผ้าเช็ดตัว น้ำดื่ม ล็อกเกอร์ ฝากกระเป๋า และที่จอดรถ")}</p></div>
 <div class="feat"><h3>{t("House rules", "กฎของที่พัก")}</h3><p>{t("No smoking indoors, no pets, and no outside visitors upstairs, so everyone sleeps well.", "ห้ามสูบบุหรี่ในอาคาร ห้ามนำสัตว์เลี้ยง และห้ามบุคคลภายนอกขึ้นชั้นบน เพื่อให้ทุกคนพักผ่อนได้เต็มที่")}</p></div>
-<div class="feat"><h3>{t("Groups and teams", "กลุ่มและทีม")}</h3><p>{t("Booking a whole dorm or floor? Email us for group rates.", "ต้องการจองทั้งห้องหรือทั้งชั้น? อีเมลหาเราเพื่อขอราคากลุ่ม")} <a href="mailto:{EMAIL}" style="color:var(--gold)">{EMAIL}</a></p></div>
+<div class="feat"><h3>{t("Groups and teams", "กลุ่มและทีม")}</h3><p>{t("Booking a whole dorm or floor? Call or email us for group rates.", "ต้องการจองทั้งห้องหรือทั้งชั้น? โทรหรืออีเมลหาเราเพื่อขอราคากลุ่ม", "要包下整间宿舍或整层楼？请致电或发邮件询问团体价。")} <a href="tel:{PHONE_TEL}" style="color:var(--gold)">{PHONE}</a> · <a href="mailto:{EMAIL}" style="color:var(--gold)">{EMAIL}</a></p></div>
 </div>
 </div>
 </section>'''
@@ -578,6 +579,7 @@ def location():
 </div>
 <p class="eyebrow ink" style="margin-top:36px">{t("Say hi", "ติดต่อเรา")}</p>
 <div class="soc-row">
+<a class="soc-btn" href="tel:{PHONE_TEL}">☎ {PHONE}</a>
 <a class="soc-btn" href="mailto:{EMAIL}">✉ {EMAIL}</a>
 <a class="soc-btn" href="{IG}" target="_blank" rel="noopener"><img src="images/logos/instagram.svg" alt="">Instagram</a>
 <a class="soc-btn" href="{FB}" target="_blank" rel="noopener"><img src="images/logos/facebook.svg" alt="">Facebook</a>
