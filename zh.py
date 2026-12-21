@@ -3,7 +3,7 @@
 # Headlines carry <wbr> where a line may break; elsewhere Chinese headlines keep phrases together.
 ZH = {
  "34/5 Hussadhisawee Road, Si Phum, Mueang Chiang Mai 50200<br>Across from Wat Santitham": "34/5 Hussadhisawee Road, Si Phum, Mueang Chiang Mai 50200<br>Wat Santitham（三提坦寺）对面",
- "Check-in 2 PM · Check-out 11 AM · Café 8 AM–7 PM daily": "入住 14:00 · 退房 11:00 · 咖啡馆每天 8:00–19:00",
+ "Check-in 2 PM · Check-out 12 PM · Café 8 AM–7 PM daily": "入住 14:00 · 退房 12:00 · 咖啡馆每天 8:00–19:00",
  "Google Maps": "Google 地图",
  "Rooms": "房间",
  "Reviews": "住客评价",
@@ -102,7 +102,7 @@ ZH = {
  "Good to know": "入住须知",
  "House <span class=\"hl\">info</span>": "住宿<span class=\"hl\">信息</span>",
  "2 PM–7 PM": "14:00–19:00",
- "By 11 AM": "11:00 前",
+ "By 12 PM": "12:00 前",
  "Reception": "前台",
  "8 AM–5 PM": "8:00–17:00",
  "Ages": "年龄",

@@ -109,7 +109,7 @@ SCHEMA = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hostel","name":"Red Panda Hostel & Café","image":"https://redpandahostel.com/images/exterior-evening.jpg","url":"https://redpandahostel.com/",
 "address":{"@type":"PostalAddress","streetAddress":"34/5 Hussadhisawee Road, Si Phum","addressLocality":"Mueang Chiang Mai","addressRegion":"Chiang Mai","postalCode":"50200","addressCountry":"TH"},
 "geo":{"@type":"GeoCoordinates","latitude":18.7988155,"longitude":98.9797444},
-"checkinTime":"14:00","checkoutTime":"11:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿560–฿840",
+"checkinTime":"14:00","checkoutTime":"12:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿560–฿840",
 "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Air conditioning","value":true},{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],
 "sameAs":["https://www.instagram.com/redpanda_hostel","https://www.facebook.com/redpandahostel"]}
 </script>'''
@@ -119,7 +119,7 @@ FOOTER = f'''<footer class="site-footer">
 <div style="flex:1 1 320px">
 <img src="images/logos/logo-red-panda-sticker.png" alt="Red Panda" width="628" height="210" style="height:48px;width:auto">
 <p style="margin:14px 0 0">{t("34/5 Hussadhisawee Road, Si Phum, Mueang Chiang Mai 50200<br>Across from Wat Santitham", "34/5 ถนนหัสดิเสวี ต.ศรีภูมิ อ.เมืองเชียงใหม่ 50200<br>ตรงข้ามวัดสันติธรรม")}</p>
-<p style="margin:10px 0 0">{t("Check-in 2 PM · Check-out 11 AM · Café 8 AM–7 PM daily", "เช็คอิน 14:00 · เช็คเอาท์ 11:00 · คาเฟ่ 8:00–19:00 ทุกวัน")}</p>
+<p style="margin:10px 0 0">{t("Check-in 2 PM · Check-out 12 PM · Café 8 AM–7 PM daily", "เช็คอิน 14:00 · เช็คเอาท์ 12:00 · คาเฟ่ 8:00–19:00 ทุกวัน")}</p>
 </div>
 <div style="flex:1 1 200px;line-height:1.9">
 <a href="tel:{PHONE_TEL}">{PHONE}</a><br>
@@ -367,7 +367,7 @@ def home():
 <p class="eyebrow">{t("The café downstairs", "คาเฟ่ชั้นล่าง")}</p>
 <h2 class="h-lg">{t('Coffee first. <span class="hl">Then Chiang Mai.</span>', 'กาแฟก่อน <span class="hl">แล้วค่อยเที่ยวเชียงใหม่</span>')}</h2>
 <p class="lead" style="margin:20px 0 0">{t("Breakfast is made to order every morning and included with every stay. Stay for a latte made with beans from farms near Chiang Mai, homemade sodas, and a quiet table to work at.", "อาหารเช้าทำสดทุกเช้า รวมในทุกการเข้าพัก นั่งต่อกับลาเต้จากเมล็ดกาแฟฟาร์มใกล้เชียงใหม่ โซดาโฮมเมด และโต๊ะเงียบๆ สำหรับทำงาน")}</p>
-<div class="facts"><div class="fact"><small>{t("Café", "คาเฟ่")}</small><b>8 AM–7 PM</b></div><div class="fact"><small>{t("Check-in", "เช็คอิน")}</small><b>2 PM</b></div><div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>11 AM</b></div></div>
+<div class="facts"><div class="fact"><small>{t("Café", "คาเฟ่")}</small><b>8 AM–7 PM</b></div><div class="fact"><small>{t("Check-in", "เช็คอิน")}</small><b>2 PM</b></div><div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>12 PM</b></div></div>
 </div>
 <div class="cafe-pics">{img("breakfast-table", "Guests laughing over breakfast", sm=False)}{img("barista", "Barista at the espresso machine")}{img("iced-coffee", "Iced coffee with honey")}</div>
 </div>
@@ -443,7 +443,7 @@ def rooms():
 <h2 class="h-lg">{t('House <span class="hl">info</span>', 'ข้อมูล<span class="hl">ที่พัก</span>')}</h2>
 <div class="facts">
 <div class="fact"><small>{t("Check-in", "เช็คอิน")}</small><b>{t("2 PM–7 PM", "14:00–19:00")}</b></div>
-<div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>{t("By 11 AM", "ก่อน 11:00")}</b></div>
+<div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>{t("By 12 PM", "ก่อน 12:00")}</b></div>
 <div class="fact"><small>{t("Reception", "แผนกต้อนรับ")}</small><b>{t("8 AM–5 PM", "8:00–17:00")}</b></div>
 <div class="fact"><small>{t("Ages", "อายุ")}</small><b>18+</b></div>
 </div>
