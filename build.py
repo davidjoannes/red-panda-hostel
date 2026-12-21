@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261221b'
+VER = '20261221c'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -427,7 +427,7 @@ def rooms():
 <p class="eyebrow">{t("Rooms · 28 dorm beds and a private room", "ห้องพัก · 28 เตียงหอพักและห้องส่วนตัว")}</p>
 <h1 class="h-xl">{t('Rooms that feel like <span class="hl">yours.</span>', 'ห้องที่รู้สึกเหมือน<span class="hl">บ้าน</span>')}</h1>
 <p class="lead" style="margin:22px 0 0">{t("Men’s dorms on the second floor. A female-only third floor. A private room for couples and friends. Every stay comes with breakfast.", "ห้องรวมชายที่ชั้น 2 ชั้น 3 สำหรับผู้หญิงเท่านั้น และห้องส่วนตัวสำหรับคู่รักหรือเพื่อน ทุกการเข้าพักรวมอาหารเช้า")}</p>
-<div class="row"><a href="./#book" class="btn">{t("Check availability", "เช็คห้องว่าง")}</a></div>
+<div class="row"><a href="./#book" class="btn">{t("Check availability", "เช็คห้องว่าง")}</a> <a href="beds" class="btn btn-outline">{t("See the bunks in 3D", "ดูเตียงแบบ 3 มิติ", "3D 查看床位")}</a></div>
 </div>
 <div class="photo" style="aspect-ratio:4/3">{img("dorm-friends", "Three friends in a dorm room", sm=False, eager=True)}</div>
 </div>
@@ -646,10 +646,41 @@ def wrg():
     html_out = page('wrg', 'WRG team stays · Red Panda Hostel', 'Private request page for WRG team stays.', body)
     return html_out.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1).replace('<body>', '<body class="no-fab">', 1)
 
+from beds_parts import BEDS_CSS, BEDS_JS
+def beds():
+    rooms = [('201','2nd floor · boys','ชั้น 2 · ชาย','二楼 · 男生'),('202','2nd floor · boys','ชั้น 2 · ชาย','二楼 · 男生'),
+             ('301','3rd floor · girls','ชั้น 3 · หญิง','三楼 · 女生'),('302','3rd floor · girls','ชั้น 3 · หญิง','三楼 · 女生')]
+    tabs = '\n'.join(f'<button type="button" id="r{n}" aria-pressed="{"true" if n=="301" else "false"}">{t("Room", "ห้อง", "房间")} {n} <small>{t(en, th, zh)}</small></button>' for n,en,th,zh in rooms)
+    body = f'''{BEDS_CSS}
+<div class="beds-head">
+<div>
+<h1>{t("Top bunk or bottom bunk?", "เตียงบนหรือเตียงล่าง?", "上铺还是下铺？")}</h1>
+<p>{t("Every bed has a letter. An arrow pointing up means top bunk, an arrow pointing down means bottom bunk. Tap a bed, and drag to look around.", "ทุกเตียงมีตัวอักษร ลูกศรชี้ขึ้นคือเตียงบน ลูกศรชี้ลงคือเตียงล่าง แตะที่เตียงและลากเพื่อหมุนดูห้อง", "每张床都有字母。箭头朝上是上铺，箭头朝下是下铺。点一下床位，拖动可以转动房间。")}</p>
+</div>
+<div class="beds-tabs" role="group" aria-label="Choose a room">
+{tabs}
+</div>
+</div>
+<div class="beds-main">
+<div id="stage" aria-label="3D model of the dorm room">
+<div id="hint">{t("Drag to turn · pinch or scroll to zoom", "ลากเพื่อหมุน · ซูมด้วยสองนิ้วหรือเลื่อน", "拖动旋转 · 双指或滚轮缩放")}</div>
+<button type="button" id="reset">{t("Reset view", "รีเซ็ตมุมมอง", "重置视角")}</button>
+</div>
+<aside class="beds-side">
+<h2>{t("Bed finder", "ค้นหาเตียง", "找床位")}</h2>
+<div><div id="pick">—</div><p id="pickTxt">Tap a bed in the room or a letter below.</p></div>
+<div class="grid" id="grid"></div>
+<div class="legend"><span class="k-top">{t("Top bunk", "เตียงบน", "上铺")}</span><span class="k-bot">{t("Bottom bunk", "เตียงล่าง", "下铺")}</span></div>
+<p class="note">{t("Want a top or bottom bunk? Reply to your booking email with your choice. Bed choices are subject to availability and confirmed at check-in.", "อยากได้เตียงบนหรือเตียงล่าง? ตอบกลับอีเมลยืนยันการจองของคุณ การเลือกเตียงขึ้นอยู่กับเตียงที่ว่าง และจะยืนยันตอนเช็คอิน", "想要上铺还是下铺？直接回复预订确认邮件告诉我们。床位视空余情况而定，入住登记时确认。")}</p>
+</aside>
+</div>
+{BEDS_JS}'''
+    return page('beds', 'Bunk guide · Red Panda Hostel &amp; Café, Chiang Mai', 'See our Chiang Mai dorms in 3D and check which bed letters are top or bottom bunks.', body, og='dorm-bunks')
+
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5D6A54"/><path d="M18 46V18h15a9 9 0 0 1 0 18h-6v10z" fill="#FFF8EC"/><circle cx="46.5" cy="44.5" r="5" fill="#F5C518"/></svg>'
 
 if __name__ == '__main__':
-    for name, fn in [('index', home), ('rooms', rooms), ('reviews', reviews), ('gallery', gallery), ('location', location), ('wrg', wrg)]:
+    for name, fn in [('index', home), ('rooms', rooms), ('reviews', reviews), ('gallery', gallery), ('location', location), ('wrg', wrg), ('beds', beds)]:
         open(os.path.join(OUT, name + '.html'), 'w').write(fn())
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     if MISSING_ZH: print('missing Chinese:', len(MISSING_ZH), sorted(MISSING_ZH)[:10])
