@@ -24,7 +24,7 @@ HOTELS = svg_file('hotelsdotcom')
 
 # ---------- facts (checked Dec 19, 2026) ----------
 GMAPS = 'https://maps.app.goo.gl/93bPWGRK7kcnpus56'
-GREVIEW = 'https://bit.ly/redpandahostelreview'
+GREVIEW = 'https://search.google.com/local/writereview?placeid=ChIJwUYs5fI72jARlVFokOLYma8'
 LINKS = {
     'google': GMAPS,
     'agoda': 'https://www.agoda.com/partners/partnersearch.aspx?hid=41592561',
