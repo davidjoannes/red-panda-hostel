@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TM30 · Red Panda Hostel staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Anuphan:wght@400;600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#14110f,#f3eee9);--mut:light-dark(#5d5650,#b5aca4);--red:#5D6A54;--soft:light-dark(#f1efe4,#1e221b);--line:light-dark(#e4ddd6,#3a2f2a);--ok:light-dark(#1f7a3e,#6fd19a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans","Anuphan",system-ui,sans-serif;overflow-x:clip}
+:lang(th) body,html[lang=th] body{font-family:"Anuphan","Instrument Sans",system-ui,sans-serif}
+h1,h2{font-family:"Sofia Sans Condensed","Anuphan",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+html[lang=th] h1,html[lang=th] h2{font-family:"Anuphan",sans-serif;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit;font-size:16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:22px 0 26px}
+.top{display:flex;justify-content:flex-end;margin-bottom:6px}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.7);border-radius:999px;overflow:hidden}
+.lang button{background:none;color:#fff;border:0;min-height:40px;padding:0 16px;font-weight:600;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+header h1{font-size:clamp(30px,6vw,48px)}
+header p{margin:8px 0 0;max-width:64ch;opacity:.95}
+</style>
+<header><div class="wrap">
+<div class="top"><div class="lang" role="group" aria-label="Language"><button id="l-th" aria-pressed="true">ไทย</button><button id="l-en" aria-pressed="false">English</button></div></div>
+<h1 data-t="title"></h1>
+<p data-t="intro"></p>
+</div></header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+.step{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.step b{display:block;color:var(--red);font-size:20px}
+.step p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+</style>
+<section class="wrap"><div class="steps">
+<div class="step"><b data-t="s1h"></b><p data-t="s1"></p></div>
+<div class="step"><b data-t="s2h"></b><p data-t="s2"></p></div>
+<div class="step"><b data-t="s3h"></b><p data-t="s3"></p></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.drop{position:relative;display:block;border:2px dashed var(--red);border-radius:14px;background:var(--soft);padding:28px 18px;text-align:center;cursor:pointer}
+.drop.alt{border-style:dotted;background:transparent}
+.drop:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.drop strong{font-size:19px;display:block}
+.drop span{color:var(--mut);font-size:14px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.bar label{font-weight:600}
+select,input[type=date],.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+.btn{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}
+.ghost{cursor:pointer;font-weight:600}
+.btn:disabled,.ghost:disabled{opacity:.45;cursor:default}
+#msg{margin:8px 0;font-weight:600;min-height:1.6em}
+.err{color:var(--red)}.good{color:var(--ok)}
+</style>
+<section class="wrap">
+<div class="two">
+<label class="drop" id="drop"><input type="file" id="file" accept=".csv,.xls,.xlsx"><strong data-t="dropT"></strong><span data-t="dropS"></span></label>
+<label class="drop alt" id="pdrop"><input type="file" id="pfile" accept="image/*" multiple><strong data-t="photoT"></strong><span data-t="photoS"></span></label>
+</div>
+<div class="bar">
+<label for="day" data-t="dayL"></label><select id="day"></select>
+<input type="date" id="newday" aria-label="Add a date">
+<button class="btn" id="save" disabled data-t="save"></button>
+</div>
+<div id="msg" role="status"></div>
+</section>
+
+<style>
+.review{border:2px solid var(--red);border-radius:12px;padding:16px;margin:0 0 18px}
+.review h2{font-size:24px;margin:0 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.grid label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);font-weight:600}
+.grid input,.grid select{min-height:42px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px;margin-top:3px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<section class="wrap"><div id="reviews"></div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;margin:6px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tr.bad td{background:light-dark(#fbeaec,#2a1416)}
+.err{color:#c8102e!important}
+td .x{border:0;background:none;color:var(--red);cursor:pointer;font-size:14px;min-height:32px}
+h2{font-size:26px;margin:18px 0 6px}
+.note{color:var(--mut);font-size:14px}
+</style>
+<section class="wrap" id="out" hidden>
+<h2 id="h-ok"></h2>
+<div class="scroll"><table id="t-ok"></table></div>
+<div id="badbox" hidden>
+<h2 id="h-bad"></h2>
+<p class="note" data-t="badNote"></p>
+<div class="scroll"><table id="t-bad"></table></div>
+</div>
+<p class="note" id="skipped"></p>
+</section>
+
+<style>footer{margin:30px 0;color:var(--mut);font-size:14px}</style>
+<footer class="wrap" data-t="foot"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const NAT={"theislamicstateofafghanistan":"AFG","islamicstateofafghanistan":"AFG","afg":"AFG","therepublicofalbania":"ALB","republicofalbania":"ALB","alb":"ALB","thepeplesdemocraticrepublicofalgeria":"DZA","peplesdemocraticrepublicofalgeria":"DZA","dza":"DZA","theunitedstatesofamerica":"USA","unitedstatesofamerica":"USA","usa":"USA","republicofangola":"AGO","ago":"AGO","argentinerepublic":"ARG","arg":"ARG","australia":"AUS","aus":"AUS","therepublicofaustria":"AUT","republicofaustria":"AUT","aut":"AUT","theprincipalityofandorra":"AND","principalityofandorra":"AND","and":"AND","almadinah":"ALD","ald":"ALD","antiguaandbarbuda":"ATG","atg":"ATG","therepublicofarmenia":"ARM","republicofarmenia":"ARM","arm":"ARM","theazerbaijanirepublic":"AZE","azerbaijanirepublic":"AZE","aze":"AZE","anguilla":"AIA","aia":"AIA","netherlandsantilles":"ANT","ant":"ANT","frenchsouthernterriories":"ATF","atf":"ATF","aruba":"AWB","awb":"AWB","americasamoa":"ASM","asm":"ASM","thecommonwealthofthebahamas":"BHS","commonwealthofthebahamas":"BHS","bhs":"BHS","thestateofbahrain":"BHR","stateofbahrain":"BHR","bhr":"BHR","thepeoplesrepublicofbangladesh":"BGD","peoplesrepublicofbangladesh":"BGD","bgd":"BGD","barbados":"BRB","brb":"BRB","thekingdomofbelgium":"BEL","kingdomofbelgium":"BEL","bel":"BEL","bermuda":"BMU","bmu":"BMU","plurinationalstateofbolivia":"BOL","bol":"BOL","therepublicofbotswana":"BWA","republicofbotswana":"BWA","bwa":"BWA","federativerepublicofbrazil":"BRA","bra":"BRA","theunitedkingdomofgreatbritain":"GBR","unitedkingdomofgreatbritain":"GBR","gbr":"GBR","britishhk":"B13","b":"B13","bruneidarussalam":"BRN","brn":"BRN","therepublicofbulgaria":"BGR","republicofbulgaria":"BGR","bgr":"BGR","theunionofmyanmar":"MMR","unionofmyanmar":"MMR","mmr":"MMR","britishcolony":"B17","republicofbenin":"BEN","ben":"BEN","republicofburundi":"BDI","bdi":"BDI","thekingdomofbhutan":"BTN","kingdomofbhutan":"BTN","btn":"BTN","belize":"BLZ","blz":"BLZ","burkinahfaso":"BFA","bfa":"BFA","bosniaandherzegovina":"BIH","bih":"BIH","therepublicofbelarus":"BLR","republicofbelarus":"BLR","blr":"BLR","bouvetisland":"BVT","bvt":"BVT","unitedkingdomofgreatbritianandnorthernireland":"GBN","gbn":"GBN","thekingdomofcambodia":"KHM","kingdomofcambodia":"KHM","khm":"KHM","republicofcameroon":"CMR","cmr":"CMR","canada":"CAN","can":"CAN","carolineislands":"C04","c":"C04","caymanislands":"CYM","cym":"CYM","centralafricarepublic":"CAF","caf":"CAF","thedemocraticsocialistrepublicofsrilanka":"LKA","democraticsocialistrepublicofsrilanka":"LKA","lka":"LKA","republicofchad":"TCD","tcd":"TCD","therepublicofchile":"CHL","republicofchile":"CHL","chl":"CHL","thepeoplesrepublicofchina":"CHN","peoplesrepublicofchina":"CHN","chn":"CHN","therepublicofcolombia":"COL","republicofcolombia":"COL","col":"COL","therepublicofthecongo":"COG","republicofthecongo":"COG","cog":"COG","therepublicofcostarica":"CRI","republicofcostarica":"CRI","cri":"CRI","therepublicofcuba":"CUB","republicofcuba":"CUB","cub":"CUB","curacao":"C15","therepublicofcyprus":"CYP","republicofcyprus":"CYP","cyp":"CYP","czechrepublic":"CZE","cze":"CZE","therepublicofcapeverde":"CPV","republicofcapeverde":"CPV","cpv":"CPV","theisiamicfederalrepublicofthecomoros":"COM","isiamicfederalrepublicofthecomoros":"COM","com":"COM","thecookislands":"COK","cookislands":"COK","cok":"COK","therepublicofcroatia":"HRV","republicofcroatia":"HRV","hrv":"HRV","cocoskeelingislands":"CCK","cck":"CCK","christmasisland":"CXR","cxr":"CXR","democraticrepublicofthecongo":"COD","cod":"COD","daito":"D02","d":"D02","thekingdomofdenmark":"DNK","kingdomofdenmark":"DNK","dnk":"DNK","thedominicanrepublic":"DOM","dominicanrepublic":"DOM","dom":"DOM","thekingdomofnetherlands":"NLD","kingdomofnetherlands":"NLD","nld":"NLD","dinamarcz":"DIM","dim":"DIM","dvoike":"D07","therepublicofdjibouti":"DJI","republicofdjibouti":"DJI","dji":"DJI","thecommonwealthofdominica":"DMA","commonwealthofdominica":"DMA","dma":"DMA","eastgerman":"E01","e":"E01","republicofecuador":"ECU","ecu":"ECU","thearabrepublicofegypt":"EGY","arabrepublicofegypt":"EGY","egy":"EGY","federaldemocraticrepublicofethiopia":"ETH","eth":"ETH","therepublicofelsalvador":"SLV","republicofelsalvador":"SLV","slv":"SLV","republicofequatorialguinea":"GNQ","gnq":"GNQ","estonia":"EST","est":"EST","eritrea":"ERI","eri":"ERI","republiceasttimor":"TMP","tmp":"TMP","faeroes":"FRO","fro":"FRO","therepublicoffiji":"FJI","republicoffiji":"FJI","fji":"FJI","therepublicoffinland":"FIN","republicoffinland":"FIN","fin":"FIN","thefrancerepublic":"FRA","francerepublic":"FRA","fra":"FRA","falklandislandsmalvinas":"FLK","flk":"FLK","francemetropolitan":"FXX","fxx":"FXX","gaboneserepublic":"GAB","gab":"GAB","theislamrepublicofthegambia":"GMB","islamrepublicofthegambia":"GMB","gmb":"GMB","thefederalrepublicofgermany":"DEU","federalrepublicofgermany":"DEU","deu":"DEU","republicofghana":"GHA","gha":"GHA","thehellenicrepublic":"GRC","hellenicrepublic":"GRC","grc":"GRC","greenland":"GRL","grl":"GRL","guadeloupe":"GLP","glp":"GLP","therepublicofguatemala":"GTM","republicofguatemala":"GTM","gtm":"GTM","republicofguinea":"GIN","gin":"GIN","cooperativerepublicofguyana":"GUY","guy":"GUY","guam":"GUM","gum":"GUM","grenada":"GRD","grd":"GRD","republicofguineabissau":"GNB","gnb":"GNB","georgia":"GEO","geo":"GEO","gibraltar":"GIB","gib":"GIB","frenchguiana":"GUF","guf":"GUF","therepublicofhaiti":"HTI","republicofhaiti":"HTI","hti":"HTI","therepublicofhonduras":"HND","republicofhonduras":"HND","hnd":"HND","therepublicofhungary":"HUN","republicofhungary":"HUN","hun":"HUN","chinahongkong":"HKG","hkg":"HKG","heardandmcdonaldislands":"HMD","hmd":"HMD","therepublicoficeland":"ISL","republicoficeland":"ISL","isl":"ISL","therepublicofindia":"IND","republicofindia":"IND","ind":"IND","therepublicofindonesia":"IDN","republicofindonesia":"IDN","idn":"IDN","theislamicrepublicofiran":"IRN","islamicrepublicofiran":"IRN","irn":"IRN","therepublicofiraq":"IRQ","republicofiraq":"IRQ","irq":"IRQ","ireland":"IRL","irl":"IRL","thestateofisrael":"ISR","stateofisrael":"ISR","isr":"ISR","theitalianrepublic":"ITA","italianrepublic":"ITA","ita":"ITA","republicofcotedivoire":"CIV","civ":"CIV","britishindianoceanterr":"IOT","iot":"IOT","jamaica":"JAM","jam":"JAM","japan":"JPN","jpn":"JPN","thehashemitekingdomofjordan":"JOR","hashemitekingdomofjordan":"JOR","jor":"JOR","republicofkenya":"KEN","ken":"KEN","therepublicofkorea":"KOR","republicofkorea":"KOR","kor":"KOR","thestateofkuwait":"KWT","stateofkuwait":"KWT","kwt":"KWT","kiribati":"KIR","kir":"KIR","thedemocralicpeoplesrepublicofkorea":"PRK","democralicpeoplesrepublicofkorea":"PRK","prk":"PRK","therepublicofkazakhstan":"KAZ","republicofkazakhstan":"KAZ","kaz":"KAZ","thekyrgysrepublicof":"KGZ","kyrgysrepublicof":"KGZ","kgz":"KGZ","republicofkosovo":"RKS","rks":"RKS","thelaopeoplesdemocraticrepublic":"LAO","laopeoplesdemocraticrepublic":"LAO","lao":"LAO","thelebanonrepublic":"LBN","lebanonrepublic":"LBN","lbn":"LBN","thekingdomoflesotho":"LSO","kingdomoflesotho":"LSO","lso":"LSO","republicofliberia":"LBR","lbr":"LBR","thesocialistpeopleslibyanarabjamahiriya":"LBY","socialistpeopleslibyanarabjamahiriya":"LBY","lby":"LBY","theprincipalityofliechtenstein":"LIE","principalityofliechtenstein":"LIE","lie":"LIE","thegrandduchyofluxemburg":"LUX","grandduchyofluxemburg":"LUX","lux":"LUX","therepublicoflatvia":"LVA","republicoflatvia":"LVA","lva":"LVA","therepublicoflithuania":"LTU","republicoflithuania":"LTU","ltu":"LTU","therepublicofmalawi":"MWI","republicofmalawi":"MWI","mwi":"MWI","malaysia":"MYS","mys":"MYS","republicofmali":"MLI","mli":"MLI","therepublicofmalta":"MLT","republicofmalta":"MLT","mlt":"MLT","martinique":"MTQ","mtq":"MTQ","theislamicrepublicofmauritania":"MRT","islamicrepublicofmauritania":"MRT","mrt":"MRT","theunitedmexicanstates":"MEX","unitedmexicanstates":"MEX","mex":"MEX","theprincipalityofmonaco":"MCO","principalityofmonaco":"MCO","mco":"MCO","mongolia":"MNG","mng":"MNG","thekingdomofmorocco":"MAR","kingdomofmorocco":"MAR","mar":"MAR","therepublicofmozambique":"MOZ","republicofmozambique":"MOZ","moz":"MOZ","thefederatedstatesofmicronesia":"FSM","federatedstatesofmicronesia":"FSM","fsm":"FSM","therepublicofmaldives":"MDV","republicofmaldives":"MDV","mdv":"MDV","therepublicofmauritius":"MUS","republicofmauritius":"MUS","mus":"MUS","mariana":"MNP","mnp":"MNP","therepublicofmadagascar":"MDG","republicofmadagascar":"MDG","mdg":"MDG","theformeryugoslavrepublicofmacedonia":"MKD","formeryugoslavrepublicofmacedonia":"MKD","mkd":"MKD","therepublicofmoldova":"MDA","republicofmoldova":"MDA","mda":"MDA","turkmenistan":"TKM","tkm":"TKM","therepublicofthemarshallislands":"MHL","republicofthemarshallislands":"MHL","mhl":"MHL","macao":"MAC","mac":"MAC","crnagoramontenegro":"MNE","mne":"MNE","montserrat":"MSR","msr":"MSR","mayotte":"MYT","myt":"MYT","federaldemocraticrepublicofnepal":"NPL","npl":"NPL","therepublicofguinea":"N02","n":"N02","newzealand":"NZL","nzl":"NZL","therepublicofnicaragua":"NIC","republicofnicaragua":"NIC","nic":"NIC","republicofniger":"NER","ner":"NER","federalrepublicofnigeria":"NGA","nga":"NGA","thekingdomofnorway":"NOR","kingdomofnorway":"NOR","nor":"NOR","therepublicofnauru":"NRU","republicofnauru":"NRU","nru":"NRU","therepublicofnamibia":"NAM","republicofnamibia":"NAM","nam":"NAM","newcaledonia":"NCL","ncl":"NCL","norfolkisland":"NFK","nfk":"NFK","niue":"NIU","niu":"NIU","thesultanateofoman":"OMN","sultanateofoman":"OMN","omn":"OMN","theislamicrepublicofpakistan":"PAK","islamicrepublicofpakistan":"PAK","pak":"PAK","palestine":"PLT","plt":"PLT","republicofpanama":"PAN","pan":"PAN","papuanewguinea":"PNG","png":"PNG","republicofparaguay":"PRY","pry":"PRY","republicofperu":"PER","per":"PER","therepublicofthephilippines":"PHL","republicofthephilippines":"PHL","phl":"PHL","therepublicofpoland":"POL","republicofpoland":"POL","pol":"POL","theportugalrepublic":"PRT","portugalrepublic":"PRT","prt":"PRT","princeble":"P10","p":"P10","puertorica":"PRI","pri":"PRI","therepublicofpalau":"PLW","republicofpalau":"PLW","plw":"PLW","pitcairn":"PCN","pcn":"PCN","frenchpolynesia":"PYF","pyf":"PYF","thestateofqatar":"QAT","stateofqatar":"QAT","qat":"QAT","reunionisland":"REU","reu":"REU","romania":"ROU","rou":"ROU","therussianfederation":"RUS","russianfederation":"RUS","rus":"RUS","therwandeserepublic":"RWA","rwandeserepublic":"RWA","rwa":"RWA","solomonislands":"SLB","slb":"SLB","thekingdomofsaudiarabia":"SAU","kingdomofsaudiarabia":"SAU","sau":"SAU","thedemocraticrepublicofsaotomeandprincipe":"STP","democraticrepublicofsaotomeandprincipe":"STP","stp":"STP","scotland":"GBR","sct":"SCT","republicofsenegal":"SEN","sen":"SEN","republicofsierraleone":"SLE","sle":"SLE","therepublicofsingapore":"SGP","republicofsingapore":"SGP","sgp":"SGP","thesomalidemocraticrepublic":"SOM","somalidemocraticrepublic":"SOM","som":"SOM","therepublicofsouthafrica":"ZAF","republicofsouthafrica":"ZAF","zaf":"ZAF","thekingdomofspain":"ESP","kingdomofspain":"ESP","esp":"ESP","spanishsahara":"S14","s":"S14","republicofthesudan":"SDN","sdn":"SDN","republicofsuriname":"SUR","sur":"SUR","thekingdomofswaziland":"SWZ","kingdomofswaziland":"SWZ","swz":"SWZ","thekingdomofsweden":"SWE","kingdomofsweden":"SWE","swe":"SWE","theswissconfederation":"CHE","swissconfederation":"CHE","che":"CHE","thesyrianarabrepublic":"SYR","syrianarabrepublic":"SYR","syr":"SYR","stateless":"XXA","xxa":"XXA","therepublicofsamoa":"WSM","republicofsamoa":"WSM","wsm":"WSM","therepublicofseychelles":"SYC","republicofseychelles":"SYC","syc":"SYC","therepublicofsanmarino":"SMR","republicofsanmarino":"SMR","smr":"SMR","saintlucia":"LCA","lca":"LCA","stchristophernevis":"KNA","kna":"KNA","saintvincentandthegrenadines":"VCT","vct":"VCT","therepublicofslovenia":"SVN","republicofslovenia":"SVN","svn":"SVN","theslovakrepublic":"SVK","slovakrepublic":"SVK","svk":"SVK","southgeorgiaandthesouthsandwichislands":"SGS","sgs":"SGS","sthelena":"SHN","shn":"SHN","svalbardandjanmayenislands":"SJM","sjm":"SJM","stpeirreandmiquelon":"SPM","spm":"SPM","serbia":"SRB","srb":"SRB","republicofsouthsudan":"SSD","ssd":"SSD","taiwan":"TWN","twn":"TWN","theunitedrepublicoftanzania":"TZA","unitedrepublicoftanzania":"TZA","tza":"TZA","thekingdomofthailand":"THA","kingdomofthailand":"THA","tha":"THA","republicoftogo":"TGO","tgo":"TGO","republicoftrinidadandtobago":"TTO","tto":"TTO","therepublicoftunisia":"TUN","republicoftunisia":"TUN","tun":"TUN","therepublicofturkey":"TUR","republicofturkey":"TUR","tur":"TUR","thekingdomoftonga":"TON","kingdomoftonga":"TON","ton":"TON","trustpacific":"T10","t":"T10","tuvalu":"TUV","tuv":"TUV","therepublicoftajikistan":"TJK","republicoftajikistan":"TJK","tjk":"TJK","turksandcaicosislands":"TCA","tca":"TCA","tokelau":"TKL","tkl":"TKL","timorleste":"TLS","tls":"TLS","republicofuganda":"UGA","uga":"UGA","theeasternrepublicofuruguay":"URY","easternrepublicofuruguay":"URY","ury":"URY","theunitedarabemirates":"ARE","unitedarabemirates":"ARE","are":"ARE","unknown":"XXX","xxx":"XXX","ukraine":"UKR","ukr":"UKR","therepublicofuzbekistans":"UZB","republicofuzbekistans":"UZB","uzb":"UZB","unitednation":"UNO","uno":"UNO","unitedstatesminoroutlyingislands":"UMI","umi":"UMI","specializedagencyofunitednations":"UNA","una":"UNA","utopia":"UTO","uto":"UTO","vaticancitystatetheholysee":"VAT","vat":"VAT","bolivarianrepublicofvenezuela":"VEN","ven":"VEN","thesocialistrepublicofvietnam":"VNM","socialistrepublicofvietnam":"VNM","vnm":"VNM","therepublicofvanuatu":"VUT","republicofvanuatu":"VUT","vut":"VUT","virginislands":"VIS","vis":"VIS","wallisandfutunaislands":"WLF","wlf":"WLF","refugeeconvention":"XXB","xxb":"XXB","refugeeother":"XXC","xxc":"XXC","therepublicofyemen":"YEM","republicofyemen":"YEM","yem":"YEM","thefederalrepublicofyogoslavia":"YUG","federalrepublicofyogoslavia":"YUG","yug":"YUG","yemenrep":"Y03","y":"Y03","therepublicofzambia":"ZMB","republicofzambia":"ZMB","zmb":"ZMB","zaire":"ZAR","zar":"ZAR","therepublicofzimbabwe":"ZIM","republicofzimbabwe":"ZIM","zim":"ZIM","therepublicofzimbabwezwe":"ZWE","republicofzimbabwezwe":"ZWE","zwe":"ZWE","afghanistan":"AFG","islamicrepublicofafghanistan":"AFG","af":"AFG","angola":"AGO","ao":"AGO","ai":"AIA","albania":"ALB","al":"ALB","andorra":"AND","ad":"AND","ae":"ARE","argentina":"ARG","ar":"ARG","armenia":"ARM","am":"ARM","americansamoa":"ASM","as":"ASM","frenchsouthernterritories":"ATF","tf":"ATF","ag":"ATG","au":"AUS","austria":"AUT","at":"AUT","azerbaijan":"AZE","republicofazerbaijan":"AZE","az":"AZE","burundi":"BDI","bi":"BDI","belgium":"BEL","be":"BEL","benin":"BEN","bj":"BEN","burkinafaso":"BFA","bf":"BFA","bangladesh":"BGD","bd":"BGD","bulgaria":"BGR","bg":"BGR","bahrain":"BHR","kingdomofbahrain":"BHR","bh":"BHR","bahamas":"BHS","bs":"BHS","republicofbosniaandherzegovina":"BIH","ba":"BIH","belarus":"BLR","by":"BLR","bz":"BLZ","bm":"BMU","boliviaplurinationalstateof":"BOL","bolivia":"BOL","bo":"BOL","brazil":"BRA","br":"BRA","bb":"BRB","bn":"BRN","bhutan":"BTN","bt":"BTN","bv":"BVT","botswana":"BWA","bw":"BWA","centralafricanrepublic":"CAF","cf":"CAF","ca":"CAN","cc":"CCK","switzerland":"CHE","ch":"CHE","chile":"CHL","cl":"CHL","china":"CHN","cn":"CHN","ctedivoire":"CIV","republicofctedivoire":"CIV","ci":"CIV","cameroon":"CMR","cm":"CMR","congothedemocraticrepublicofthe":"COD","cd":"COD","congo":"COG","cg":"COG","ck":"COK","colombia":"COL","co":"COL","comoros":"COM","unionofthecomoros":"COM","km":"COM","caboverde":"CPV","republicofcaboverde":"CPV","cv":"CPV","costarica":"CRI","cr":"CRI","cuba":"CUB","cu":"CUB","cx":"CXR","ky":"CYM","cyprus":"CYP","cy":"CYP","czechia":"CZE","cz":"CZE","germany":"DEU","de":"DEU","djibouti":"DJI","dj":"DJI","dominica":"DMA","dm":"DMA","denmark":"DNK","dk":"DNK","do":"DOM","algeria":"DZA","peoplesdemocraticrepublicofalgeria":"DZA","dz":"DZA","ecuador":"ECU","ec":"ECU","egypt":"EGY","eg":"EGY","thestateoferitrea":"ERI","er":"ERI","spain":"ESP","es":"ESP","republicofestonia":"EST","ee":"EST","ethiopia":"ETH","et":"ETH","finland":"FIN","fi":"FIN","fiji":"FJI","fj":"FJI","fk":"FLK","france":"FRA","frenchrepublic":"FRA","fr":"FRA","faroeislands":"FRO","fo":"FRO","micronesiafederatedstatesof":"FSM","fm":"FSM","gabon":"GAB","ga":"GAB","unitedkingdom":"GBR","unitedkingdomofgreatbritainandnorthernireland":"GBR","gb":"GBR","ge":"GEO","ghana":"GHA","gh":"GHA","gi":"GIB","guinea":"GIN","gn":"GIN","gp":"GLP","gambia":"GMB","republicofthegambia":"GMB","gm":"GMB","guineabissau":"GNB","gw":"GNB","equatorialguinea":"GNQ","gq":"GNQ","greece":"GRC","gr":"GRC","gd":"GRD","gl":"GRL","guatemala":"GTM","gt":"GTM","gf":"GUF","gu":"GUM","guyana":"GUY","republicofguyana":"GUY","gy":"GUY","hongkong":"HKG","hongkongspecialadministrativeregionofchina":"HKG","hk":"HKG","heardislandandmcdonaldislands":"HMD","hm":"HMD","honduras":"HND","hn":"HND","croatia":"HRV","hr":"HRV","haiti":"HTI","ht":"HTI","hungary":"HUN","hu":"HUN","indonesia":"IDN","id":"IDN","india":"IND","in":"IND","britishindianoceanterritory":"IOT","io":"IOT","ie":"IRL","iranislamicrepublicof":"IRN","iran":"IRN","ir":"IRN","iraq":"IRQ","iq":"IRQ","iceland":"ISL","is":"ISL","israel":"ISR","il":"ISR","italy":"ITA","it":"ITA","jm":"JAM","jordan":"JOR","jo":"JOR","jp":"JPN","kazakhstan":"KAZ","kz":"KAZ","kenya":"KEN","ke":"KEN","kyrgyzstan":"KGZ","kyrgyzrepublic":"KGZ","kg":"KGZ","cambodia":"KHM","kh":"KHM","republicofkiribati":"KIR","ki":"KIR","saintkittsandnevis":"KNA","kn":"KNA","korearepublicof":"KOR","southkorea":"KOR","kr":"KOR","kuwait":"KWT","kw":"KWT","laos":"LAO","la":"LAO","lebanon":"LBN","lebaneserepublic":"LBN","lb":"LBN","liberia":"LBR","lr":"LBR","libya":"LBY","ly":"LBY","lc":"LCA","liechtenstein":"LIE","li":"LIE","srilanka":"LKA","lk":"LKA","lesotho":"LSO","ls":"LSO","lithuania":"LTU","lt":"LTU","luxembourg":"LUX","grandduchyofluxembourg":"LUX","lu":"LUX","latvia":"LVA","lv":"LVA","macaospecialadministrativeregionofchina":"MAC","mo":"MAC","morocco":"MAR","ma":"MAR","monaco":"MCO","mc":"MCO","moldovarepublicof":"MDA","moldova":"MDA","md":"MDA","madagascar":"MDG","mg":"MDG","maldives":"MDV","mv":"MDV","mexico":"MEX","mx":"MEX","marshallislands":"MHL","mh":"MHL","northmacedonia":"MKD","republicofnorthmacedonia":"MKD","mk":"MKD","mali":"MLI","ml":"MLI","malta":"MLT","mt":"MLT","myanmar":"MMR","republicofmyanmar":"MMR","mm":"MMR","montenegro":"MNE","me":"MNE","mn":"MNG","northernmarianaislands":"MNP","commonwealthofthenorthernmarianaislands":"MNP","mp":"MNP","mozambique":"MOZ","mz":"MOZ","mauritania":"MRT","mr":"MRT","ms":"MSR","mq":"MTQ","mauritius":"MUS","mu":"MUS","malawi":"MWI","mw":"MWI","my":"MYS","yt":"MYT","namibia":"NAM","na":"NAM","nc":"NCL","niger":"NER","republicoftheniger":"NER","ne":"NER","nf":"NFK","nigeria":"NGA","ng":"NGA","nicaragua":"NIC","ni":"NIC","nu":"NIU","netherlands":"NLD","kingdomofthenetherlands":"NLD","nl":"NLD","norway":"NOR","no":"NOR","nepal":"NPL","np":"NPL","nauru":"NRU","nr":"NRU","nz":"NZL","oman":"OMN","om":"OMN","pakistan":"PAK","pk":"PAK","panama":"PAN","pa":"PAN","pn":"PCN","peru":"PER","pe":"PER","philippines":"PHL","ph":"PHL","palau":"PLW","pw":"PLW","independentstateofpapuanewguinea":"PNG","pg":"PNG","poland":"POL","pl":"POL","puertorico":"PRI","pr":"PRI","koreademocraticpeoplesrepublicof":"PRK","northkorea":"PRK","democraticpeoplesrepublicofkorea":"PRK","kp":"PRK","portugal":"PRT","portugueserepublic":"PRT","pt":"PRT","paraguay":"PRY","py":"PRY","pf":"PYF","qatar":"QAT","qa":"QAT","runion":"REU","re":"REU","ro":"ROU","ru":"RUS","rwanda":"RWA","rw":"RWA","saudiarabia":"SAU","sa":"SAU","sudan":"SDN","sd":"SDN","senegal":"SEN","sn":"SEN","singapore":"SGP","sg":"SGP","gs":"SGS","sainthelenaascensionandtristandacunha":"SHN","sh":"SHN","svalbardandjanmayen":"SJM","sj":"SJM","sb":"SLB","sierraleone":"SLE","sl":"SLE","elsalvador":"SLV","sv":"SLV","sanmarino":"SMR","sm":"SMR","somalia":"SOM","federalrepublicofsomalia":"SOM","so":"SOM","saintpierreandmiquelon":"SPM","pm":"SPM","republicofserbia":"SRB","rs":"SRB","southsudan":"SSD","ss":"SSD","saotomeandprincipe":"STP","st":"STP","suriname":"SUR","sr":"SUR","slovakia":"SVK","sk":"SVK","slovenia":"SVN","si":"SVN","sweden":"SWE","se":"SWE","eswatini":"SWZ","kingdomofeswatini":"SWZ","sz":"SWZ","seychelles":"SYC","sc":"SYC","syria":"SYR","sy":"SYR","tc":"TCA","chad":"TCD","td":"TCD","togo":"TGO","togoleserepublic":"TGO","tg":"TGO","thailand":"THA","th":"THA","tajikistan":"TJK","tj":"TJK","tk":"TKL","tm":"TKM","democraticrepublicoftimorleste":"TLS","tl":"TLS","tonga":"TON","to":"TON","trinidadandtobago":"TTO","tt":"TTO","tunisia":"TUN","tn":"TUN","trkiye":"TUR","republicoftrkiye":"TUR","tr":"TUR","tv":"TUV","taiwanprovinceofchina":"TWN","tw":"TWN","tanzaniaunitedrepublicof":"TZA","tanzania":"TZA","tz":"TZA","uganda":"UGA","ug":"UGA","ua":"UKR","um":"UMI","uruguay":"URY","uy":"URY","unitedstates":"USA","us":"USA","uzbekistan":"UZB","republicofuzbekistan":"UZB","uz":"UZB","holyseevaticancitystate":"VAT","va":"VAT","vc":"VCT","venezuelabolivarianrepublicof":"VEN","venezuela":"VEN","ve":"VEN","vietnam":"VNM","vn":"VNM","vanuatu":"VUT","vu":"VUT","wallisandfutuna":"WLF","wf":"WLF","samoa":"WSM","independentstateofsamoa":"WSM","ws":"WSM","yemen":"YEM","ye":"YEM","southafrica":"ZAF","za":"ZAF","zambia":"ZMB","zm":"ZMB","zimbabwe":"ZWE","zw":"ZWE","america":"USA","american":"USA","uk":"GBR","britain":"GBR","greatbritain":"GBR","england":"GBR","british":"GBR","wales":"GBR","korea":"KOR","korean":"KOR","taiwanese":"TWN","macau":"MAC","chinese":"CHN","vietnamese":"VNM","russia":"RUS","russian":"RUS","burma":"MMR","burmese":"MMR","japanese":"JPN","indian":"IND","french":"FRA","german":"DEU","italian":"ITA","spanish":"ESP","canadian":"CAN","australian":"AUS","newzealander":"NZL","kiwi":"NZL","singaporean":"SGP","malaysian":"MYS","filipino":"PHL","indonesian":"IDN","israeli":"ISR","dutch":"NLD","holland":"NLD","swiss":"CHE","swedish":"SWE","norwegian":"NOR","danish":"DNK","finnish":"FIN","irish":"IRL","belgian":"BEL","austrian":"AUT","polish":"POL","czech":"CZE","portuguese":"PRT","brazilian":"BRA","mexican":"MEX","argentinian":"ARG","chilean":"CHL","turkish":"TUR","turkey":"TUR","ukrainian":"UKR","kazakh":"KAZ","mongolian":"MNG","nepali":"NPL","bangladeshi":"BGD","pakistani":"PAK","srilankan":"LKA","emirati":"ARE","uae":"ARE","saudi":"SAU","egyptian":"EGY","southafrican":"ZAF","kenyan":"KEN","nigerian":"NGA","greek":"GRC","hungarian":"HUN","romanian":"ROU","bulgarian":"BGR","estonian":"EST","latvian":"LVA","lithuanian":"LTU","slovenian":"SVN","croatian":"HRV","serbian":"SRB","thai":"THA"}
+;
+const T={
+th:{title:'ไฟล์ ตม.30 ประจำวัน',intro:'แปลงรายงาน Police Inquiry List จาก eZee หรือรูปถ่ายหนังสือเดินทาง ให้เป็นไฟล์ Excel สำหรับนำเข้าในเว็บไซต์ ตม.30 ไฟล์จะไม่ถูกบันทึกที่ไหนจนกว่าคุณจะกดบันทึกเอง',
+s1h:'ใน eZee',s1:'Reports → Back Office → Police Inquiry List เลือกวันที่เมื่อวานถึงวันนี้ แล้วกด Export',
+s2h:'ที่หน้านี้',s2:'ลากไฟล์มาวาง หรือถ่ายรูปหนังสือเดินทาง เลือกวันที่เช็คอิน ตรวจรายชื่อ แล้วกดบันทึกไฟล์ ตม.30',
+s3h:'ในเว็บ ตม.30',s3:'แจ้งที่พัก → Import Excel เลือก Red Panda Hostel และวันที่เช็คอินเดียวกัน เลือกไฟล์ กด Show data แล้วกด Save',
+dropT:'วางไฟล์จาก eZee ที่นี่ หรือแตะเพื่อเลือก',dropS:'ไฟล์ CSV, XLS หรือ XLSX จาก Police Inquiry List',
+photoT:'เพิ่มแขกจากรูปหนังสือเดินทาง (ไม่บังคับ)',photoS:'ถ่ายรูปหน้าที่มีรูปถ่าย ให้แถบตัวอักษร 2 บรรทัดด้านล่างชัดเจน ไม่มีแสงสะท้อน อ่านในเครื่องนี้เท่านั้น',
+dayL:'วันที่เช็คอิน',save:'บันทึกไฟล์ ตม.30',noDays:'ยังไม่มีข้อมูล',
+ready:n=>`แขก ${n} คน พร้อมส่ง ตม.30`,needFix:n=>`${n} คน ต้องแก้ไข`,
+badNote:'แขกกลุ่มนี้จะไม่อยู่ในไฟล์ แก้ไขใน eZee แล้ว Export ใหม่ หรือเพิ่มจากรูปหนังสือเดินทาง หรือกรอกเองในเว็บ ตม.30',
+skipped:n=>`ข้ามแขกคนไทยหรือการจองที่ยกเลิก ${n} คน`,
+loaded:n=>`โหลดแขกต่างชาติ ${n} คน`,none:'ไม่พบแขกต่างชาติในไฟล์นี้',
+noCols:'ไฟล์นี้ไม่มีคอลัมน์ Guest Name และ Nationality กรุณา Export รายงาน Police Inquiry List จาก eZee',
+badFile:'อ่านไฟล์นี้ไม่ได้ กรุณา Export ใหม่จาก eZee เป็น CSV หรือ Excel',
+saved:(n,d)=>`บันทึก ${n} ในโฟลเดอร์ Downloads แล้ว นำเข้าในเว็บ ตม.30 โดยใช้วันที่เช็คอิน ${d}`,cancel:'ยกเลิกการบันทึก',noSave:'หน้านี้บันทึกไฟล์ไม่ได้ กรุณาเปิดใน Claude บนคอมพิวเตอร์',saveErr:c=>`บันทึกไฟล์ไม่สำเร็จ (${c})`,
+reading:'กำลังอ่านหนังสือเดินทาง… ครั้งแรกอาจใช้เวลา 10–30 วินาที',unsure:a=>'อ่านไม่ชัด: '+a.map(x=>x==='passport number'?'เลขหนังสือเดินทาง':'วันเกิด').join(', '),readFail:'อ่านรูปนี้ไม่ได้ ถ่ายใหม่ให้ใกล้ขึ้น ตรงขึ้น และไม่มีแสงสะท้อน หรือกรอกเองใน eZee',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
+check:'ตรวจข้อมูลให้ตรงกับหนังสือเดินทาง',add:'เพิ่มในรายชื่อ',discard:'ไม่ใช้',added:'เพิ่มแขกแล้ว',
+f:{first:'ชื่อ',middle:'ชื่อกลาง',last:'นามสกุล',gen:'เพศ',pass:'เลขหนังสือเดินทาง',nat:'สัญชาติ (3 ตัวอักษร)',birth:'วันเกิด (วว/ดด/ปปปป)',dep:'วันเช็คเอาท์',phone:'เบอร์โทร',arr:'วันเช็คอิน'},
+th:['ชื่อ','นามสกุล','เพศ','หนังสือเดินทาง','สัญชาติ','วันเกิด','เช็คเอาท์',''],guest:'แขก',problem:'ปัญหา',remove:'ลบ',
+p:{first:'ไม่มีชื่อ',gen:'ไม่มีเพศ',pass:'ไม่มีเลขหนังสือเดินทาง',idType:t=>`เป็นบัตร ${t} ไม่ใช่หนังสือเดินทาง`,nat:v=>`ไม่รู้จักสัญชาติ "${v}"`,arr:'ไม่มีวันเช็คอิน',dep:'ไม่มีวันเช็คเอาท์'},
+foot:'ระบบข้ามแขกคนไทยให้อัตโนมัติ ต้องแจ้ง ตม.30 ภายใน 24 ชั่วโมงหลังแขกเข้าพัก ไฟล์จาก eZee และรูปหนังสือเดินทางอ่านในเครื่องนี้เท่านั้น ไม่ส่งไปที่ไหน ปิดหน้านี้แล้วข้อมูลจะหายไป ลบไฟล์ ตม.30 ออกจากเครื่องหลังนำเข้าแล้ว'},
+en:{title:'TM30 daily upload',intro:'Turn the eZee Police Inquiry List, or photos of passports, into the Excel file the immigration TM30 site imports. Nothing is saved anywhere until you save the file yourself.',
+s1h:'In eZee',s1:'Reports, Back Office, Police Inquiry List. Date range: yesterday to today. Click Export.',
+s2h:'Here',s2:'Drop that file in, or snap passport photos. Pick the check-in date, check the list, then save the TM30 file.',
+s3h:'On TM30',s3:'Inform Accommodation, Import Excel. Pick Red Panda Hostel and the same check-in date, choose the file, Show data, then Save.',
+dropT:'Drop the eZee export here, or tap to choose it',dropS:'CSV, XLS, or XLSX from Police Inquiry List',
+photoT:'Add guests from passport photos (optional)',photoS:'Photograph the photo page so the two lines of letters at the bottom are sharp, with no glare. Read on this device only.',
+dayL:'Check-in date',save:'Save TM30 file',noDays:'No guests yet',
+ready:n=>`${n} guest${n===1?'':'s'} ready for TM30`,needFix:n=>`${n} need fixing`,
+badNote:'These guests are left out of the file. Fix them in eZee and export again, add them from a passport photo, or enter them by hand on TM30.',
+skipped:n=>`${n} Thai or cancelled guests were skipped.`,
+loaded:n=>`Loaded ${n} foreign guests.`,none:'No foreign guests found in this file.',
+noCols:'This file has no Guest Name and Nationality columns. Export the Police Inquiry List from eZee.',
+badFile:'Could not read that file. Export it again from eZee as CSV or Excel.',
+saved:(n,d)=>`Saved ${n}. Upload it on TM30 with check-in date ${d}.`,cancel:'Save cancelled.',noSave:'Saving is not available in this view. Open this page in Claude on a computer.',saveErr:c=>`Could not save the file (${c}).`,
+reading:'Reading passport… the first one can take 10–30 seconds.',unsure:a=>'Check carefully: '+a.join(', '),readFail:'Could not read this photo. Retake it closer, straight on, with no glare, or enter the guest in eZee.',busy:'Too many requests right now. Wait a moment and try again.',noAI:'Photo reading is not available in this view.',
+check:'Check these against the passport',add:'Add to list',discard:'Discard',added:'Guest added.',
+f:{first:'First name',middle:'Middle name',last:'Last name',gen:'Gender',pass:'Passport number',nat:'Nationality (3 letters)',birth:'Birth date (DD/MM/YYYY)',dep:'Check-out date',phone:'Phone',arr:'Check-in date'},
+th:['First name','Last name','Gender','Passport','Nationality','Birth date','Check-out',''],guest:'Guest',problem:'Problem',remove:'Remove',
+p:{first:'first name missing',gen:'gender missing',pass:'passport number missing',idType:t=>`ID is ${t}, not a passport`,nat:v=>`nationality "${v}" not recognized`,arr:'arrival date missing',dep:'check-out date missing'},
+foot:'Thai guests are skipped automatically. TM30 must be filed within 24 hours of each guest\'s arrival. The eZee file and passport photos are read only on this device and are never sent anywhere. Closing the page clears everything. Delete each TM30 file after uploading it.'}};
+let L='th'; try{L=localStorage.getItem('tm30lang')||'th';}catch(e){}
+const t=k=>T[L][k];
+const HEAD=["ชื่อ\nFirst Name *","ชื่อกลาง\nMiddle Name","นามสกุล\nLast Name","เพศ\nGender *","เลขหนังสือเดินทาง\nPassport No. *","สัญชาติ\nNationality *","วัน เดือน ปี เกิด\nBirth Date\nDD/MM/YYYY(ค.ศ. / A.D.) \nเช่น 17/06/1985 หรือ 10/00/1985 หรือ 00/00/1985","วันที่แจ้งออกจากที่พัก\nCheck-out Date\nDD/MM/YYYY(ค.ศ. / A.D.) \nเช่น 14/06/2023","เบอร์โทรศัพท์\nPhone No."];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const pad=n=>String(n).padStart(2,'0');
+const CODES=new Set(Object.values(NAT));
+function toDate(v){
+ if(v==null||v==='') return null;
+ if(v instanceof Date&&!isNaN(v)) return {d:v.getDate(),m:v.getMonth()+1,y:v.getFullYear()};
+ let s=String(v).trim(), r;
+ if(r=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/)) return {y:+r[1],m:+r[2],d:+r[3]};
+ if(r=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/)) return {d:+r[1],m:+r[2],y:+r[3]};
+ if(r=s.match(/^(\d{1,2})[-\s]([A-Za-z]{3})[A-Za-z]*[-\s,]+(\d{4})/)) return {d:+r[1],m:MON[r[2].toLowerCase()],y:+r[3]};
+ if(r=s.match(/^([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2}),?\s+(\d{4})/)) return {d:+r[2],m:MON[r[1].toLowerCase()],y:+r[3]};
+ return null;
+}
+const fmt=o=>o&&o.m?pad(o.d)+'/'+pad(o.m)+'/'+o.y:'';
+const iso=o=>o&&o.m?o.y+'-'+pad(o.m)+'-'+pad(o.d):'';
+const isoToDmy=k=>k.split('-').reverse().join('/');
+function natCode(v){const s=String(v||'').trim().toUpperCase(); if(/^[A-Z]{3}$/.test(s)&&CODES.has(s)) return s; const k=key(v); if(!k) return ''; if(NAT[k]) return NAT[k]; for(const w of String(v).split(/[,(/]/)){const c=NAT[key(w)]; if(c) return c;} return '';}
+function gender(v){const s=String(v||'').trim().toLowerCase(); if(/^(m|male|mr|ชาย)/.test(s)) return 'M'; if(/^(f|female|ms|mrs|miss|หญิง)/.test(s)) return 'F'; return '';}
+function passport(v){
+ const parts=String(v||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);
+ for(const p of parts){const m=p.match(/^(.*?)\s*[-:]\s*([A-Za-z0-9]+)\s*$/); if(m&&/pass/i.test(m[1])) return {no:m[2].toUpperCase()};}
+ for(const p of parts){const m=p.match(/^(.*?)\s*[-:]\s*([A-Za-z0-9]+)\s*$/); if(m) return {no:m[2].toUpperCase(),type:m[1]};}
+ if(parts.length===1&&/^[A-Za-z0-9]{5,}$/.test(parts[0])) return {no:parts[0].toUpperCase()};
+ return {no:''};
+}
+const TITLES=/^(mr|mrs|ms|miss|mstr|master|dr|prof|mx)\.?$/i;
+function splitName(full){const w=String(full||'').replace(/[^\p{L}\p{M}\s'.-]/gu,' ').trim().split(/\s+/).filter(x=>x&&!TITLES.test(x)); if(!w.length) return ['','']; return [w[0].toUpperCase(), w.slice(1).join(' ').toUpperCase()];}
+function probs(x){return [!x.first&&['first'],!x.gen&&['gen'],!x.pass&&['pass'],x.idType&&['idType',x.idType],!x.nat&&['nat',x.natRaw],!x.arr&&['arr']].filter(Boolean);}
+const ptext=x=>x.probs.map(([k,a])=>{const f=t('p')[k]; return typeof f==='function'?f(a):f;}).join('; ');
+
+let guests=[], skipped=0, extraDays=new Set();
+function find(h,re){return h.findIndex(x=>re.test(String(x||'')));}
+function load(rows){
+ let hi=rows.findIndex(r=>r.some(c=>/guest|name/i.test(String(c)))&&r.some(c=>/nationality|identity/i.test(String(c))));
+ if(hi<0){msg(t('noCols'),'err');return;}
+ const h=rows[hi].map(x=>String(x||'').trim());
+ const c={name:find(h,/guest\s*name|^name$/i),first:find(h,/first\s*name/i),last:find(h,/last\s*name|surname/i),gen:find(h,/gender|sex/i),id:find(h,/identity|passport/i),nat:find(h,/nationality/i),birth:find(h,/birth/i),arr:find(h,/arrival/i),dep:find(h,/departure/i),mob:find(h,/mobile/i),ph:find(h,/^phone/i),st:find(h,/status/i)};
+ guests=guests.filter(x=>x.src==='photo');skipped=0;let n=0;
+ for(const r of rows.slice(hi+1)){
+  const g=i=>i>=0?r[i]:'';
+  const nm=c.first>=0?[String(g(c.first)).toUpperCase().trim(),String(g(c.last)).toUpperCase().trim()]:splitName(g(c.name));
+  if(!nm[0]&&!nm[1]) continue;
+  if(/cancel|void|no.?show/i.test(String(g(c.st)))){skipped++;continue;}
+  const nat=natCode(g(c.nat));
+  if(nat==='THA'){skipped++;continue;}
+  const p=passport(g(c.id));
+  const x={src:'file',first:nm[0],middle:'',last:nm[1],gen:gender(g(c.gen)),pass:p.no,idType:p.type,nat,natRaw:String(g(c.nat)),birth:fmt(toDate(g(c.birth))),arr:toDate(g(c.arr)),dep:fmt(toDate(g(c.dep))),phone:String(g(c.mob)||g(c.ph)||'').replace(/[^\d+]/g,'')};
+  x.probs=probs(x); guests.push(x); n++;
+ }
+ msg(n?t('loaded')(n):t('none'),n?'good':'err');
+ days(true);
+}
+function today(){const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function days(pick){
+ const cnt={}; guests.forEach(x=>{const k=iso(x.arr)||'unknown';cnt[k]=(cnt[k]||0)+1;}); extraDays.forEach(k=>cnt[k]=cnt[k]||0);
+ const keys=Object.keys(cnt).sort(); const prev=$('day').value;
+ if(!keys.length){$('day').innerHTML=`<option value="${today()}">${esc(isoToDmy(today()))}</option>`;}
+ else $('day').innerHTML=keys.map(k=>`<option value="${esc(k)}">${esc(k==='unknown'?t('p').arr:isoToDmy(k))} (${cnt[k]})</option>`).join('');
+ const k2=$('day').querySelectorAll('option').length?[...$('day').options].map(o=>o.value):[];
+ $('day').value=!pick&&k2.includes(prev)?prev:(k2.includes(today())?today():k2.filter(k=>k!=='unknown').pop()||k2[0]);
+ show();
+}
+function current(){const d=$('day').value; return guests.filter(x=>(iso(x.arr)||'unknown')===d);}
+function show(){
+ const list=current(), ok=list.filter(x=>!x.probs.length), bad=list.filter(x=>x.probs.length);
+ $('out').hidden=!guests.length&&!skipped;
+ $('h-ok').textContent=t('ready')(ok.length);
+ const H=t('th');
+ $('t-ok').innerHTML='<tr>'+H.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'+ok.map(x=>`<tr><td>${esc([x.first,x.middle].filter(Boolean).join(' '))}</td><td>${esc(x.last)}</td><td>${esc(x.gen)}</td><td>${esc(x.pass)}</td><td>${esc(x.nat)}</td><td>${esc(x.birth)}</td><td>${esc(x.dep)}</td><td><button class="x" data-i="${guests.indexOf(x)}">${esc(t('remove'))}</button></td></tr>`).join('');
+ $('badbox').hidden=!bad.length;
+ $('h-bad').textContent=t('needFix')(bad.length);
+ $('t-bad').innerHTML=`<tr><th>${esc(t('guest'))}</th><th>${esc(t('problem'))}</th><th></th></tr>`+bad.map(x=>`<tr class="bad"><td>${esc(x.first+' '+x.last)}</td><td>${esc(ptext(x))}</td><td><button class="x" data-i="${guests.indexOf(x)}">${esc(t('remove'))}</button></td></tr>`).join('');
+ $('skipped').textContent=skipped?t('skipped')(skipped):'';
+ $('save').disabled=!ok.length||$('day').value==='unknown';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button.x[data-i]'); if(b){guests.splice(+b.dataset.i,1); days(false);}});
+function msg(s,c){$('msg').textContent=s;$('msg').className=c||'';}
+async function read(f){
+ try{
+  const buf=await f.arrayBuffer();
+  const csv=/\.csv$/i.test(f.name)||/text/.test(f.type);
+  const wb=XLSX.read(buf,csv?{type:'array',raw:true}:{type:'array',cellDates:true});
+  load(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''}));
+ }catch(e){msg(t('badFile'),'err');}
+}
+$('file').addEventListener('change',e=>{const f=e.target.files[0]; if(f) read(f); e.target.value='';});
+for(const [z,inp] of [[$('drop'),f=>read(f[0])],[$('pdrop'),f=>photos([...f])]]){z.addEventListener('dragover',e=>e.preventDefault()); z.addEventListener('drop',e=>{e.preventDefault(); if(e.dataTransfer.files.length) inp(e.dataTransfer.files);});}
+$('day').addEventListener('change',show);
+$('newday').addEventListener('change',e=>{if(e.target.value){extraDays.add(e.target.value); days(false); $('day').value=e.target.value; show();}});
+
+/* passport photos: read on this device with Tesseract */
+/* MRZ (passport, TD3) reader helpers */
+const MRZ={
+ W:[7,3,1],
+ val(c){if(c==='<')return 0;if(/\d/.test(c))return +c;return c.charCodeAt(0)-55;},
+ check(s){let t=0;for(let i=0;i<s.length;i++)t+=MRZ.val(s[i])*MRZ.W[i%3];return t%10;},
+ digits(s){return s.replace(/[OQD]/g,'0').replace(/[IL]/g,'1').replace(/Z/g,'2').replace(/S/g,'5').replace(/B/g,'8').replace(/G/g,'6');},
+ clean(l){return l.toUpperCase().replace(/[«‹]/g,'<').replace(/\s+/g,'').replace(/[^A-Z0-9<]/g,'');},
+ lines(text){
+  const ls=text.split('\n').map(MRZ.clean).filter(l=>l.length>=30);
+  let i=ls.findIndex(l=>/^P[A-Z<]/.test(l)&&l.length>=36);
+  if(i<0||!ls[i+1]) return null;
+  const pad=l=>(l+'<'.repeat(44)).slice(0,44);
+  return [pad(ls[i]),pad(ls[i+1])];
+ },
+ parse(text){
+  const L=MRZ.lines(text); if(!L) return null;
+  let [a,b]=L;
+  let nat=a.slice(2,5).replace(/</g,'');
+  let names=a.slice(5).replace(/[KC]{3,}$/,m=>'<'.repeat(m.length)).replace(/<+$/,'');
+  let [sur,giv='']=names.split(/<<+/);
+  const nm=s=>s.replace(/</g,' ').replace(/\b[KC]$/,'').replace(/\d/g,'').trim();
+  sur=nm(sur); const g=nm(giv).split(/\s+/).filter(Boolean);
+  let doc=b.slice(0,9), dc=MRZ.digits(b[9]);
+  if(MRZ.check(doc)!==+dc){const alt=doc.replace(/O/g,'0'); if(MRZ.check(alt)===+dc) doc=alt;}
+  const nat2=b.slice(10,13).replace(/</g,'')||nat;
+  const dob=MRZ.digits(b.slice(13,19)), dobOk=MRZ.check(dob)===+MRZ.digits(b[19]);
+  const sex=b[20]==='M'?'M':b[20]==='F'?'F':'';
+  const yy=+dob.slice(0,2), now=new Date().getFullYear()%100;
+  const year=(yy>now?1900:2000)+yy;
+  const birth=/^\d{6}$/.test(dob)?dob.slice(4,6)+'/'+dob.slice(2,4)+'/'+year:'';
+  const docOk=MRZ.check(doc)===+dc;
+  const unsure=[!docOk&&'passport number',!dobOk&&'birth date'].filter(Boolean);
+  return {first:g[0]||'',middle:g.slice(1).join(' '),last:sur,gender:sex,passport:doc.replace(/</g,''),nationality:nat2.length===3?nat2:nat,birth,unsure};
+ }
+};
+
+let worker=null;
+async function getWorker(){
+ if(worker) return worker;
+ if(!window.Tesseract){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+ worker=await Tesseract.createWorker('eng',1);
+ await worker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<',tessedit_pageseg_mode:'6'});
+ return worker;
+}
+$('pfile').addEventListener('change',e=>{photos([...e.target.files]); e.target.value='';});
+async function canvasOf(file,rot){
+ const img=await createImageBitmap(file); const s=Math.min(1,1800/Math.max(img.width,img.height));
+ const w=Math.round(img.width*s), h=Math.round(img.height*s);
+ const c=document.createElement('canvas'); const side=rot%180!==0; c.width=side?h:w; c.height=side?w:h;
+ const x=c.getContext('2d'); x.filter='grayscale(1) contrast(1.4)'; x.translate(c.width/2,c.height/2); x.rotate(rot*Math.PI/180); x.drawImage(img,-w/2,-h/2,w,h);
+ return c;
+}
+async function ocr(file){
+ const w=await getWorker();
+ for(const rot of [0,90,270,180]){
+  const c=await canvasOf(file,rot);
+  for(const part of [{left:0,top:Math.round(c.height*.6),width:c.width,height:Math.round(c.height*.4)},null]){
+   const r=await w.recognize(c,part?{rectangle:part}:{});
+   const p=MRZ.parse(r.data.text); if(p) return p;
+  }
+ }
+ return null;
+}
+async function photos(files){
+ for(const f of files){
+  msg(t('reading'));
+  try{
+   const r=await ocr(f);
+   if(!r){msg(t('readFail'),'err');continue;}
+   let nat=r.nationality.toUpperCase(); if(nat==='D') nat='DEU'; if(!CODES.has(nat)) nat=natCode(nat);
+   review({first:r.first,middle:r.middle,last:r.last,gen:r.gender,pass:r.passport,nat,natRaw:r.nationality,birth:r.birth,unsure:r.unsure.length?t('unsure')(r.unsure):''});
+   msg('');
+  }catch(e){msg(t('readFail'),'err');}
+ }
+}
+
+/* save */
+let dl=null;
+(async()=>{try{dl=await window.claude?.use?.('downloads');}catch(e){}})();
+$('save').addEventListener('click',async()=>{
+ const ok=current().filter(x=>!x.probs.length); if(!ok.length) return;
+ const aoa=[HEAD,...ok.map(x=>[x.first,x.middle||'',x.last,x.gen,x.pass,x.nat,x.birth,x.dep,x.phone])];
+ const ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=HEAD.map((_,i)=>({wch:i===6||i===7?16:14}));
+ for(const a in ws){if(a[0]!=='!'&&ws[a]) ws[a].t='s';}
+ const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Inform Accom');
+ const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+ const now=new Date(); const name='TM30 '+$('day').value+' at '+pad(now.getHours())+pad(now.getMinutes())+' ('+ok.length+' guests).xlsx';
+ try{ if(dl) await dl.save({filename:name,data:new Blob([out])}); else XLSX.writeFile(wb,name); msg(t('saved')(name,isoToDmy($('day').value)),'good');}
+ catch(e){msg(e&&e.code==='declined'?t('cancel'):t('saveErr')(e&&e.code||'error'),'err');}
+});
+
+/* language */
+function lang(l){L=l; try{localStorage.setItem('tm30lang',l);}catch(e){}
+ document.documentElement.lang=l; $('l-th').setAttribute('aria-pressed',l==='th'); $('l-en').setAttribute('aria-pressed',l==='en');
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+ guests.forEach(x=>x.probs=probs(x)); days(false);
+}
+$('l-th').addEventListener('click',()=>lang('th')); $('l-en').addEventListener('click',()=>lang('en'));
+lang(L);
+}
+</script>
+</body>
+</html>
