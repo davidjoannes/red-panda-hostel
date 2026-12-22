@@ -143,7 +143,7 @@ loaded:n=>`โหลดแขกต่างชาติ ${n} คน`,none:'ไ�
 noCols:'ไฟล์นี้ไม่มีคอลัมน์ Guest Name และ Nationality กรุณา Export รายงาน Police Inquiry List จาก eZee',
 badFile:'อ่านไฟล์นี้ไม่ได้ กรุณา Export ใหม่จาก eZee เป็น CSV หรือ Excel',
 saved:(n,d)=>`บันทึก ${n} ในโฟลเดอร์ Downloads แล้ว นำเข้าในเว็บ ตม.30 โดยใช้วันที่เช็คอิน ${d}`,cancel:'ยกเลิกการบันทึก',noSave:'หน้านี้บันทึกไฟล์ไม่ได้ กรุณาเปิดใน Claude บนคอมพิวเตอร์',saveErr:c=>`บันทึกไฟล์ไม่สำเร็จ (${c})`,
-reading:'กำลังอ่านหนังสือเดินทาง… ครั้งแรกอาจใช้เวลา 10–30 วินาที',unsure:a=>'อ่านไม่ชัด: '+a.map(x=>x==='passport number'?'เลขหนังสือเดินทาง':'วันเกิด').join(', '),readFail:'อ่านรูปนี้ไม่ได้ ถ่ายใหม่ให้ใกล้ขึ้น ตรงขึ้น และไม่มีแสงสะท้อน หรือกรอกเองใน eZee',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
+reading:'กำลังอ่านหนังสือเดินทาง… ครั้งแรกอาจใช้เวลา 10–30 วินาที',unsure:a=>'ตรวจให้ดี: '+a.map(x=>({'passport number':'เลขหนังสือเดินทาง','birth date':'วันเกิด','nationality':'สัญชาติ','gender':'เพศ'})[x]||x).join(', '),readFail:'อ่านรูปนี้ไม่ได้ ถ่ายใหม่ให้ใกล้ขึ้น ตรงขึ้น และไม่มีแสงสะท้อน หรือกรอกเองใน eZee',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
 check:'ตรวจข้อมูลให้ตรงกับหนังสือเดินทาง',add:'เพิ่มในรายชื่อ',discard:'ไม่ใช้',added:'เพิ่มแขกแล้ว',
 f:{first:'ชื่อ',middle:'ชื่อกลาง',last:'นามสกุล',gen:'เพศ',pass:'เลขหนังสือเดินทาง',nat:'สัญชาติ (3 ตัวอักษร)',birth:'วันเกิด (วว/ดด/ปปปป)',dep:'วันเช็คเอาท์ (วว/ดด/ปปปป)',phone:'เบอร์โทร',arr:'วันเช็คอิน (วว/ดด/ปปปป)'},
 th:['ชื่อ','นามสกุล','เพศ','หนังสือเดินทาง','สัญชาติ','วันเกิด','เช็คเอาท์',''],guest:'แขก',problem:'ปัญหา',remove:'ลบ',
@@ -303,68 +303,147 @@ function review(x){
 }
 
 
-/* passport photos: read on this device with Tesseract */
-/* MRZ (passport, TD3) reader helpers */
+/* passport photos: read on this device with a passport-trained OCR model */
+/* MRZ (passport, TD3) reader with check-digit self-correction */
 const MRZ={
  W:[7,3,1],
  val(c){if(c==='<')return 0;if(/\d/.test(c))return +c;return c.charCodeAt(0)-55;},
  check(s){let t=0;for(let i=0;i<s.length;i++)t+=MRZ.val(s[i])*MRZ.W[i%3];return t%10;},
- digits(s){return s.replace(/[OQD]/g,'0').replace(/[IL]/g,'1').replace(/Z/g,'2').replace(/S/g,'5').replace(/B/g,'8').replace(/G/g,'6');},
+ toD:{O:'0',Q:'0',D:'0',U:'0',I:'1',L:'1',T:'1',J:'7',Z:'2',S:'5',B:'8',G:'6',A:'4',E:'8',Y:'4'},
+ toL:{'0':'O','1':'I','2':'Z','5':'S','8':'B','6':'G','4':'A','7':'T'},
+ ALT:{'0':'ODQ','O':'0DQ','D':'0O','Q':'0O','1':'IL','I':'1L','L':'1I','2':'Z','Z':'2','5':'S','S':'5','8':'B','B':'8','6':'G','G':'6','7':'J','J':'7','4':'A','A':'4'},
+ codes:null,
  clean(l){return l.toUpperCase().replace(/[«‹]/g,'<').replace(/\s+/g,'').replace(/[^A-Z0-9<]/g,'');},
- lines(text){
-  const ls=text.split('\n').map(MRZ.clean).filter(l=>l.length>=30);
-  let i=ls.findIndex(l=>/^P[A-Z<]/.test(l)&&l.length>=36);
-  if(i<0||!ls[i+1]) return null;
-  const pad=l=>(l+'<'.repeat(44)).slice(0,44);
-  return [pad(ls[i]),pad(ls[i+1])];
+ dig(s){return [...s].map(c=>/\d/.test(c)||c==='<'?c:(MRZ.toD[c]||c)).join('');},
+ let(s){return [...s].map(c=>MRZ.toL[c]||c).join('');},
+ fix2(b){
+  b=(b+'<'.repeat(44)).slice(0,44).split('');
+  for(const i of [9,13,14,15,16,17,18,19,21,22,23,24,25,26,27,43]) b[i]=MRZ.dig(b[i]);
+  if(b[42]!=='<') b[42]=MRZ.dig(b[42]);
+  for(const i of [10,11,12]) b[i]=MRZ.let(b[i]);
+  b[20]={N:'M',H:'M',W:'M',E:'F',P:'F',R:'F'}[b[20]]||b[20];
+  return b.join('');
+ },
+ score(b){
+  const ok=[MRZ.check(b.slice(0,9))===+b[9],MRZ.check(b.slice(13,19))===+b[19],MRZ.check(b.slice(21,27))===+b[27],MRZ.check(b.slice(0,10)+b.slice(13,20)+b.slice(21,43))===+b[43]];
+  return {n:ok.filter(Boolean).length,doc:ok[0],dob:ok[1],all:ok.every(Boolean)};
+ },
+ fixDoc(b){
+  if(MRZ.score(b).doc) return b;
+  const doc=b.slice(0,9), best=[], P0={D:'BO0',B:'D8',O:'DQ0',Q:'O0',P:'R',R:'P',E:'F',F:'E',C:'G',G:'C',K:'X',X:'K',I:'L1',L:'I1','0':'DO','8':'B','1':'IL','5':'S','6':'G','2':'Z'};
+  for(let i=0;i<9;i++){
+   const c=doc[i]; let alts;
+   if(i===0) alts=P0[c]||'';
+   else if(/[A-Z]/.test(c)) alts=(MRZ.ALT[c]||'').replace(/[A-Z]/g,'')+(MRZ.toD[c]||'');
+   else continue;
+   for(const x of new Set(alts)){const nb=doc.slice(0,i)+x+doc.slice(i+1)+b.slice(9), s=MRZ.score(nb); if(s.doc) best.push({nb,s:s.n});}
+  }
+  best.sort((x,y)=>y.s-x.s);
+  return best.length?best[0].nb:b;
+ },
+ line2(raw){
+  const vars=new Map([[raw,0]]), add=(v,e)=>{if(!vars.has(v)||vars.get(v)>e) vars.set(v,e);};
+  if(raw.length>44) for(let i=0;i<raw.length&&i<45;i++) add(raw.slice(0,i)+raw.slice(i+1),2);
+  if(raw.length>45) for(let i=0;i<45;i++) for(let j=i+1;j<46;j++) add(raw.slice(0,i)+raw.slice(i+1,j)+raw.slice(j+1),4);
+  if(raw.length<44) for(let i=0;i<=raw.length;i++) add(raw.slice(0,i)+'<'+raw.slice(i),2);
+  if(raw.length>=30&&raw.length!==44){ const t=raw.slice(-2); add(raw.slice(0,28)+'<'.repeat(14)+t,1); }
+  /* re-align on nationality + birth date + sex + expiry when the start is damaged */
+  const m=/[A-Z0-9<]{3}[0-9OQDILZSBG]{7}[MF<NHWEP][0-9OQDILZSBG]{7}/.exec(raw);
+  if(m&&m.index!==10){ const v=m.index<10?'<'.repeat(10-m.index)+raw:raw.slice(m.index-10); add(v,4); }
+  let best=null;
+  for(const [v,e0] of vars){ if(v.length<40) continue;
+   const f=MRZ.fix2(v), b=MRZ.fixDoc(f), s=MRZ.score(b);
+   let e=e0; for(let i=0;i<44;i++) if(b[i]!==((v+'<'.repeat(44))[i])) e++;
+   const sc=s.n*10-e+(/^[MF]$/.test(b[20])?1:0);
+   if(!best||sc>best.sc) best={b,s,sc}; }
+  return best;
+ },
+ /* letters inside a run of digits are almost always misread digits */
+ docDigits(d){return d.replace(/(?<=\d)[GBSOQDIZ](?=[\dGBSOQDIZ]|$)/g,c=>MRZ.toD[c]||c);},
+ natFix(c){
+  const ok=x=>MRZ.codes?MRZ.codes.has(x):/^[A-Z]{3}$/.test(x);
+  c=c.replace(/</g,''); if(c==='D') return 'DEU'; if(ok(c)) return c;
+  const L=MRZ.let(c); if(ok(L)) return L;
+  const alt={O:'DQ',D:'O',Q:'O',I:'L',L:'I',B:'R',R:'B',U:'V',V:'U',M:'N',N:'M',H:'N',K:'X',X:'K',E:'F',F:'E',C:'G',G:'C'};
+  for(let i=0;i<L.length;i++) for(const a of (alt[L[i]]||'')){const v=L.slice(0,i)+a+L.slice(i+1); if(ok(v)) return v;}
+  return '';
+ },
+ names(a){
+  let s=MRZ.let(a.slice(5)).replace(/[^A-Z<]/g,'<');
+  s=s.split(/<{3,}/)[0];
+  s=s.replace(/([KLCSE])\1{2,}.*$/,'');
+  const [sur,giv='']=s.split(/<</);
+  const g=giv.split('<').filter(Boolean);
+  return {last:sur.replace(/</g,' ').trim(),first:g[0]||'',middle:g.slice(1).join(' ')};
+ },
+ pick(text){
+  const ls=text.split('\n').map(MRZ.clean).filter(l=>l.length>=28), out=[];
+  for(let i=0;i+1<ls.length;i++){
+   if(!/<</.test(ls[i])) continue;
+   if((ls[i+1].match(/\d/g)||[]).length<12) continue;
+   out.push([ls[i],ls[i+1]]);
+  }
+  return out;
  },
  parse(text){
-  const L=MRZ.lines(text); if(!L) return null;
-  let [a,b]=L;
-  let nat=a.slice(2,5).replace(/</g,'');
-  let names=a.slice(5).replace(/[KC]{3,}$/,m=>'<'.repeat(m.length)).replace(/<+$/,'');
-  let [sur,giv='']=names.split(/<<+/);
-  const nm=s=>s.replace(/</g,' ').replace(/\b[KC]$/,'').replace(/\d/g,'').trim();
-  sur=nm(sur); const g=nm(giv).split(/\s+/).filter(Boolean);
-  let doc=b.slice(0,9), dc=MRZ.digits(b[9]);
-  if(MRZ.check(doc)!==+dc){const SW={'1':'LI','L':'1','I':'1','0':'OD','O':'0','D':'0','5':'S','S':'5','8':'B','B':'8','2':'Z','Z':'2','6':'G','G':'6'};const hits=[];
-   for(let i=0;i<9;i++) for(const c of (SW[doc[i]]||'')){const v=doc.slice(0,i)+c+doc.slice(i+1); if(MRZ.check(v)===+dc) hits.push(v);}
-   if(hits.length===1) doc=hits[0];}
-  const nat2=b.slice(10,13).replace(/</g,'')||nat;
-  const dob=MRZ.digits(b.slice(13,19)), dobOk=MRZ.check(dob)===+MRZ.digits(b[19]);
-  const sex=b[20]==='M'?'M':b[20]==='F'?'F':'';
-  const yy=+dob.slice(0,2), now=new Date().getFullYear()%100;
-  const year=(yy>now?1900:2000)+yy;
-  const birth=/^\d{6}$/.test(dob)?dob.slice(4,6)+'/'+dob.slice(2,4)+'/'+year:'';
-  const docOk=MRZ.check(doc)===+dc;
-  const unsure=[!docOk&&'passport number',!dobOk&&'birth date'].filter(Boolean);
-  return {first:g[0]||'',middle:g.slice(1).join(' '),last:sur,gender:sex,passport:doc.replace(/</g,''),nationality:nat2.length===3?nat2:nat,birth,unsure};
+  let best=null;
+  for(const [a0,b0] of MRZ.pick(text)){
+   let a=a0;
+   if(!/^P/.test(a)) a='P'+a.slice(1);
+   const L2=MRZ.line2(b0); if(!L2) continue;
+   const b=L2.b, s=L2.s, nm=MRZ.names(a);
+   const nat=MRZ.natFix(b.slice(10,13))||MRZ.natFix(a.slice(2,5));
+   const dob=b.slice(13,19), yy=+dob.slice(0,2), now=new Date().getFullYear()%100;
+   const birth=/^\d{6}$/.test(dob)?dob.slice(4,6)+'/'+dob.slice(2,4)+'/'+((yy>now?1900:2000)+yy):'';
+   const r={first:nm.first,middle:nm.middle,last:nm.last,gender:/^[MF]$/.test(b[20])?b[20]:'',passport:MRZ.docDigits(b.slice(0,9).replace(/</g,'')),nationality:nat,birth,
+    score:s.n,complete:s.all,unsure:[!s.doc&&'passport number',!s.dob&&'birth date',!nat&&'nationality',!/^[MF]$/.test(b[20])&&'gender'].filter(Boolean)};
+   r.sc=L2.sc; if(!best||r.sc>best.sc) best=r;
+  }
+  return best;
  }
 };
 
+MRZ.codes=CODES;
 let worker=null;
 async function getWorker(){
  if(worker) return worker;
  if(!window.Tesseract){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
- worker=await Tesseract.createWorker('eng',1);
+ worker=await Tesseract.createWorker('mrz',1,{langPath:new URL('/tm30-assets',location.href).href,gzip:true});
  await worker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<',tessedit_pageseg_mode:'6'});
  return worker;
 }
 $('pfile').addEventListener('change',e=>{photos([...e.target.files]); e.target.value='';});
-async function canvasOf(file,rot){
+async function baseCanvas(file,rot){
  const img=await createImageBitmap(file); const s=Math.min(1,1800/Math.max(img.width,img.height));
  const w=Math.round(img.width*s), h=Math.round(img.height*s);
  const c=document.createElement('canvas'); const side=rot%180!==0; c.width=side?h:w; c.height=side?w:h;
  const x=c.getContext('2d'); x.filter='grayscale(1) contrast(1.4)'; x.translate(c.width/2,c.height/2); x.rotate(rot*Math.PI/180); x.drawImage(img,-w/2,-h/2,w,h);
  return c;
 }
+function prep(src,frac,scale,bin){
+ const top=Math.round(src.height*frac), h=src.height-top;
+ const c=document.createElement('canvas'); c.width=Math.round(src.width*scale); c.height=Math.round(h*scale);
+ const x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(src,0,top,src.width,h,0,0,c.width,c.height);
+ if(bin){const d=x.getImageData(0,0,c.width,c.height),p=d.data,hist=new Array(256).fill(0); for(let i=0;i<p.length;i+=4)hist[p[i]]++;
+  const tot=p.length/4; let sum=0; for(let i=0;i<256;i++)sum+=i*hist[i]; let sB=0,wB=0,mx=0,th=128;
+  for(let i=0;i<256;i++){wB+=hist[i]; if(!wB)continue; const wF=tot-wB; if(!wF)break; sB+=i*hist[i]; const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF); if(v>mx){mx=v;th=i;}}
+  for(let i=0;i<p.length;i+=4){const v=p[i]>th?255:0;p[i]=p[i+1]=p[i+2]=v;} x.putImageData(d,0,0);}
+ return c;
+}
+const PASSES=[[.6,1,0],[.6,2,1],[.5,1,0],[.7,1,0],[.45,1.5,1],[0,1,0]];
 async function ocr(file){
  const w=await getWorker();
  for(const rot of [0,90,270,180]){
-  const c=await canvasOf(file,rot);
-  for(const part of [{left:0,top:Math.round(c.height*.6),width:c.width,height:Math.round(c.height*.4)},null]){
-   const r=await w.recognize(c,part?{rectangle:part}:{});
-   const p=MRZ.parse(r.data.text); if(p) return p;
+  const c=await baseCanvas(file,rot); let best=null; const all=[];
+  for(const [frac,scale,bin] of PASSES){
+   const r=await w.recognize(prep(c,frac,scale,bin));
+   const p=MRZ.parse(r.data.text); if(p){all.push(p); if(!best||p.sc>best.sc) best=p;}
+   if(best&&best.sc>=41) break;
+  }
+  if(best){
+   const v={}; all.forEach(p=>{const k=[p.first,p.middle,p.last].join('|'); v[k]=(v[k]||0)+1+(p===best?0.5:0);});
+   [best.first,best.middle,best.last]=Object.keys(v).sort((a,b)=>v[b]-v[a])[0].split('|');
+   return best;
   }
  }
  return null;
@@ -375,8 +454,7 @@ async function photos(files){
   try{
    const r=await ocr(f);
    if(!r){msg(t('readFail'),'err');continue;}
-   let nat=r.nationality.toUpperCase(); if(nat==='D') nat='DEU'; if(!CODES.has(nat)) nat=natCode(nat);
-   review({first:r.first,middle:r.middle,last:r.last,gen:r.gender,pass:r.passport,nat,natRaw:r.nationality,birth:r.birth,unsure:r.unsure.length?t('unsure')(r.unsure):''});
+   review({first:r.first,middle:r.middle,last:r.last,gen:r.gender,pass:r.passport,nat:r.nationality,natRaw:r.nationality,birth:r.birth,unsure:r.unsure.length?t('unsure')(r.unsure):''});
    msg('');
   }catch(e){msg(t('readFail'),'err');}
  }
