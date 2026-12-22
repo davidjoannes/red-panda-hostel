@@ -58,6 +58,10 @@ header p{margin:8px 0 0;max-width:64ch;opacity:.95}
 .drop strong{font-size:19px;display:block}
 .drop span{color:var(--mut);font-size:14px}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
+.scan{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.scan label{display:flex;flex-direction:column;gap:2px}.scan label span{color:var(--mut);font-size:14px}
+.scan textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical;text-transform:uppercase}
+.scan .btn{justify-self:start}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
 .bar label{font-weight:600}
 select,.df input,.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
@@ -80,6 +84,9 @@ select,.df input,.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid 
 <label class="drop" id="drop"><input type="file" id="file" accept=".csv,.xls,.xlsx"><strong data-t="dropT"></strong><span data-t="dropS"></span></label>
 <label class="drop alt" id="pdrop"><input type="file" id="pfile" accept="image/*" multiple><strong data-t="photoT"></strong><span data-t="photoS"></span></label>
 </div>
+<div class="scan"><label for="mrzTxt"><b data-t="scanT"></b><span data-t="scanS"></span></label>
+<textarea id="mrzTxt" rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="P&lt;USADOE&lt;&lt;JANE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;"></textarea>
+<button class="btn" id="mrzGo" type="button" data-t="scanB"></button></div>
 <div class="bar">
 <label for="dayTxt" data-t="dayL"></label><span id="dayDf"></span><input type="hidden" id="day">
 <label for="depTxt" data-t="depL"></label><span id="depDf"></span>
@@ -133,7 +140,7 @@ th:{title:'ไฟล์ ตม.30 ประจำวัน',intro:'แปลง�
 s1h:'ใน eZee',s1:'Reports → Back Office → Police Inquiry List เลือกวันที่เมื่อวานถึงวันนี้ แล้วกด Export',
 s2h:'ที่หน้านี้',s2:'ลากไฟล์มาวาง หรือถ่ายรูปหนังสือเดินทาง เลือกวันที่เช็คอิน ตรวจรายชื่อ แล้วกดบันทึกไฟล์ ตม.30',
 s3h:'ในเว็บ ตม.30',s3:'แจ้งที่พัก → Import Excel เลือก Red Panda Hostel และวันที่เช็คอินเดียวกัน เลือกไฟล์ กด Show data แล้วกด Save',
-dropT:'วางไฟล์จาก eZee ที่นี่ หรือแตะเพื่อเลือก',dropS:'ไฟล์ CSV, XLS หรือ XLSX จาก Police Inquiry List',
+scanT:'สแกนแถบรหัสหนังสือเดินทาง (แม่นยำที่สุด)',scanS:'แตะช่องด้านล่าง เลือก "สแกนข้อความ" (iPhone) หรือ Lens (Android) แล้วส่องกล้องที่ตัวอักษร 2 บรรทัดล่างสุดของหน้ารูปถ่าย หรือวางข้อความที่คัดลอกมา',scanB:'อ่านรหัส',scanFail:'อ่านรหัสไม่ได้ ต้องมี 2 บรรทัดที่ขึ้นต้นด้วย P< ลองสแกนใหม่',dropT:'วางไฟล์จาก eZee ที่นี่ หรือแตะเพื่อเลือก',dropS:'ไฟล์ CSV, XLS หรือ XLSX จาก Police Inquiry List',
 photoT:'เพิ่มแขกจากรูปหนังสือเดินทาง (ไม่บังคับ)',photoS:'ถ่ายรูปหน้าที่มีรูปถ่าย ให้แถบตัวอักษร 2 บรรทัดด้านล่างชัดเจน ไม่มีแสงสะท้อน อ่านในเครื่องนี้เท่านั้น',
 dayL:'วันที่เช็คอิน',depL:'วันที่เช็คเอาท์',save:'บันทึกไฟล์ ตม.30',noDays:'ยังไม่มีข้อมูล',
 ready:n=>`แขก ${n} คน พร้อมส่ง ตม.30`,needFix:n=>`${n} คน ต้องแก้ไข`,
@@ -143,8 +150,8 @@ loaded:n=>`โหลดแขกต่างชาติ ${n} คน`,none:'ไ�
 noCols:'ไฟล์นี้ไม่มีคอลัมน์ Guest Name และ Nationality กรุณา Export รายงาน Police Inquiry List จาก eZee',
 badFile:'อ่านไฟล์นี้ไม่ได้ กรุณา Export ใหม่จาก eZee เป็น CSV หรือ Excel',
 saved:(n,d)=>`บันทึก ${n} ในโฟลเดอร์ Downloads แล้ว นำเข้าในเว็บ ตม.30 โดยใช้วันที่เช็คอิน ${d}`,cancel:'ยกเลิกการบันทึก',noSave:'หน้านี้บันทึกไฟล์ไม่ได้ กรุณาเปิดใน Claude บนคอมพิวเตอร์',saveErr:c=>`บันทึกไฟล์ไม่สำเร็จ (${c})`,
-reading:'กำลังอ่านหนังสือเดินทาง… ครั้งแรกอาจใช้เวลา 10–30 วินาที',unsure:a=>'ตรวจให้ดี: '+a.map(x=>({'passport number':'เลขหนังสือเดินทาง','birth date':'วันเกิด','nationality':'สัญชาติ','gender':'เพศ'})[x]||x).join(', '),readFail:'อ่านรูปนี้ไม่ได้ ถ่ายใหม่ให้ใกล้ขึ้น ตรงขึ้น และไม่มีแสงสะท้อน หรือกรอกเองใน eZee',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
-check:'ตรวจข้อมูลให้ตรงกับหนังสือเดินทาง',add:'เพิ่มในรายชื่อ',discard:'ไม่ใช้',added:'เพิ่มแขกแล้ว',
+reading:'กำลังอ่านหนังสือเดินทาง… ครั้งแรกอาจใช้เวลา 10–30 วินาที',readFail:'อ่านรูปนี้ไม่ได้ ถ่ายใหม่ให้ใกล้ขึ้น ตรงขึ้น และไม่มีแสงสะท้อน หรือกรอกเองใน eZee',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
+check:'ตรวจข้อมูลให้ตรงกับหนังสือเดินทาง',unsure:a=>'ตรวจให้ดี: '+a.map(x=>({'passport number':'เลขหนังสือเดินทาง','birth date':'วันเกิด','nationality':'สัญชาติ','gender':'เพศ'})[x]||x).join(', '),add:'เพิ่มในรายชื่อ',discard:'ไม่ใช้',added:'เพิ่มแขกแล้ว',
 f:{first:'ชื่อ',middle:'ชื่อกลาง',last:'นามสกุล',gen:'เพศ',pass:'เลขหนังสือเดินทาง',nat:'สัญชาติ (3 ตัวอักษร)',birth:'วันเกิด (วว/ดด/ปปปป)',dep:'วันเช็คเอาท์ (วว/ดด/ปปปป)',phone:'เบอร์โทร',arr:'วันเช็คอิน (วว/ดด/ปปปป)'},
 th:['ชื่อ','นามสกุล','เพศ','หนังสือเดินทาง','สัญชาติ','วันเกิด','เช็คเอาท์',''],guest:'แขก',problem:'ปัญหา',remove:'ลบ',
 p:{first:'ไม่มีชื่อ',gen:'ไม่มีเพศ',pass:'ไม่มีเลขหนังสือเดินทาง',idType:t=>`เป็นบัตร ${t} ไม่ใช่หนังสือเดินทาง`,nat:v=>`ไม่รู้จักสัญชาติ "${v}"`,arr:'ไม่มีวันเช็คอิน',dep:'ไม่มีวันเช็คเอาท์'},
@@ -153,7 +160,7 @@ en:{title:'TM30 daily upload',intro:'Turn the eZee Police Inquiry List, or photo
 s1h:'In eZee',s1:'Reports, Back Office, Police Inquiry List. Date range: yesterday to today. Click Export.',
 s2h:'Here',s2:'Drop that file in, or snap passport photos. Pick the check-in date, check the list, then save the TM30 file.',
 s3h:'On TM30',s3:'Inform Accommodation, Import Excel. Pick Red Panda Hostel and the same check-in date, choose the file, Show data, then Save.',
-dropT:'Drop the eZee export here, or tap to choose it',dropS:'CSV, XLS, or XLSX from Police Inquiry List',
+scanT:'Scan the passport code lines (most accurate)',scanS:'Tap the box below, choose "Scan Text" (iPhone) or Lens (Android), and point the camera at the two lines of letters at the bottom of the photo page. Or paste copied text.',scanB:'Read code',scanFail:'Could not read the code. It needs both lines, starting with P<. Try scanning again.',dropT:'Drop the eZee export here, or tap to choose it',dropS:'CSV, XLS, or XLSX from Police Inquiry List',
 photoT:'Add guests from passport photos (optional)',photoS:'Photograph the photo page so the two lines of letters at the bottom are sharp, with no glare. Read on this device only.',
 dayL:'Check-in date',depL:'Check-out date',save:'Save TM30 file',noDays:'No guests yet',
 ready:n=>`${n} guest${n===1?'':'s'} ready for TM30`,needFix:n=>`${n} need fixing`,
@@ -163,8 +170,8 @@ loaded:n=>`Loaded ${n} foreign guests.`,none:'No foreign guests found in this fi
 noCols:'This file has no Guest Name and Nationality columns. Export the Police Inquiry List from eZee.',
 badFile:'Could not read that file. Export it again from eZee as CSV or Excel.',
 saved:(n,d)=>`Saved ${n}. Upload it on TM30 with check-in date ${d}.`,cancel:'Save cancelled.',noSave:'Saving is not available in this view. Open this page in Claude on a computer.',saveErr:c=>`Could not save the file (${c}).`,
-reading:'Reading passport… the first one can take 10–30 seconds.',unsure:a=>'Check carefully: '+a.join(', '),readFail:'Could not read this photo. Retake it closer, straight on, with no glare, or enter the guest in eZee.',busy:'Too many requests right now. Wait a moment and try again.',noAI:'Photo reading is not available in this view.',
-check:'Check these against the passport',add:'Add to list',discard:'Discard',added:'Guest added.',
+reading:'Reading passport… the first one can take 10–30 seconds.',readFail:'Could not read this photo. Retake it closer, straight on, with no glare, or enter the guest in eZee.',busy:'Too many requests right now. Wait a moment and try again.',noAI:'Photo reading is not available in this view.',
+check:'Check these against the passport',unsure:a=>'Check carefully: '+a.join(', '),add:'Add to list',discard:'Discard',added:'Guest added.',
 f:{first:'First name',middle:'Middle name',last:'Last name',gen:'Gender',pass:'Passport number',nat:'Nationality (3 letters)',birth:'Birth date (DD/MM/YYYY)',dep:'Check-out (DD/MM/YYYY)',phone:'Phone',arr:'Check-in (DD/MM/YYYY)'},
 th:['First name','Last name','Gender','Passport','Nationality','Birth date','Check-out',''],guest:'Guest',problem:'Problem',remove:'Remove',
 p:{first:'first name missing',gen:'gender missing',pass:'passport number missing',idType:t=>`ID is ${t}, not a passport`,nat:v=>`nationality "${v}" not recognized`,arr:'arrival date missing',dep:'check-out date missing'},
@@ -282,28 +289,7 @@ for(const [z,inp] of [[$('drop'),f=>read(f[0])],[$('pdrop'),f=>photos([...f])]])
 topDF=mountDF($('dayDf'),today(),null,i=>{setDay(i); days(false);});
 depDF=mountDF($('depDf'),next(today()),null,i=>{setDep(i); show();}); topDep=next(today());
 
-/* review card */
-function next(k){const d=new Date(k+'T12:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-function review(x){
- const F=t('f'); const box=document.createElement('div'); box.className='review';
- const arr=$('day').value&&$('day').value!=='unknown'?$('day').value:today();
- const fld=(k,v,type)=>`<label>${esc(F[k])}<input data-k="${k}" ${type?`type="${type}"`:''} value="${esc(v)}"></label>`;
- box.innerHTML=`<h2>${esc(x.first+' '+x.last)}</h2><p class="note">${esc(t('check'))}${x.unsure?' · '+esc(x.unsure):''}</p><div class="grid">${fld('first',x.first)}${fld('middle',x.middle)}${fld('last',x.last)}<label>${esc(F.gen)}<select data-k="gen"><option value=""></option><option value="M">M</option><option value="F">F</option></select></label>${fld('pass',x.pass)}${fld('nat',x.nat)}${fld('birth',x.birth)}<label>${esc(F.arr)}<span data-df="arr"></span></label><label>${esc(F.dep)}<span data-df="dep"></span></label>${fld('phone','')}</div><div class="acts"><button class="btn" data-a="add">${esc(t('add'))}</button><button class="ghost" data-a="no">${esc(t('discard'))}</button></div>`;
- box.querySelector('select').value=x.gen;
- mountDF(box.querySelector('[data-df=arr]'),arr,'arr'); mountDF(box.querySelector('[data-df=dep]'),topDep&&topDep>arr?topDep:next(arr),'dep');
- const bi=box.querySelector('[data-k=birth]'); bi.setAttribute('inputmode','numeric'); bi.placeholder='DD/MM/YYYY'; bi.addEventListener('input',()=>{let d=bi.value.replace(/\D/g,'').slice(0,8); bi.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
- box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a; if(!a) return;
-  if(a==='add'){const v=k=>box.querySelector(`[data-k="${k}"]`).value.trim();
-   const nat=natCode(v('nat')); const g={src:'photo',first:v('first').toUpperCase(),middle:v('middle').toUpperCase(),last:v('last').toUpperCase(),gen:v('gen'),pass:v('pass').toUpperCase().replace(/\s/g,''),nat,natRaw:v('nat'),birth:fmt(toDate(v('birth')))||v('birth'),arr:toDate(v('arr')),dep:fmt(toDate(v('dep'))),phone:v('phone').replace(/[^\d+]/g,'')};
-   if(nat==='THA'){skipped++;} else {g.probs=probs(g); guests.push(g);}
-   msg(t('added'),'good'); box.remove(); days(false); if(g.arr){setDay(iso(g.arr)); days(false);}
-  } else box.remove();
- });
- $('reviews').prepend(box);
-}
-
-
-/* passport photos: read on this device with a passport-trained OCR model */
+/* passport code lines */
 /* MRZ (passport, TD3) reader with check-digit self-correction */
 const MRZ={
  W:[7,3,1],
@@ -402,8 +388,34 @@ const MRZ={
   return best;
  }
 };
-
 MRZ.codes=CODES;
+$('mrzGo').addEventListener('click',()=>{let raw=$('mrzTxt').value.replace(/[«‹く]/g,'<'); const one=MRZ.clean(raw); if(!/\n/.test(raw.trim())&&one.length>=80) raw=one.slice(0,44)+'\n'+one.slice(44);
+ const r=MRZ.parse(raw);
+ if(!r){msg(t('scanFail'),'err');return;}
+ review({first:r.first,middle:r.middle,last:r.last,gen:r.gender,pass:r.passport,nat:r.nationality,natRaw:r.nationality,birth:r.birth,unsure:r.unsure.length?(t('unsure')?t('unsure')(r.unsure):r.unsure.join(', ')):''});
+ $('mrzTxt').value=''; msg('');});
+/* review card */
+function next(k){const d=new Date(k+'T12:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function review(x){
+ const F=t('f'); const box=document.createElement('div'); box.className='review';
+ const arr=$('day').value&&$('day').value!=='unknown'?$('day').value:today();
+ const fld=(k,v,type)=>`<label>${esc(F[k])}<input data-k="${k}" ${type?`type="${type}"`:''} value="${esc(v)}"></label>`;
+ box.innerHTML=`<h2>${esc(x.first+' '+x.last)}</h2><p class="note">${esc(t('check'))}${x.unsure?' · '+esc(x.unsure):''}</p><div class="grid">${fld('first',x.first)}${fld('middle',x.middle)}${fld('last',x.last)}<label>${esc(F.gen)}<select data-k="gen"><option value=""></option><option value="M">M</option><option value="F">F</option></select></label>${fld('pass',x.pass)}${fld('nat',x.nat)}${fld('birth',x.birth)}<label>${esc(F.arr)}<span data-df="arr"></span></label><label>${esc(F.dep)}<span data-df="dep"></span></label>${fld('phone','')}</div><div class="acts"><button class="btn" data-a="add">${esc(t('add'))}</button><button class="ghost" data-a="no">${esc(t('discard'))}</button></div>`;
+ box.querySelector('select').value=x.gen;
+ mountDF(box.querySelector('[data-df=arr]'),arr,'arr'); mountDF(box.querySelector('[data-df=dep]'),topDep&&topDep>arr?topDep:next(arr),'dep');
+ const bi=box.querySelector('[data-k=birth]'); bi.setAttribute('inputmode','numeric'); bi.placeholder='DD/MM/YYYY'; bi.addEventListener('input',()=>{let d=bi.value.replace(/\D/g,'').slice(0,8); bi.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
+ box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a; if(!a) return;
+  if(a==='add'){const v=k=>box.querySelector(`[data-k="${k}"]`).value.trim();
+   const nat=natCode(v('nat')); const g={src:'photo',first:v('first').toUpperCase(),middle:v('middle').toUpperCase(),last:v('last').toUpperCase(),gen:v('gen'),pass:v('pass').toUpperCase().replace(/\s/g,''),nat,natRaw:v('nat'),birth:fmt(toDate(v('birth')))||v('birth'),arr:toDate(v('arr')),dep:fmt(toDate(v('dep'))),phone:v('phone').replace(/[^\d+]/g,'')};
+   if(nat==='THA'){skipped++;} else {g.probs=probs(g); guests.push(g);}
+   msg(t('added'),'good'); box.remove(); days(false); if(g.arr){setDay(iso(g.arr)); days(false);}
+  } else box.remove();
+ });
+ $('reviews').prepend(box);
+}
+
+
+/* passport photos: read on this device with a passport-trained OCR model */
 let worker=null;
 async function getWorker(){
  if(worker) return worker;
