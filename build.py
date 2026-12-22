@@ -648,8 +648,8 @@ def wrg():
 
 from beds_parts import BEDS_CSS, BEDS_JS
 def beds():
-    rooms = [('201','2nd floor · boys','ชั้น 2 · ชาย','二楼 · 男生'),('202','2nd floor · boys','ชั้น 2 · ชาย','二楼 · 男生'),
-             ('301','3rd floor · girls','ชั้น 3 · หญิง','三楼 · 女生'),('302','3rd floor · girls','ชั้น 3 · หญิง','三楼 · 女生')]
+    rooms = [('201','2nd floor · men','ชั้น 2 · ผู้ชาย','二楼 · 男士'),('202','2nd floor · men','ชั้น 2 · ผู้ชาย','二楼 · 男士'),
+             ('301','3rd floor · women','ชั้น 3 · ผู้หญิง','三楼 · 女士'),('302','3rd floor · women','ชั้น 3 · ผู้หญิง','三楼 · 女士')]
     tabs = '\n'.join(f'<button type="button" id="r{n}" aria-pressed="{"true" if n=="301" else "false"}">{t("Room", "ห้อง", "房间")} {n} <small>{t(en, th, zh)}</small></button>' for n,en,th,zh in rooms)
     body = f'''{BEDS_CSS}
 <div class="beds-head">
