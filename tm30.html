@@ -60,10 +60,18 @@ header p{margin:8px 0 0;max-width:64ch;opacity:.95}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
 .bar label{font-weight:600}
-select,input[type=date],.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+select,.df input,.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
 .btn{background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}
 .ghost{cursor:pointer;font-weight:600}
 .btn:disabled,.ghost:disabled{opacity:.45;cursor:default}
+.df{position:relative;display:inline-flex;align-items:center}
+.df input[type=text]{width:9.5em;padding-right:44px;letter-spacing:.02em}
+.df button{position:absolute;right:4px;width:38px;height:38px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.df input[type=date]{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.grid .df input[type=text]{width:100%}.grid .df{display:flex}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 6px}
+.chips button{min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer;font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 #msg{margin:8px 0;font-weight:600;min-height:1.6em}
 .err{color:var(--red)}.good{color:var(--ok)}
 </style>
@@ -73,10 +81,10 @@ select,input[type=date],.btn,.ghost{min-height:44px;border-radius:8px;border:1px
 <label class="drop alt" id="pdrop"><input type="file" id="pfile" accept="image/*" multiple><strong data-t="photoT"></strong><span data-t="photoS"></span></label>
 </div>
 <div class="bar">
-<label for="day" data-t="dayL"></label><select id="day"></select>
-<input type="date" id="newday" aria-label="Add a date">
+<label for="dayTxt" data-t="dayL"></label><span id="dayDf"></span><input type="hidden" id="day">
 <button class="btn" id="save" disabled data-t="save"></button>
 </div>
+<div class="chips" id="chips"></div>
 <div id="msg" role="status"></div>
 </section>
 
@@ -136,7 +144,7 @@ badFile:'อ่านไฟล์นี้ไม่ได้ กรุณา Exp
 saved:(n,d)=>`บันทึก ${n} ในโฟลเดอร์ Downloads แล้ว นำเข้าในเว็บ ตม.30 โดยใช้วันที่เช็คอิน ${d}`,cancel:'ยกเลิกการบันทึก',noSave:'หน้านี้บันทึกไฟล์ไม่ได้ กรุณาเปิดใน Claude บนคอมพิวเตอร์',saveErr:c=>`บันทึกไฟล์ไม่สำเร็จ (${c})`,
 reading:'กำลังอ่านหนังสือเดินทาง… ครั้งแรกอาจใช้เวลา 10–30 วินาที',unsure:a=>'อ่านไม่ชัด: '+a.map(x=>x==='passport number'?'เลขหนังสือเดินทาง':'วันเกิด').join(', '),readFail:'อ่านรูปนี้ไม่ได้ ถ่ายใหม่ให้ใกล้ขึ้น ตรงขึ้น และไม่มีแสงสะท้อน หรือกรอกเองใน eZee',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
 check:'ตรวจข้อมูลให้ตรงกับหนังสือเดินทาง',add:'เพิ่มในรายชื่อ',discard:'ไม่ใช้',added:'เพิ่มแขกแล้ว',
-f:{first:'ชื่อ',middle:'ชื่อกลาง',last:'นามสกุล',gen:'เพศ',pass:'เลขหนังสือเดินทาง',nat:'สัญชาติ (3 ตัวอักษร)',birth:'วันเกิด (วว/ดด/ปปปป)',dep:'วันเช็คเอาท์',phone:'เบอร์โทร',arr:'วันเช็คอิน'},
+f:{first:'ชื่อ',middle:'ชื่อกลาง',last:'นามสกุล',gen:'เพศ',pass:'เลขหนังสือเดินทาง',nat:'สัญชาติ (3 ตัวอักษร)',birth:'วันเกิด (วว/ดด/ปปปป)',dep:'วันเช็คเอาท์ (วว/ดด/ปปปป)',phone:'เบอร์โทร',arr:'วันเช็คอิน (วว/ดด/ปปปป)'},
 th:['ชื่อ','นามสกุล','เพศ','หนังสือเดินทาง','สัญชาติ','วันเกิด','เช็คเอาท์',''],guest:'แขก',problem:'ปัญหา',remove:'ลบ',
 p:{first:'ไม่มีชื่อ',gen:'ไม่มีเพศ',pass:'ไม่มีเลขหนังสือเดินทาง',idType:t=>`เป็นบัตร ${t} ไม่ใช่หนังสือเดินทาง`,nat:v=>`ไม่รู้จักสัญชาติ "${v}"`,arr:'ไม่มีวันเช็คอิน',dep:'ไม่มีวันเช็คเอาท์'},
 foot:'ระบบข้ามแขกคนไทยให้อัตโนมัติ ต้องแจ้ง ตม.30 ภายใน 24 ชั่วโมงหลังแขกเข้าพัก ไฟล์จาก eZee และรูปหนังสือเดินทางอ่านในเครื่องนี้เท่านั้น ไม่ส่งไปที่ไหน ปิดหน้านี้แล้วข้อมูลจะหายไป ลบไฟล์ ตม.30 ออกจากเครื่องหลังนำเข้าแล้ว'},
@@ -156,7 +164,7 @@ badFile:'Could not read that file. Export it again from eZee as CSV or Excel.',
 saved:(n,d)=>`Saved ${n}. Upload it on TM30 with check-in date ${d}.`,cancel:'Save cancelled.',noSave:'Saving is not available in this view. Open this page in Claude on a computer.',saveErr:c=>`Could not save the file (${c}).`,
 reading:'Reading passport… the first one can take 10–30 seconds.',unsure:a=>'Check carefully: '+a.join(', '),readFail:'Could not read this photo. Retake it closer, straight on, with no glare, or enter the guest in eZee.',busy:'Too many requests right now. Wait a moment and try again.',noAI:'Photo reading is not available in this view.',
 check:'Check these against the passport',add:'Add to list',discard:'Discard',added:'Guest added.',
-f:{first:'First name',middle:'Middle name',last:'Last name',gen:'Gender',pass:'Passport number',nat:'Nationality (3 letters)',birth:'Birth date (DD/MM/YYYY)',dep:'Check-out date',phone:'Phone',arr:'Check-in date'},
+f:{first:'First name',middle:'Middle name',last:'Last name',gen:'Gender',pass:'Passport number',nat:'Nationality (3 letters)',birth:'Birth date (DD/MM/YYYY)',dep:'Check-out (DD/MM/YYYY)',phone:'Phone',arr:'Check-in (DD/MM/YYYY)'},
 th:['First name','Last name','Gender','Passport','Nationality','Birth date','Check-out',''],guest:'Guest',problem:'Problem',remove:'Remove',
 p:{first:'first name missing',gen:'gender missing',pass:'passport number missing',idType:t=>`ID is ${t}, not a passport`,nat:v=>`nationality "${v}" not recognized`,arr:'arrival date missing',dep:'check-out date missing'},
 foot:'Thai guests are skipped automatically. TM30 must be filed within 24 hours of each guest\'s arrival. The eZee file and passport photos are read only on this device and are never sent anywhere. Closing the page clears everything. Delete each TM30 file after uploading it.'}};
@@ -219,14 +227,27 @@ function load(rows){
  msg(n?t('loaded')(n):t('none'),n?'good':'err');
  days(true);
 }
+const CAL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+function dmyToIso(v){const o=toDate(v); return o&&o.m&&o.d&&o.y>1900?iso(o):'';}
+function mountDF(host,isoVal,key,onChange){
+ host.className='df';
+ host.innerHTML=`<input type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" ${key?`data-k="${key}"`:''} ${host.id==='dayDf'?'id="dayTxt"':''} value="${isoVal?isoToDmy(isoVal):''}"><button type="button" aria-label="Calendar">${CAL}</button><input type="date" tabindex="-1" aria-hidden="true" value="${isoVal||''}">`;
+ const [txt,btn,pk]=host.querySelectorAll('input,button');
+ txt.addEventListener('input',()=>{let d=txt.value.replace(/\D/g,'').slice(0,8); txt.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d; const i=dmyToIso(txt.value); if(d.length===8&&i){pk.value=i; onChange&&onChange(i);}});
+ btn.addEventListener('click',()=>{try{pk.showPicker();}catch(e){pk.style.pointerEvents='auto';pk.focus();pk.click();}});
+ pk.addEventListener('change',()=>{if(pk.value){txt.value=isoToDmy(pk.value); onChange&&onChange(pk.value);}});
+ return {set(i){txt.value=i?isoToDmy(i):'';pk.value=i||'';}};
+}
+let topDF=null;
+function setDay(k){$('day').value=k; topDF&&topDF.set(k==='unknown'?'':k); show();}
 function today(){const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function days(pick){
- const cnt={}; guests.forEach(x=>{const k=iso(x.arr)||'unknown';cnt[k]=(cnt[k]||0)+1;}); extraDays.forEach(k=>cnt[k]=cnt[k]||0);
+ const cnt={}; guests.forEach(x=>{const k=iso(x.arr)||'unknown';cnt[k]=(cnt[k]||0)+1;});
  const keys=Object.keys(cnt).sort(); const prev=$('day').value;
- if(!keys.length){$('day').innerHTML=`<option value="${today()}">${esc(isoToDmy(today()))}</option>`;}
- else $('day').innerHTML=keys.map(k=>`<option value="${esc(k)}">${esc(k==='unknown'?t('p').arr:isoToDmy(k))} (${cnt[k]})</option>`).join('');
- const k2=$('day').querySelectorAll('option').length?[...$('day').options].map(o=>o.value):[];
- $('day').value=!pick&&k2.includes(prev)?prev:(k2.includes(today())?today():k2.filter(k=>k!=='unknown').pop()||k2[0]);
+ let pickK=!pick&&prev?prev:(keys.includes(today())?today():keys.filter(k=>k!=='unknown').pop()||keys[0]||today());
+ $('day').value=pickK;
+ $('chips').innerHTML=keys.length>1||keys.includes('unknown')?keys.map(k=>`<button type="button" data-day="${esc(k)}" aria-pressed="${k===pickK}">${esc(k==='unknown'?t('p').arr:isoToDmy(k))} · ${cnt[k]}</button>`).join(''):'';
+ topDF&&topDF.set(pickK==='unknown'?'':pickK);
  show();
 }
 function current(){const d=$('day').value; return guests.filter(x=>(iso(x.arr)||'unknown')===d);}
@@ -242,7 +263,7 @@ function show(){
  $('skipped').textContent=skipped?t('skipped')(skipped):'';
  $('save').disabled=!ok.length||$('day').value==='unknown';
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button.x[data-i]'); if(b){guests.splice(+b.dataset.i,1); days(false);}});
+document.addEventListener('click',e=>{const b=e.target.closest('button.x[data-i]'); if(b){guests.splice(+b.dataset.i,1); days(false);} const c=e.target.closest('#chips button[data-day]'); if(c){setDay(c.dataset.day); days(false);}});
 function msg(s,c){$('msg').textContent=s;$('msg').className=c||'';}
 async function read(f){
  try{
@@ -256,11 +277,30 @@ async function read(f){
 }
 $('file').addEventListener('change',e=>{const f=e.target.files[0]; if(f) read(f); e.target.value='';});
 for(const [z,inp] of [[$('drop'),f=>read(f[0])],[$('pdrop'),f=>photos([...f])]]){z.addEventListener('dragover',e=>e.preventDefault()); z.addEventListener('drop',e=>{e.preventDefault(); if(e.dataTransfer.files.length) inp(e.dataTransfer.files);});}
-$('day').addEventListener('change',show);
-$('newday').addEventListener('change',e=>{if(e.target.value){extraDays.add(e.target.value); days(false); $('day').value=e.target.value; show();}});
+topDF=mountDF($('dayDf'),today(),null,i=>{setDay(i); days(false);});
+
+/* review card */
+function next(k){const d=new Date(k+'T12:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function review(x){
+ const F=t('f'); const box=document.createElement('div'); box.className='review';
+ const arr=$('day').value&&$('day').value!=='unknown'?$('day').value:today();
+ const fld=(k,v,type)=>`<label>${esc(F[k])}<input data-k="${k}" ${type?`type="${type}"`:''} value="${esc(v)}"></label>`;
+ box.innerHTML=`<h2>${esc(x.first+' '+x.last)}</h2><p class="note">${esc(t('check'))}${x.unsure?' · '+esc(x.unsure):''}</p><div class="grid">${fld('first',x.first)}${fld('middle',x.middle)}${fld('last',x.last)}<label>${esc(F.gen)}<select data-k="gen"><option value=""></option><option value="M">M</option><option value="F">F</option></select></label>${fld('pass',x.pass)}${fld('nat',x.nat)}${fld('birth',x.birth)}<label>${esc(F.arr)}<span data-df="arr"></span></label><label>${esc(F.dep)}<span data-df="dep"></span></label>${fld('phone','')}</div><div class="acts"><button class="btn" data-a="add">${esc(t('add'))}</button><button class="ghost" data-a="no">${esc(t('discard'))}</button></div>`;
+ box.querySelector('select').value=x.gen;
+ mountDF(box.querySelector('[data-df=arr]'),arr,'arr'); mountDF(box.querySelector('[data-df=dep]'),next(arr),'dep');
+ const bi=box.querySelector('[data-k=birth]'); bi.setAttribute('inputmode','numeric'); bi.placeholder='DD/MM/YYYY'; bi.addEventListener('input',()=>{let d=bi.value.replace(/\D/g,'').slice(0,8); bi.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
+ box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a; if(!a) return;
+  if(a==='add'){const v=k=>box.querySelector(`[data-k="${k}"]`).value.trim();
+   const nat=natCode(v('nat')); const g={src:'photo',first:v('first').toUpperCase(),middle:v('middle').toUpperCase(),last:v('last').toUpperCase(),gen:v('gen'),pass:v('pass').toUpperCase().replace(/\s/g,''),nat,natRaw:v('nat'),birth:fmt(toDate(v('birth')))||v('birth'),arr:toDate(v('arr')),dep:fmt(toDate(v('dep'))),phone:v('phone').replace(/[^\d+]/g,'')};
+   if(nat==='THA'){skipped++;} else {g.probs=probs(g); guests.push(g);}
+   msg(t('added'),'good'); box.remove(); days(false); if(g.arr){setDay(iso(g.arr)); days(false);}
+  } else box.remove();
+ });
+ $('reviews').prepend(box);
+}
+
 
 /* passport photos: read on this device with Tesseract */
-/* MRZ (passport, TD3) reader helpers */
 /* MRZ (passport, TD3) reader helpers */
 const MRZ={
  W:[7,3,1],
@@ -337,23 +377,6 @@ async function photos(files){
    msg('');
   }catch(e){msg(t('readFail'),'err');}
  }
-}
-
-function next(k){const d=new Date(k+'T12:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-function review(x){
- const F=t('f'); const box=document.createElement('div'); box.className='review';
- const arr=$('day').value&&$('day').value!=='unknown'?$('day').value:today();
- const fld=(k,v,type)=>`<label>${esc(F[k])}<input data-k="${k}" ${type?`type="${type}"`:''} value="${esc(v)}"></label>`;
- box.innerHTML=`<h2>${esc(x.first+' '+x.last)}</h2><p class="note">${esc(t('check'))}${x.unsure?' · '+esc(x.unsure):''}</p><div class="grid">${fld('first',x.first)}${fld('middle',x.middle)}${fld('last',x.last)}<label>${esc(F.gen)}<select data-k="gen"><option value=""></option><option value="M">M</option><option value="F">F</option></select></label>${fld('pass',x.pass)}${fld('nat',x.nat)}${fld('birth',x.birth)}${fld('arr',arr,'date')}${fld('dep',next(arr),'date')}${fld('phone','')}</div><div class="acts"><button class="btn" data-a="add">${esc(t('add'))}</button><button class="ghost" data-a="no">${esc(t('discard'))}</button></div>`;
- box.querySelector('select').value=x.gen;
- box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a; if(!a) return;
-  if(a==='add'){const v=k=>box.querySelector(`[data-k="${k}"]`).value.trim();
-   const nat=natCode(v('nat')); const g={src:'photo',first:v('first').toUpperCase(),middle:v('middle').toUpperCase(),last:v('last').toUpperCase(),gen:v('gen'),pass:v('pass').toUpperCase().replace(/\s/g,''),nat,natRaw:v('nat'),birth:fmt(toDate(v('birth')))||v('birth'),arr:toDate(v('arr')),dep:fmt(toDate(v('dep'))),phone:v('phone').replace(/[^\d+]/g,'')};
-   if(nat==='THA'){skipped++;} else {g.probs=probs(g); guests.push(g);}
-   msg(t('added'),'good'); box.remove(); days(false); if(g.arr){$('day').value=iso(g.arr); show();}
-  } else box.remove();
- });
- $('reviews').prepend(box);
 }
 
 /* save */
