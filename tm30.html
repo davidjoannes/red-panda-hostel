@@ -82,6 +82,7 @@ select,.df input,.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid 
 </div>
 <div class="bar">
 <label for="dayTxt" data-t="dayL"></label><span id="dayDf"></span><input type="hidden" id="day">
+<label for="depTxt" data-t="depL"></label><span id="depDf"></span>
 <button class="btn" id="save" disabled data-t="save"></button>
 </div>
 <div class="chips" id="chips"></div>
@@ -134,7 +135,7 @@ s2h:'ที่หน้านี้',s2:'ลากไฟล์มาวาง �
 s3h:'ในเว็บ ตม.30',s3:'แจ้งที่พัก → Import Excel เลือก Red Panda Hostel และวันที่เช็คอินเดียวกัน เลือกไฟล์ กด Show data แล้วกด Save',
 dropT:'วางไฟล์จาก eZee ที่นี่ หรือแตะเพื่อเลือก',dropS:'ไฟล์ CSV, XLS หรือ XLSX จาก Police Inquiry List',
 photoT:'เพิ่มแขกจากรูปหนังสือเดินทาง (ไม่บังคับ)',photoS:'ถ่ายรูปหน้าที่มีรูปถ่าย ให้แถบตัวอักษร 2 บรรทัดด้านล่างชัดเจน ไม่มีแสงสะท้อน อ่านในเครื่องนี้เท่านั้น',
-dayL:'วันที่เช็คอิน',save:'บันทึกไฟล์ ตม.30',noDays:'ยังไม่มีข้อมูล',
+dayL:'วันที่เช็คอิน',depL:'วันที่เช็คเอาท์',save:'บันทึกไฟล์ ตม.30',noDays:'ยังไม่มีข้อมูล',
 ready:n=>`แขก ${n} คน พร้อมส่ง ตม.30`,needFix:n=>`${n} คน ต้องแก้ไข`,
 badNote:'แขกกลุ่มนี้จะไม่อยู่ในไฟล์ แก้ไขใน eZee แล้ว Export ใหม่ หรือเพิ่มจากรูปหนังสือเดินทาง หรือกรอกเองในเว็บ ตม.30',
 skipped:n=>`ข้ามแขกคนไทยหรือการจองที่ยกเลิก ${n} คน`,
@@ -154,7 +155,7 @@ s2h:'Here',s2:'Drop that file in, or snap passport photos. Pick the check-in dat
 s3h:'On TM30',s3:'Inform Accommodation, Import Excel. Pick Red Panda Hostel and the same check-in date, choose the file, Show data, then Save.',
 dropT:'Drop the eZee export here, or tap to choose it',dropS:'CSV, XLS, or XLSX from Police Inquiry List',
 photoT:'Add guests from passport photos (optional)',photoS:'Photograph the photo page so the two lines of letters at the bottom are sharp, with no glare. Read on this device only.',
-dayL:'Check-in date',save:'Save TM30 file',noDays:'No guests yet',
+dayL:'Check-in date',depL:'Check-out date',save:'Save TM30 file',noDays:'No guests yet',
 ready:n=>`${n} guest${n===1?'':'s'} ready for TM30`,needFix:n=>`${n} need fixing`,
 badNote:'These guests are left out of the file. Fix them in eZee and export again, add them from a passport photo, or enter them by hand on TM30.',
 skipped:n=>`${n} Thai or cancelled guests were skipped.`,
@@ -231,15 +232,16 @@ const CAL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 function dmyToIso(v){const o=toDate(v); return o&&o.m&&o.d&&o.y>1900?iso(o):'';}
 function mountDF(host,isoVal,key,onChange){
  host.className='df';
- host.innerHTML=`<input type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" ${key?`data-k="${key}"`:''} ${host.id==='dayDf'?'id="dayTxt"':''} value="${isoVal?isoToDmy(isoVal):''}"><button type="button" aria-label="Calendar">${CAL}</button><input type="date" tabindex="-1" aria-hidden="true" value="${isoVal||''}">`;
+ host.innerHTML=`<input type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" ${key?`data-k="${key}"`:''} ${host.id==='dayDf'?'id="dayTxt"':host.id==='depDf'?'id="depTxt"':''} value="${isoVal?isoToDmy(isoVal):''}"><button type="button" aria-label="Calendar">${CAL}</button><input type="date" tabindex="-1" aria-hidden="true" value="${isoVal||''}">`;
  const [txt,btn,pk]=host.querySelectorAll('input,button');
  txt.addEventListener('input',()=>{let d=txt.value.replace(/\D/g,'').slice(0,8); txt.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d; const i=dmyToIso(txt.value); if(d.length===8&&i){pk.value=i; onChange&&onChange(i);}});
  btn.addEventListener('click',()=>{try{pk.showPicker();}catch(e){pk.style.pointerEvents='auto';pk.focus();pk.click();}});
  pk.addEventListener('change',()=>{if(pk.value){txt.value=isoToDmy(pk.value); onChange&&onChange(pk.value);}});
  return {set(i){txt.value=i?isoToDmy(i):'';pk.value=i||'';}};
 }
-let topDF=null;
-function setDay(k){$('day').value=k; topDF&&topDF.set(k==='unknown'?'':k); show();}
+let topDF=null, depDF=null, topDep='';
+function setDep(i){topDep=i; depDF&&depDF.set(i); guests.forEach(x=>{if(!x.dep&&(iso(x.arr)||'unknown')===$('day').value) x.dep=isoToDmy(i);}); }
+function setDay(k){$('day').value=k; topDF&&topDF.set(k==='unknown'?'':k); if(k!=='unknown'&&(!topDep||topDep<=k)) setDep(next(k)); show();}
 function today(){const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function days(pick){
  const cnt={}; guests.forEach(x=>{const k=iso(x.arr)||'unknown';cnt[k]=(cnt[k]||0)+1;});
@@ -278,6 +280,7 @@ async function read(f){
 $('file').addEventListener('change',e=>{const f=e.target.files[0]; if(f) read(f); e.target.value='';});
 for(const [z,inp] of [[$('drop'),f=>read(f[0])],[$('pdrop'),f=>photos([...f])]]){z.addEventListener('dragover',e=>e.preventDefault()); z.addEventListener('drop',e=>{e.preventDefault(); if(e.dataTransfer.files.length) inp(e.dataTransfer.files);});}
 topDF=mountDF($('dayDf'),today(),null,i=>{setDay(i); days(false);});
+depDF=mountDF($('depDf'),next(today()),null,i=>{setDep(i); show();}); topDep=next(today());
 
 /* review card */
 function next(k){const d=new Date(k+'T12:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -287,7 +290,7 @@ function review(x){
  const fld=(k,v,type)=>`<label>${esc(F[k])}<input data-k="${k}" ${type?`type="${type}"`:''} value="${esc(v)}"></label>`;
  box.innerHTML=`<h2>${esc(x.first+' '+x.last)}</h2><p class="note">${esc(t('check'))}${x.unsure?' · '+esc(x.unsure):''}</p><div class="grid">${fld('first',x.first)}${fld('middle',x.middle)}${fld('last',x.last)}<label>${esc(F.gen)}<select data-k="gen"><option value=""></option><option value="M">M</option><option value="F">F</option></select></label>${fld('pass',x.pass)}${fld('nat',x.nat)}${fld('birth',x.birth)}<label>${esc(F.arr)}<span data-df="arr"></span></label><label>${esc(F.dep)}<span data-df="dep"></span></label>${fld('phone','')}</div><div class="acts"><button class="btn" data-a="add">${esc(t('add'))}</button><button class="ghost" data-a="no">${esc(t('discard'))}</button></div>`;
  box.querySelector('select').value=x.gen;
- mountDF(box.querySelector('[data-df=arr]'),arr,'arr'); mountDF(box.querySelector('[data-df=dep]'),next(arr),'dep');
+ mountDF(box.querySelector('[data-df=arr]'),arr,'arr'); mountDF(box.querySelector('[data-df=dep]'),topDep&&topDep>arr?topDep:next(arr),'dep');
  const bi=box.querySelector('[data-k=birth]'); bi.setAttribute('inputmode','numeric'); bi.placeholder='DD/MM/YYYY'; bi.addEventListener('input',()=>{let d=bi.value.replace(/\D/g,'').slice(0,8); bi.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
  box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a; if(!a) return;
   if(a==='add'){const v=k=>box.querySelector(`[data-k="${k}"]`).value.trim();
