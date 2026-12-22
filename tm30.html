@@ -198,11 +198,12 @@ const ptext=x=>x.probs.map(([k,a])=>{const f=t('p')[k]; return typeof f==='funct
 
 let guests=[], skipped=0, extraDays=new Set();
 function find(h,re){return h.findIndex(x=>re.test(String(x||'')));}
+let fileDay=null;
 function load(rows){
  let hi=rows.findIndex(r=>r.some(c=>/guest|name/i.test(String(c)))&&r.some(c=>/nationality|identity/i.test(String(c))));
  if(hi<0){msg(t('noCols'),'err');return;}
  const h=rows[hi].map(x=>String(x||'').trim());
- const c={name:find(h,/guest\s*name|^name$/i),first:find(h,/first\s*name/i),last:find(h,/last\s*name|surname/i),gen:find(h,/gender|sex/i),id:find(h,/identity|passport/i),nat:find(h,/nationality/i),birth:find(h,/birth/i),arr:find(h,/arrival/i),dep:find(h,/departure/i),mob:find(h,/mobile/i),ph:find(h,/^phone/i),st:find(h,/status/i)};
+ const c={name:find(h,/guest\s*name|^name$/i),first:find(h,/first\s*name/i),last:find(h,/last\s*name|surname/i),gen:find(h,/gender|sex/i),id:find(h,/identity|passport/i),nat:find(h,/nationality/i),birth:find(h,/birth/i),mid:find(h,/middle\s*name/i),arr:find(h,/arrival|check.?in/i),dep:find(h,/departure|check.?out/i),mob:find(h,/mobile/i),ph:find(h,/^phone/i),st:find(h,/status/i)};
  guests=guests.filter(x=>x.src==='photo');skipped=0;let n=0;
  for(const r of rows.slice(hi+1)){
   const g=i=>i>=0?r[i]:'';
@@ -212,7 +213,7 @@ function load(rows){
   const nat=natCode(g(c.nat));
   if(nat==='THA'){skipped++;continue;}
   const p=passport(g(c.id));
-  const x={src:'file',first:nm[0],middle:'',last:nm[1],gen:gender(g(c.gen)),pass:p.no,idType:p.type,nat,natRaw:String(g(c.nat)),birth:fmt(toDate(g(c.birth))),arr:toDate(g(c.arr)),dep:fmt(toDate(g(c.dep))),phone:String(g(c.mob)||g(c.ph)||'').replace(/[^\d+]/g,'')};
+  const x={src:'file',first:nm[0],middle:c.mid>=0?String(g(c.mid)).toUpperCase().trim():'',last:nm[1],gen:gender(g(c.gen)),pass:p.no,idType:p.type,nat,natRaw:String(g(c.nat)),birth:fmt(toDate(g(c.birth))),arr:c.arr>=0?toDate(g(c.arr)):fileDay,dep:fmt(toDate(g(c.dep))),phone:String(g(c.mob)||g(c.ph)||'').replace(/[^\d+]/g,'')};
   x.probs=probs(x); guests.push(x); n++;
  }
  msg(n?t('loaded')(n):t('none'),n?'good':'err');
@@ -245,6 +246,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.x[data-i]
 function msg(s,c){$('msg').textContent=s;$('msg').className=c||'';}
 async function read(f){
  try{
+  const fm=f.name.match(/(\d{4})-(\d{2})-(\d{2})/), sel=$('day').value;
+  fileDay=fm?{y:+fm[1],m:+fm[2],d:+fm[3]}:(sel&&sel!=='unknown'?toDate(sel):toDate(today()));
   const buf=await f.arrayBuffer();
   const csv=/\.csv$/i.test(f.name)||/text/.test(f.type);
   const wb=XLSX.read(buf,csv?{type:'array',raw:true}:{type:'array',cellDates:true});
