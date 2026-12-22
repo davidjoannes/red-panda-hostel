@@ -258,6 +258,7 @@ $('newday').addEventListener('change',e=>{if(e.target.value){extraDays.add(e.tar
 
 /* passport photos: read on this device with Tesseract */
 /* MRZ (passport, TD3) reader helpers */
+/* MRZ (passport, TD3) reader helpers */
 const MRZ={
  W:[7,3,1],
  val(c){if(c==='<')return 0;if(/\d/.test(c))return +c;return c.charCodeAt(0)-55;},
@@ -280,7 +281,9 @@ const MRZ={
   const nm=s=>s.replace(/</g,' ').replace(/\b[KC]$/,'').replace(/\d/g,'').trim();
   sur=nm(sur); const g=nm(giv).split(/\s+/).filter(Boolean);
   let doc=b.slice(0,9), dc=MRZ.digits(b[9]);
-  if(MRZ.check(doc)!==+dc){const alt=doc.replace(/O/g,'0'); if(MRZ.check(alt)===+dc) doc=alt;}
+  if(MRZ.check(doc)!==+dc){const SW={'1':'LI','L':'1','I':'1','0':'OD','O':'0','D':'0','5':'S','S':'5','8':'B','B':'8','2':'Z','Z':'2','6':'G','G':'6'};const hits=[];
+   for(let i=0;i<9;i++) for(const c of (SW[doc[i]]||'')){const v=doc.slice(0,i)+c+doc.slice(i+1); if(MRZ.check(v)===+dc) hits.push(v);}
+   if(hits.length===1) doc=hits[0];}
   const nat2=b.slice(10,13).replace(/</g,'')||nat;
   const dob=MRZ.digits(b.slice(13,19)), dobOk=MRZ.check(dob)===+MRZ.digits(b[19]);
   const sex=b[20]==='M'?'M':b[20]==='F'?'F':'';
@@ -329,8 +332,25 @@ async function photos(files){
    let nat=r.nationality.toUpperCase(); if(nat==='D') nat='DEU'; if(!CODES.has(nat)) nat=natCode(nat);
    review({first:r.first,middle:r.middle,last:r.last,gen:r.gender,pass:r.passport,nat,natRaw:r.nationality,birth:r.birth,unsure:r.unsure.length?t('unsure')(r.unsure):''});
    msg('');
-  }catch(e){msg(t('readFail'),'err');}
+  }catch(e){console.error('tm30 photo',e); msg(t('readFail'),'err');}
  }
+}
+
+function next(k){const d=new Date(k+'T12:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function review(x){
+ const F=t('f'); const box=document.createElement('div'); box.className='review';
+ const arr=$('day').value&&$('day').value!=='unknown'?$('day').value:today();
+ const fld=(k,v,type)=>`<label>${esc(F[k])}<input data-k="${k}" ${type?`type="${type}"`:''} value="${esc(v)}"></label>`;
+ box.innerHTML=`<h2>${esc(x.first+' '+x.last)}</h2><p class="note">${esc(t('check'))}${x.unsure?' · '+esc(x.unsure):''}</p><div class="grid">${fld('first',x.first)}${fld('middle',x.middle)}${fld('last',x.last)}<label>${esc(F.gen)}<select data-k="gen"><option value=""></option><option value="M">M</option><option value="F">F</option></select></label>${fld('pass',x.pass)}${fld('nat',x.nat)}${fld('birth',x.birth)}${fld('arr',arr,'date')}${fld('dep',next(arr),'date')}${fld('phone','')}</div><div class="acts"><button class="btn" data-a="add">${esc(t('add'))}</button><button class="ghost" data-a="no">${esc(t('discard'))}</button></div>`;
+ box.querySelector('select').value=x.gen;
+ box.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a; if(!a) return;
+  if(a==='add'){const v=k=>box.querySelector(`[data-k="${k}"]`).value.trim();
+   const nat=natCode(v('nat')); const g={src:'photo',first:v('first').toUpperCase(),middle:v('middle').toUpperCase(),last:v('last').toUpperCase(),gen:v('gen'),pass:v('pass').toUpperCase().replace(/\s/g,''),nat,natRaw:v('nat'),birth:fmt(toDate(v('birth')))||v('birth'),arr:toDate(v('arr')),dep:fmt(toDate(v('dep'))),phone:v('phone').replace(/[^\d+]/g,'')};
+   if(nat==='THA'){skipped++;} else {g.probs=probs(g); guests.push(g);}
+   msg(t('added'),'good'); box.remove(); days(false); if(g.arr){$('day').value=iso(g.arr); show();}
+  } else box.remove();
+ });
+ $('reviews').prepend(box);
 }
 
 /* save */
