@@ -324,7 +324,7 @@ async function photos(files){
    if(r.error==='pin'){pin=''; try{localStorage.removeItem('tm30pin');}catch(e){} msg(t('pinBad'),'err'); return;}
    if(r.error==='limit'){msg(t('busy'),'err'); return;}
    if(r.error){msg(t('readFail')+' ('+[r.error,r.code,r.message].filter(Boolean).join(' ')+')','err'); continue;}
-   if(r.ok===false){msg(t('readFail'),'err'); continue;}
+   if(r.ok===false){msg(t('readFail')+((r.unsure||r.note)?' ('+(r.unsure||r.note)+')':''),'err'); continue;}
    let nat=String(r.nationality||'').toUpperCase().trim(); if(nat==='D') nat='DEU'; if(!CODES.has(nat)) nat=natCode(r.nationality);
    review({first:String(r.first||'').toUpperCase(),middle:String(r.middle||'').toUpperCase(),last:String(r.last||'').toUpperCase(),gen:/^[MF]$/.test(r.gender)?r.gender:'',pass:String(r.passport||'').toUpperCase().replace(/\s/g,''),nat,natRaw:String(r.nationality||''),birth:String(r.birth||''),unsure:String(r.unsure||'')});
    msg('');
