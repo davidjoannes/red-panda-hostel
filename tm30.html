@@ -58,10 +58,6 @@ header p{margin:8px 0 0;max-width:64ch;opacity:.95}
 .drop strong{font-size:19px;display:block}
 .drop span{color:var(--mut);font-size:14px}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
-.scan{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
-.scan label{display:flex;flex-direction:column;gap:2px}.scan label span{color:var(--mut);font-size:14px}
-.scan textarea{width:100%;font:16px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical;text-transform:uppercase}
-.scan .btn{justify-self:start}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
 .bar label{font-weight:600}
 select,.df input,.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
@@ -84,9 +80,6 @@ select,.df input,.btn,.ghost{min-height:44px;border-radius:8px;border:1px solid 
 <label class="drop" id="drop"><input type="file" id="file" accept=".csv,.xls,.xlsx"><strong data-t="dropT"></strong><span data-t="dropS"></span></label>
 <label class="drop alt" id="pdrop"><input type="file" id="pfile" accept="image/*" multiple><strong data-t="photoT"></strong><span data-t="photoS"></span></label>
 </div>
-<div class="scan"><label for="mrzTxt"><b data-t="scanT"></b><span data-t="scanS"></span></label>
-<textarea id="mrzTxt" rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="P&lt;USADOE&lt;&lt;JANE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;"></textarea>
-<button class="btn" id="mrzGo" type="button" data-t="scanB"></button></div>
 <div class="bar">
 <label for="dayTxt" data-t="dayL"></label><span id="dayDf"></span><input type="hidden" id="day">
 <label for="depTxt" data-t="depL"></label><span id="depDf"></span>
@@ -140,8 +133,8 @@ th:{title:'ไฟล์ ตม.30 ประจำวัน',intro:'แปลง�
 s1h:'ใน eZee',s1:'Reports → Back Office → Police Inquiry List เลือกวันที่เมื่อวานถึงวันนี้ แล้วกด Export',
 s2h:'ที่หน้านี้',s2:'ลากไฟล์มาวาง หรือถ่ายรูปหนังสือเดินทาง เลือกวันที่เช็คอิน ตรวจรายชื่อ แล้วกดบันทึกไฟล์ ตม.30',
 s3h:'ในเว็บ ตม.30',s3:'แจ้งที่พัก → Import Excel เลือก Red Panda Hostel และวันที่เช็คอินเดียวกัน เลือกไฟล์ กด Show data แล้วกด Save',
-scanT:'สแกนแถบรหัสหนังสือเดินทาง (แม่นยำที่สุด)',scanS:'แตะช่องด้านล่าง เลือก "สแกนข้อความ" (iPhone) หรือ Lens (Android) แล้วส่องกล้องที่ตัวอักษร 2 บรรทัดล่างสุดของหน้ารูปถ่าย หรือวางข้อความที่คัดลอกมา',scanB:'อ่านรหัส',scanFail:'อ่านรหัสไม่ได้ ต้องมี 2 บรรทัดที่ขึ้นต้นด้วย P< ลองสแกนใหม่',dropT:'วางไฟล์จาก eZee ที่นี่ หรือแตะเพื่อเลือก',dropS:'ไฟล์ CSV, XLS หรือ XLSX จาก Police Inquiry List',
-photoT:'เพิ่มแขกจากรูปหนังสือเดินทาง (ไม่บังคับ)',photoS:'ถ่ายรูปหน้าที่มีรูปถ่าย ให้แถบตัวอักษร 2 บรรทัดด้านล่างชัดเจน ไม่มีแสงสะท้อน อ่านในเครื่องนี้เท่านั้น',
+dropT:'วางไฟล์จาก eZee ที่นี่ หรือแตะเพื่อเลือก',dropS:'ไฟล์ CSV, XLS หรือ XLSX จาก Police Inquiry List',
+photoT:'เพิ่มแขกจากรูปหนังสือเดินทาง (ไม่บังคับ)',photoS:'ถ่ายรูปหน้าที่มีรูปถ่ายให้ชัด ไม่มีแสงสะท้อน Claude จะอ่านข้อมูลให้',pinAsk:'ใส่รหัสพนักงาน (ถามผู้จัดการ)',pinBad:'รหัสพนักงานไม่ถูกต้อง ลองใหม่',
 dayL:'วันที่เช็คอิน',depL:'วันที่เช็คเอาท์',save:'บันทึกไฟล์ ตม.30',noDays:'ยังไม่มีข้อมูล',
 ready:n=>`แขก ${n} คน พร้อมส่ง ตม.30`,needFix:n=>`${n} คน ต้องแก้ไข`,
 badNote:'แขกกลุ่มนี้จะไม่อยู่ในไฟล์ แก้ไขใน eZee แล้ว Export ใหม่ หรือเพิ่มจากรูปหนังสือเดินทาง หรือกรอกเองในเว็บ ตม.30',
@@ -150,18 +143,18 @@ loaded:n=>`โหลดแขกต่างชาติ ${n} คน`,none:'ไ�
 noCols:'ไฟล์นี้ไม่มีคอลัมน์ Guest Name และ Nationality กรุณา Export รายงาน Police Inquiry List จาก eZee',
 badFile:'อ่านไฟล์นี้ไม่ได้ กรุณา Export ใหม่จาก eZee เป็น CSV หรือ Excel',
 saved:(n,d)=>`บันทึก ${n} ในโฟลเดอร์ Downloads แล้ว นำเข้าในเว็บ ตม.30 โดยใช้วันที่เช็คอิน ${d}`,cancel:'ยกเลิกการบันทึก',noSave:'หน้านี้บันทึกไฟล์ไม่ได้ กรุณาเปิดใน Claude บนคอมพิวเตอร์',saveErr:c=>`บันทึกไฟล์ไม่สำเร็จ (${c})`,
-reading:'กำลังอ่านหนังสือเดินทาง… ครั้งแรกอาจใช้เวลา 10–30 วินาที',readFail:'อ่านรูปนี้ไม่ได้ ถ่ายใหม่ให้ใกล้ขึ้น ตรงขึ้น และไม่มีแสงสะท้อน หรือกรอกเองใน eZee',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
+reading:'กำลังอ่านหนังสือเดินทาง…',readFail:'อ่านรูปนี้ไม่ได้ ลองถ่ายใหม่ให้ชัดขึ้น ไม่มีแสงสะท้อน',busy:'มีคนใช้งานมาก รอสักครู่แล้วลองใหม่',noAI:'การอ่านรูปใช้ไม่ได้ในหน้านี้',
 check:'ตรวจข้อมูลให้ตรงกับหนังสือเดินทาง',unsure:a=>'ตรวจให้ดี: '+a.map(x=>({'passport number':'เลขหนังสือเดินทาง','birth date':'วันเกิด','nationality':'สัญชาติ','gender':'เพศ'})[x]||x).join(', '),add:'เพิ่มในรายชื่อ',discard:'ไม่ใช้',added:'เพิ่มแขกแล้ว',
 f:{first:'ชื่อ',middle:'ชื่อกลาง',last:'นามสกุล',gen:'เพศ',pass:'เลขหนังสือเดินทาง',nat:'สัญชาติ (3 ตัวอักษร)',birth:'วันเกิด (วว/ดด/ปปปป)',dep:'วันเช็คเอาท์ (วว/ดด/ปปปป)',phone:'เบอร์โทร',arr:'วันเช็คอิน (วว/ดด/ปปปป)'},
 th:['ชื่อ','นามสกุล','เพศ','หนังสือเดินทาง','สัญชาติ','วันเกิด','เช็คเอาท์',''],guest:'แขก',problem:'ปัญหา',remove:'ลบ',
 p:{first:'ไม่มีชื่อ',gen:'ไม่มีเพศ',pass:'ไม่มีเลขหนังสือเดินทาง',idType:t=>`เป็นบัตร ${t} ไม่ใช่หนังสือเดินทาง`,nat:v=>`ไม่รู้จักสัญชาติ "${v}"`,arr:'ไม่มีวันเช็คอิน',dep:'ไม่มีวันเช็คเอาท์'},
-foot:'ระบบข้ามแขกคนไทยให้อัตโนมัติ ต้องแจ้ง ตม.30 ภายใน 24 ชั่วโมงหลังแขกเข้าพัก ไฟล์จาก eZee และรูปหนังสือเดินทางอ่านในเครื่องนี้เท่านั้น ไม่ส่งไปที่ไหน ปิดหน้านี้แล้วข้อมูลจะหายไป ลบไฟล์ ตม.30 ออกจากเครื่องหลังนำเข้าแล้ว'},
+foot:'ระบบข้ามแขกคนไทยให้อัตโนมัติ ต้องแจ้ง ตม.30 ภายใน 24 ชั่วโมงหลังแขกเข้าพัก ไฟล์จาก eZee อ่านในเครื่องนี้เท่านั้น รูปหนังสือเดินทางส่งให้ Claude อ่านผ่านระบบของโฮสเทลและไม่ถูกเก็บไว้ ปิดหน้านี้แล้วข้อมูลจะหายไป ลบไฟล์ ตม.30 ออกจากเครื่องหลังนำเข้าแล้ว'},
 en:{title:'TM30 daily upload',intro:'Turn the eZee Police Inquiry List, or photos of passports, into the Excel file the immigration TM30 site imports. Nothing is saved anywhere until you save the file yourself.',
 s1h:'In eZee',s1:'Reports, Back Office, Police Inquiry List. Date range: yesterday to today. Click Export.',
 s2h:'Here',s2:'Drop that file in, or snap passport photos. Pick the check-in date, check the list, then save the TM30 file.',
 s3h:'On TM30',s3:'Inform Accommodation, Import Excel. Pick Red Panda Hostel and the same check-in date, choose the file, Show data, then Save.',
-scanT:'Scan the passport code lines (most accurate)',scanS:'Tap the box below, choose "Scan Text" (iPhone) or Lens (Android), and point the camera at the two lines of letters at the bottom of the photo page. Or paste copied text.',scanB:'Read code',scanFail:'Could not read the code. It needs both lines, starting with P<. Try scanning again.',dropT:'Drop the eZee export here, or tap to choose it',dropS:'CSV, XLS, or XLSX from Police Inquiry List',
-photoT:'Add guests from passport photos (optional)',photoS:'Photograph the photo page so the two lines of letters at the bottom are sharp, with no glare. Read on this device only.',
+dropT:'Drop the eZee export here, or tap to choose it',dropS:'CSV, XLS, or XLSX from Police Inquiry List',
+photoT:'Add guests from passport photos (optional)',photoS:'Photograph the photo page clearly, with no glare. Claude reads the details.',pinAsk:'Enter the staff PIN (ask the manager)',pinBad:'Wrong staff PIN. Try again.',
 dayL:'Check-in date',depL:'Check-out date',save:'Save TM30 file',noDays:'No guests yet',
 ready:n=>`${n} guest${n===1?'':'s'} ready for TM30`,needFix:n=>`${n} need fixing`,
 badNote:'These guests are left out of the file. Fix them in eZee and export again, add them from a passport photo, or enter them by hand on TM30.',
@@ -170,12 +163,12 @@ loaded:n=>`Loaded ${n} foreign guests.`,none:'No foreign guests found in this fi
 noCols:'This file has no Guest Name and Nationality columns. Export the Police Inquiry List from eZee.',
 badFile:'Could not read that file. Export it again from eZee as CSV or Excel.',
 saved:(n,d)=>`Saved ${n}. Upload it on TM30 with check-in date ${d}.`,cancel:'Save cancelled.',noSave:'Saving is not available in this view. Open this page in Claude on a computer.',saveErr:c=>`Could not save the file (${c}).`,
-reading:'Reading passport… the first one can take 10–30 seconds.',readFail:'Could not read this photo. Retake it closer, straight on, with no glare, or enter the guest in eZee.',busy:'Too many requests right now. Wait a moment and try again.',noAI:'Photo reading is not available in this view.',
+reading:'Reading passport…',readFail:'Could not read this photo. Retake it sharper, with no glare.',busy:'Too many requests right now. Wait a moment and try again.',noAI:'Photo reading is not available in this view.',
 check:'Check these against the passport',unsure:a=>'Check carefully: '+a.join(', '),add:'Add to list',discard:'Discard',added:'Guest added.',
 f:{first:'First name',middle:'Middle name',last:'Last name',gen:'Gender',pass:'Passport number',nat:'Nationality (3 letters)',birth:'Birth date (DD/MM/YYYY)',dep:'Check-out (DD/MM/YYYY)',phone:'Phone',arr:'Check-in (DD/MM/YYYY)'},
 th:['First name','Last name','Gender','Passport','Nationality','Birth date','Check-out',''],guest:'Guest',problem:'Problem',remove:'Remove',
 p:{first:'first name missing',gen:'gender missing',pass:'passport number missing',idType:t=>`ID is ${t}, not a passport`,nat:v=>`nationality "${v}" not recognized`,arr:'arrival date missing',dep:'check-out date missing'},
-foot:'Thai guests are skipped automatically. TM30 must be filed within 24 hours of each guest\'s arrival. The eZee file and passport photos are read only on this device and are never sent anywhere. Closing the page clears everything. Delete each TM30 file after uploading it.'}};
+foot:'Thai guests are skipped automatically. TM30 must be filed within 24 hours of each guest\'s arrival. The eZee file is read only on this device. Passport photos are sent to Claude through the hostel\'s own connection to be read, and are not kept. Closing the page clears everything. Delete each TM30 file after uploading it.'}};
 let L='th'; try{L=localStorage.getItem('tm30lang')||'th';}catch(e){}
 const t=k=>T[L][k];
 const HEAD=["ชื่อ\nFirst Name *","ชื่อกลาง\nMiddle Name","นามสกุล\nLast Name","เพศ\nGender *","เลขหนังสือเดินทาง\nPassport No. *","สัญชาติ\nNationality *","วัน เดือน ปี เกิด\nBirth Date\nDD/MM/YYYY(ค.ศ. / A.D.) \nเช่น 17/06/1985 หรือ 10/00/1985 หรือ 00/00/1985","วันที่แจ้งออกจากที่พัก\nCheck-out Date\nDD/MM/YYYY(ค.ศ. / A.D.) \nเช่น 14/06/2023","เบอร์โทรศัพท์\nPhone No."];
@@ -289,111 +282,6 @@ for(const [z,inp] of [[$('drop'),f=>read(f[0])],[$('pdrop'),f=>photos([...f])]])
 topDF=mountDF($('dayDf'),today(),null,i=>{setDay(i); days(false);});
 depDF=mountDF($('depDf'),next(today()),null,i=>{setDep(i); show();}); topDep=next(today());
 
-/* passport code lines */
-/* MRZ (passport, TD3) reader with check-digit self-correction */
-const MRZ={
- W:[7,3,1],
- val(c){if(c==='<')return 0;if(/\d/.test(c))return +c;return c.charCodeAt(0)-55;},
- check(s){let t=0;for(let i=0;i<s.length;i++)t+=MRZ.val(s[i])*MRZ.W[i%3];return t%10;},
- toD:{O:'0',Q:'0',D:'0',U:'0',I:'1',L:'1',T:'1',J:'7',Z:'2',S:'5',B:'8',G:'6',A:'4',E:'8',Y:'4'},
- toL:{'0':'O','1':'I','2':'Z','5':'S','8':'B','6':'G','4':'A','7':'T'},
- ALT:{'0':'ODQ','O':'0DQ','D':'0O','Q':'0O','1':'IL','I':'1L','L':'1I','2':'Z','Z':'2','5':'S','S':'5','8':'B','B':'8','6':'G','G':'6','7':'J','J':'7','4':'A','A':'4'},
- codes:null,
- clean(l){return l.toUpperCase().replace(/[«‹]/g,'<').replace(/\s+/g,'').replace(/[^A-Z0-9<]/g,'');},
- dig(s){return [...s].map(c=>/\d/.test(c)||c==='<'?c:(MRZ.toD[c]||c)).join('');},
- let(s){return [...s].map(c=>MRZ.toL[c]||c).join('');},
- fix2(b){
-  b=(b+'<'.repeat(44)).slice(0,44).split('');
-  for(const i of [9,13,14,15,16,17,18,19,21,22,23,24,25,26,27,43]) b[i]=MRZ.dig(b[i]);
-  if(b[42]!=='<') b[42]=MRZ.dig(b[42]);
-  for(const i of [10,11,12]) b[i]=MRZ.let(b[i]);
-  b[20]={N:'M',H:'M',W:'M',E:'F',P:'F',R:'F'}[b[20]]||b[20];
-  return b.join('');
- },
- score(b){
-  const ok=[MRZ.check(b.slice(0,9))===+b[9],MRZ.check(b.slice(13,19))===+b[19],MRZ.check(b.slice(21,27))===+b[27],MRZ.check(b.slice(0,10)+b.slice(13,20)+b.slice(21,43))===+b[43]];
-  return {n:ok.filter(Boolean).length,doc:ok[0],dob:ok[1],all:ok.every(Boolean)};
- },
- fixDoc(b){
-  if(MRZ.score(b).doc) return b;
-  const doc=b.slice(0,9), best=[], P0={D:'BO0',B:'D8',O:'DQ0',Q:'O0',P:'R',R:'P',E:'F',F:'E',C:'G',G:'C',K:'X',X:'K',I:'L1',L:'I1','0':'DO','8':'B','1':'IL','5':'S','6':'G','2':'Z'};
-  for(let i=0;i<9;i++){
-   const c=doc[i]; let alts;
-   if(i===0) alts=P0[c]||'';
-   else if(/[A-Z]/.test(c)) alts=(MRZ.ALT[c]||'').replace(/[A-Z]/g,'')+(MRZ.toD[c]||'');
-   else continue;
-   for(const x of new Set(alts)){const nb=doc.slice(0,i)+x+doc.slice(i+1)+b.slice(9), s=MRZ.score(nb); if(s.doc) best.push({nb,s:s.n});}
-  }
-  best.sort((x,y)=>y.s-x.s);
-  return best.length?best[0].nb:b;
- },
- line2(raw){
-  const vars=new Map([[raw,0]]), add=(v,e)=>{if(!vars.has(v)||vars.get(v)>e) vars.set(v,e);};
-  if(raw.length>44) for(let i=0;i<raw.length&&i<45;i++) add(raw.slice(0,i)+raw.slice(i+1),2);
-  if(raw.length>45) for(let i=0;i<45;i++) for(let j=i+1;j<46;j++) add(raw.slice(0,i)+raw.slice(i+1,j)+raw.slice(j+1),4);
-  if(raw.length<44) for(let i=0;i<=raw.length;i++) add(raw.slice(0,i)+'<'+raw.slice(i),2);
-  if(raw.length>=30&&raw.length!==44){ const t=raw.slice(-2); add(raw.slice(0,28)+'<'.repeat(14)+t,1); }
-  /* re-align on nationality + birth date + sex + expiry when the start is damaged */
-  const m=/[A-Z0-9<]{3}[0-9OQDILZSBG]{7}[MF<NHWEP][0-9OQDILZSBG]{7}/.exec(raw);
-  if(m&&m.index!==10){ const v=m.index<10?'<'.repeat(10-m.index)+raw:raw.slice(m.index-10); add(v,4); }
-  let best=null;
-  for(const [v,e0] of vars){ if(v.length<40) continue;
-   const f=MRZ.fix2(v), b=MRZ.fixDoc(f), s=MRZ.score(b);
-   let e=e0; for(let i=0;i<44;i++) if(b[i]!==((v+'<'.repeat(44))[i])) e++;
-   const sc=s.n*10-e+(/^[MF]$/.test(b[20])?1:0);
-   if(!best||sc>best.sc) best={b,s,sc}; }
-  return best;
- },
- /* letters inside a run of digits are almost always misread digits */
- docDigits(d){return d.replace(/(?<=\d)[GBSOQDIZ](?=[\dGBSOQDIZ]|$)/g,c=>MRZ.toD[c]||c);},
- natFix(c){
-  const ok=x=>MRZ.codes?MRZ.codes.has(x):/^[A-Z]{3}$/.test(x);
-  c=c.replace(/</g,''); if(c==='D') return 'DEU'; if(ok(c)) return c;
-  const L=MRZ.let(c); if(ok(L)) return L;
-  const alt={O:'DQ',D:'O',Q:'O',I:'L',L:'I',B:'R',R:'B',U:'V',V:'U',M:'N',N:'M',H:'N',K:'X',X:'K',E:'F',F:'E',C:'G',G:'C'};
-  for(let i=0;i<L.length;i++) for(const a of (alt[L[i]]||'')){const v=L.slice(0,i)+a+L.slice(i+1); if(ok(v)) return v;}
-  return '';
- },
- names(a){
-  let s=MRZ.let(a.slice(5)).replace(/[^A-Z<]/g,'<');
-  s=s.split(/<{3,}/)[0];
-  s=s.replace(/([KLCSE])\1{2,}.*$/,'');
-  const [sur,giv='']=s.split(/<</);
-  const g=giv.split('<').filter(Boolean);
-  return {last:sur.replace(/</g,' ').trim(),first:g[0]||'',middle:g.slice(1).join(' ')};
- },
- pick(text){
-  const ls=text.split('\n').map(MRZ.clean).filter(l=>l.length>=28), out=[];
-  for(let i=0;i+1<ls.length;i++){
-   if(!/<</.test(ls[i])) continue;
-   if((ls[i+1].match(/\d/g)||[]).length<12) continue;
-   out.push([ls[i],ls[i+1]]);
-  }
-  return out;
- },
- parse(text){
-  let best=null;
-  for(const [a0,b0] of MRZ.pick(text)){
-   let a=a0;
-   if(!/^P/.test(a)) a='P'+a.slice(1);
-   const L2=MRZ.line2(b0); if(!L2) continue;
-   const b=L2.b, s=L2.s, nm=MRZ.names(a);
-   const nat=MRZ.natFix(b.slice(10,13))||MRZ.natFix(a.slice(2,5));
-   const dob=b.slice(13,19), yy=+dob.slice(0,2), now=new Date().getFullYear()%100;
-   const birth=/^\d{6}$/.test(dob)?dob.slice(4,6)+'/'+dob.slice(2,4)+'/'+((yy>now?1900:2000)+yy):'';
-   const r={first:nm.first,middle:nm.middle,last:nm.last,gender:/^[MF]$/.test(b[20])?b[20]:'',passport:MRZ.docDigits(b.slice(0,9).replace(/</g,'')),nationality:nat,birth,
-    score:s.n,complete:s.all,unsure:[!s.doc&&'passport number',!s.dob&&'birth date',!nat&&'nationality',!/^[MF]$/.test(b[20])&&'gender'].filter(Boolean)};
-   r.sc=L2.sc; if(!best||r.sc>best.sc) best=r;
-  }
-  return best;
- }
-};
-MRZ.codes=CODES;
-$('mrzGo').addEventListener('click',()=>{let raw=$('mrzTxt').value.replace(/[«‹く]/g,'<'); const one=MRZ.clean(raw); if(!/\n/.test(raw.trim())&&one.length>=80) raw=one.slice(0,44)+'\n'+one.slice(44);
- const r=MRZ.parse(raw);
- if(!r){msg(t('scanFail'),'err');return;}
- review({first:r.first,middle:r.middle,last:r.last,gen:r.gender,pass:r.passport,nat:r.nationality,natRaw:r.nationality,birth:r.birth,unsure:r.unsure.length?(t('unsure')?t('unsure')(r.unsure):r.unsure.join(', ')):''});
- $('mrzTxt').value=''; msg('');});
 /* review card */
 function next(k){const d=new Date(k+'T12:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function review(x){
@@ -415,58 +303,29 @@ function review(x){
 }
 
 
-/* passport photos: read on this device with a passport-trained OCR model */
-let worker=null;
-async function getWorker(){
- if(worker) return worker;
- if(!window.Tesseract){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
- worker=await Tesseract.createWorker('mrz',1,{langPath:new URL('/tm30-assets',location.href).href,gzip:true});
- await worker.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<',tessedit_pageseg_mode:'6'});
- return worker;
-}
+/* passport photos: read by Claude through the hostel's own relay (Google Apps Script) */
+const RELAY='';
+let pin=''; try{pin=localStorage.getItem('tm30pin')||'';}catch(e){}
+if(!RELAY.startsWith('https://')) $('pdrop').hidden=true;
 $('pfile').addEventListener('change',e=>{photos([...e.target.files]); e.target.value='';});
-async function baseCanvas(file,rot){
- const img=await createImageBitmap(file); const s=Math.min(1,1800/Math.max(img.width,img.height));
- const w=Math.round(img.width*s), h=Math.round(img.height*s);
- const c=document.createElement('canvas'); const side=rot%180!==0; c.width=side?h:w; c.height=side?w:h;
- const x=c.getContext('2d'); x.filter='grayscale(1) contrast(1.4)'; x.translate(c.width/2,c.height/2); x.rotate(rot*Math.PI/180); x.drawImage(img,-w/2,-h/2,w,h);
- return c;
-}
-function prep(src,frac,scale,bin){
- const top=Math.round(src.height*frac), h=src.height-top;
- const c=document.createElement('canvas'); c.width=Math.round(src.width*scale); c.height=Math.round(h*scale);
- const x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(src,0,top,src.width,h,0,0,c.width,c.height);
- if(bin){const d=x.getImageData(0,0,c.width,c.height),p=d.data,hist=new Array(256).fill(0); for(let i=0;i<p.length;i+=4)hist[p[i]]++;
-  const tot=p.length/4; let sum=0; for(let i=0;i<256;i++)sum+=i*hist[i]; let sB=0,wB=0,mx=0,th=128;
-  for(let i=0;i<256;i++){wB+=hist[i]; if(!wB)continue; const wF=tot-wB; if(!wF)break; sB+=i*hist[i]; const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF); if(v>mx){mx=v;th=i;}}
-  for(let i=0;i<p.length;i+=4){const v=p[i]>th?255:0;p[i]=p[i+1]=p[i+2]=v;} x.putImageData(d,0,0);}
- return c;
-}
-const PASSES=[[.6,1,0],[.6,2,1],[.5,1,0],[.7,1,0],[.45,1.5,1],[0,1,0]];
-async function ocr(file){
- const w=await getWorker();
- for(const rot of [0,90,270,180]){
-  const c=await baseCanvas(file,rot); let best=null; const all=[];
-  for(const [frac,scale,bin] of PASSES){
-   const r=await w.recognize(prep(c,frac,scale,bin));
-   const p=MRZ.parse(r.data.text); if(p){all.push(p); if(!best||p.sc>best.sc) best=p;}
-   if(best&&best.sc>=41) break;
-  }
-  if(best){
-   const v={}; all.forEach(p=>{const k=[p.first,p.middle,p.last].join('|'); v[k]=(v[k]||0)+1+(p===best?0.5:0);});
-   [best.first,best.middle,best.last]=Object.keys(v).sort((a,b)=>v[b]-v[a])[0].split('|');
-   return best;
-  }
- }
- return null;
+async function jpeg64(file){
+ const img=await createImageBitmap(file); const s=Math.min(1,1600/Math.max(img.width,img.height));
+ const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',.88).split(',')[1];
 }
 async function photos(files){
+ if(!pin){pin=(prompt(t('pinAsk'))||'').trim(); if(!pin) return; try{localStorage.setItem('tm30pin',pin);}catch(e){}}
  for(const f of files){
   msg(t('reading'));
   try{
-   const r=await ocr(f);
-   if(!r){msg(t('readFail'),'err');continue;}
-   review({first:r.first,middle:r.middle,last:r.last,gen:r.gender,pass:r.passport,nat:r.nationality,natRaw:r.nationality,birth:r.birth,unsure:r.unsure.length?t('unsure')(r.unsure):''});
+   const res=await fetch(RELAY,{method:'POST',body:JSON.stringify({pin,image:await jpeg64(f)})});
+   const r=await res.json();
+   if(r.error==='pin'){pin=''; try{localStorage.removeItem('tm30pin');}catch(e){} msg(t('pinBad'),'err'); return;}
+   if(r.error==='limit'){msg(t('busy'),'err'); return;}
+   if(r.error||r.ok===false){msg(t('readFail'),'err'); continue;}
+   let nat=String(r.nationality||'').toUpperCase().trim(); if(nat==='D') nat='DEU'; if(!CODES.has(nat)) nat=natCode(r.nationality);
+   review({first:String(r.first||'').toUpperCase(),middle:String(r.middle||'').toUpperCase(),last:String(r.last||'').toUpperCase(),gen:/^[MF]$/.test(r.gender)?r.gender:'',pass:String(r.passport||'').toUpperCase().replace(/\s/g,''),nat,natRaw:String(r.nationality||''),birth:String(r.birth||''),unsure:String(r.unsure||'')});
    msg('');
   }catch(e){msg(t('readFail'),'err');}
  }
