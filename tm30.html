@@ -304,7 +304,7 @@ function review(x){
 
 
 /* passport photos: read by Claude through the hostel's own relay (Google Apps Script) */
-const RELAY='';
+const RELAY='https://script.google.com/macros/s/AKfycbwe4Wa8NYwDfiTkUy89b7xtUX56IdShLNfxocTVkjTb3LORBn_6tq0OF3xwzOCg1zd4/exec';
 let pin=''; try{pin=localStorage.getItem('tm30pin')||'';}catch(e){}
 if(!RELAY.startsWith('https://')) $('pdrop').hidden=true;
 $('pfile').addEventListener('change',e=>{photos([...e.target.files]); e.target.value='';});
