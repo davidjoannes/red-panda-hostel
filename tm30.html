@@ -121,7 +121,7 @@ h2{font-size:26px;margin:18px 0 6px}
 </section>
 
 <style>footer{margin:30px 0;color:var(--mut);font-size:14px}</style>
-<footer class="wrap" data-t="foot"></footer>
+<footer class="wrap" data-t="foot"> <span style="opacity:.5">· build 1223-1019</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -320,15 +320,15 @@ async function photos(files){
   msg(t('reading'));
   try{
    const res=await fetch(RELAY,{method:'POST',body:JSON.stringify({pin,image:await jpeg64(f)})});
-   const r=await res.json();
+   const raw=await res.text(); let r; try{r=JSON.parse(raw);}catch(x){msg(t('readFail')+' (reply: '+raw.slice(0,80)+')','err'); continue;}
    if(r.error==='pin'){pin=''; try{localStorage.removeItem('tm30pin');}catch(e){} msg(t('pinBad'),'err'); return;}
    if(r.error==='limit'){msg(t('busy'),'err'); return;}
    if(r.error){msg(t('readFail')+' ('+[r.error,r.code,r.message].filter(Boolean).join(' ')+')','err'); continue;}
-   if(r.ok===false){msg(t('readFail')+((r.unsure||r.note)?' ('+(r.unsure||r.note)+')':''),'err'); continue;}
+   if(r.ok===false||r.ok==='false'){msg(t('readFail')+' (Claude: '+(r.unsure||r.note||'not readable')+')','err'); continue;}
    let nat=String(r.nationality||'').toUpperCase().trim(); if(nat==='D') nat='DEU'; if(!CODES.has(nat)) nat=natCode(r.nationality);
    review({first:String(r.first||'').toUpperCase(),middle:String(r.middle||'').toUpperCase(),last:String(r.last||'').toUpperCase(),gen:/^[MF]$/.test(r.gender)?r.gender:'',pass:String(r.passport||'').toUpperCase().replace(/\s/g,''),nat,natRaw:String(r.nationality||''),birth:String(r.birth||''),unsure:String(r.unsure||'')});
    msg('');
-  }catch(e){msg(t('readFail')+' ('+(e&&e.message||e)+')','err');}
+  }catch(e){msg(t('readFail')+' (page: '+(e&&e.message||e)+')','err');}
  }
 }
 
