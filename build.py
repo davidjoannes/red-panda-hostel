@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261221c'
+VER = '20261225a'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -25,6 +25,7 @@ HOTELS = svg_file('hotelsdotcom')
 # ---------- facts (checked Dec 19, 2026) ----------
 GMAPS = 'https://maps.app.goo.gl/93bPWGRK7kcnpus56'
 GREVIEW = 'https://search.google.com/local/writereview?placeid=ChIJwUYs5fI72jARlVFokOLYma8'
+DIRECT = 'https://letsbook.me/booking/redpandahostel'
 LINKS = {
     'google': GMAPS,
     'agoda': 'https://www.agoda.com/partners/partnersearch.aspx?hid=41592561',
@@ -168,7 +169,6 @@ def ota_card(key, logo, score, featured=False):
 OTAS = ''.join([
     ota_card('booking', '<img src="images/logos/logo-booking.png" alt="Booking.com">', t('9.1 Wonderful · 87 reviews', '9.1 ยอดเยี่ยม · 87 รีวิว')),
     ota_card('agoda', '<img class="tall" src="images/logos/logo-agoda.png" alt="Agoda">', t('9.1 Exceptional · 224 reviews', '9.1 ยอดเยี่ยม · 224 รีวิว')),
-    ota_card('hostelworld', '<span class="ota-hw">hostelworld</span>', t('Dorm beds and privates', 'เตียงหอพักและห้องส่วนตัว')),
     ota_card('trip', TRIP + '<span>Trip.com</span>', t('9.1 Great · 44 reviews', '9.1 ดีมาก · 44 รีวิว')),
     ota_card('hotels', HOTELS + '<span>Hotels.com</span>', t('Also on Expedia', 'มีบน Expedia ด้วย')),
 ])
@@ -233,22 +233,22 @@ def usd(price): return f'US${round(int(price) / USD_RATE)}'
 
 ROOMS = [
     dict(id='female-4', spec_en='4 bunks · 15 m²', spec_th='เตียงสองชั้น 4 เตียง · 15 ตร.ม.', tag='f', tag_en='Women only · 3rd floor', tag_th='ผู้หญิงเท่านั้น · ชั้น 3',
-         en='4-Bed Female Dorm', th='ห้องรวมหญิง 4 เตียง', price='535',
+         en='4-Bed Female Dorm', th='ห้องรวมหญิง 4 เตียง', price='480',
          d_en='Our quietest dorm: four curtained bunks on the female-only floor. Great for friends traveling together.',
          d_th='ห้องรวมที่เงียบที่สุด เตียงสองชั้นมีม่าน 4 เตียง บนชั้นผู้หญิงล้วน เหมาะกับเพื่อนที่เดินทางด้วยกัน',
          pics=[('dorm-friends', 'Friends in a female dorm'), ('bed-reading', 'Guest reading in a curtained bunk'), ('bunk-ab', 'Bunks A and B with a locker')]),
     dict(id='female-8', spec_en='8 bunks · 20 m²', spec_th='เตียงสองชั้น 8 เตียง · 20 ตร.ม.', tag='f', tag_en='Women only · 3rd floor', tag_th='ผู้หญิงเท่านั้น · ชั้น 3',
-         en='8-Bed Female Dorm', th='ห้องรวมหญิง 8 เตียง', price='535',
+         en='8-Bed Female Dorm', th='ห้องรวมหญิง 8 เตียง', price='480',
          d_en='Eight bunks with thick curtains, reading lights, and lockers, on a floor with its own women’s bathrooms.',
          d_th='เตียงสองชั้น 8 เตียง ม่านหนา ไฟอ่านหนังสือ และล็อกเกอร์ บนชั้นที่มีห้องน้ำหญิงแยก',
          pics=[('bed-curtain', 'Curtained bunk with reading light'), ('dorm-aisle', 'Dorm aisle with curtained bunks'), ('bathroom', 'Shared bathroom with three sinks')]),
     dict(id='male-8', spec_en='8 bunks · 20 m² · 2 rooms', spec_th='เตียงสองชั้น 8 เตียง · 20 ตร.ม. · 2 ห้อง', tag='m', tag_en='Men · 2nd floor', tag_th='ผู้ชาย · ชั้น 2',
-         en='8-Bed Male Dorm', th='ห้องรวมชาย 8 เตียง', price='535',
+         en='8-Bed Male Dorm', th='ห้องรวมชาย 8 เตียง', price='480',
          d_en='Two eight-bed dorms on the second floor, one with a mountain view. Same comfy bunks, curtains, and lockers.',
          d_th='ห้องรวม 8 เตียง 2 ห้องที่ชั้น 2 หนึ่งห้องมองเห็นวิวดอย เตียงนุ่ม มีม่านและล็อกเกอร์เหมือนกัน',
          pics=[('dorm-bunks', 'Eight-bed dorm with bunks'), ('dorm-aisle', 'Dorm aisle'), ('bunk-ab', 'Bunks with a locker and coat rack')]),
     dict(id='private', spec_en='Sleeps 2 · shared bathroom', spec_th='พักได้ 2 คน · ห้องน้ำรวม', tag='', tag_en='Private · sleeps 2', tag_th='ห้องส่วนตัว · พักได้ 2 คน',
-         en='Private Room', th='ห้องส่วนตัว', price='740',
+         en='Private Room', th='ห้องส่วนตัว', price='665',
          d_en='A private room for one or two, with a shared bathroom down the hall. Breakfast included, like every stay.',
          d_th='ห้องส่วนตัวสำหรับ 1–2 คน ใช้ห้องน้ำรวม รวมอาหารเช้าเหมือนทุกการเข้าพัก',
          pics=[('bed-reading', 'Soft white bedding'), ('lounge', 'Guest lounge with leather sofas'), ('bathroom', 'Shared bathroom')]),
@@ -267,7 +267,7 @@ def room_full(r):
 <p class="spec">{t(r["spec_en"], r["spec_th"])}</p>
 <p class="muted" style="margin:0">{t(r["d_en"], r["d_th"])}</p>
 <ul class="ticks">{ticks}</ul>
-<div class="room-foot"><span class="from">{t("From about", "เริ่มต้นประมาณ")}<b>฿{r["price"]}<span class="usd">≈ {usd(r["price"])}</span></b>{t("per night, with breakfast", "ต่อคืน รวมอาหารเช้า")}</span>
+<div class="room-foot"><span class="from">{t("From about", "เริ่มต้นประมาณ")}<b>฿{r["price"]}<span class="usd">≈ {usd(r["price"])}</span></b>{t("per night, with breakfast", "ต่อคืน รวมอาหารเช้า")}<small class="live-note">{t("Live price for your dates shown at booking", "ราคาจริงตามวันที่จะแสดงตอนจอง", "实际价格将在预订时按日期显示")}</small></span>
 <a href="./#book" class="btn">{t("Check dates", "เช็ควันว่าง")}</a></div>
 </div></article>'''
 
@@ -304,17 +304,10 @@ def bookbar():
 <label>{t('Check-in', 'เช็คอิน')}<input type="date" name="checkin"></label>
 <label>{t('Check-out', 'เช็คเอาท์')}<input type="date" name="checkout"></label>
 <label>{t('Guests', 'ผู้เข้าพัก')}<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
-<button type="button" class="btn" data-open-rates>{t('Check rates', 'เช็คราคา')}</button>
+<a class="btn" data-direct href="{DIRECT}">{t('Check rates &amp; book', 'เช็คราคาและจอง', '查看价格并预订')}</a>
 </form>
 <p class="bookbar-note">{t('Free breakfast with every stay · <span data-nights>2</span> nights selected · Questions or groups: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้าฟรีทุกการเข้าพัก · <span data-nights>2</span> คืน · สอบถามหรือจองกลุ่ม: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', '每次入住含免费早餐 · 已选 <span data-nights>2</span> 晚 · 团体或问题请致电 <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> 或邮件 <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
-<div class="rates" data-rates hidden>
-<div class="rates-panel" role="dialog" aria-modal="true" aria-label="Choose where to book">
-<button type="button" class="rates-x" data-close-rates aria-label="Close">×</button>
-<p class="eyebrow ink">{t('Your dates are filled in', 'วันที่ของคุณถูกกรอกแล้ว')}</p>
-<h2 class="h-md" style="font-size:28px">{t('Where would you like to book?', 'ต้องการจองผ่านเว็บไหน?')}</h2>
-<p class="muted" style="margin:8px 0 0">{t('Same rooms and free breakfast on every site. Pick the one you already use.', 'ห้องเดียวกันและอาหารเช้าฟรีทุกเว็บไซต์ เลือกเว็บที่คุณใช้อยู่')}</p>
-<div class="ota-grid">{OTAS}</div>
-</div></div>
+<p class="bookbar-also">{t('Best price when you book here, at least 10% below Agoda and Booking.com. Also on', 'ราคาดีที่สุดเมื่อจองที่นี่ ถูกกว่า Agoda และ Booking.com อย่างน้อย 10% หรือจองผ่าน', '在这里预订最划算，比 Agoda 和 Booking.com 至少便宜10%。也可在')} <a data-ota="agoda" href="{LINKS['agoda']}" target="_blank" rel="noopener">Agoda</a> · <a data-ota="booking" href="{LINKS['booking']}" target="_blank" rel="noopener">Booking.com</a> · <a data-ota="trip" href="{LINKS['trip']}" target="_blank" rel="noopener">Trip.com</a></p>
 </div>'''
 
 def home():

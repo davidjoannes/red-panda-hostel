@@ -6,6 +6,9 @@
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
   var OTA = {
+    direct: function (a, b, g) {
+      return 'https://letsbook.me/booking/redpandahostel?checkin=' + a + '&checkout=' + b + '&adults=' + g + '&children=0';
+    },
     booking: function (a, b, g, n) {
       return 'https://www.booking.com/hotel/th/redpanda-hostel-amp-cafe.html?checkin=' + a + '&checkout=' + b + '&group_adults=' + g + '&no_rooms=1&group_children=0';
     },
@@ -46,6 +49,7 @@
         var f = OTA[link.getAttribute('data-ota')];
         if (f) link.href = f(inEl.value, outEl.value, g, n);
       });
+      box.querySelectorAll('[data-direct]').forEach(function (link) { link.href = OTA.direct(inEl.value, outEl.value, g); });
     }
     [inEl, outEl, gEl].forEach(function (el) { el.addEventListener('change', update); el.addEventListener('input', update); });
     update();
