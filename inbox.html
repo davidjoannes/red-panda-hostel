@@ -33,7 +33,7 @@ main{max-width:860px;margin:0 auto;padding:12px 12px 120px}
 .ota{font:700 11px/1 "Instrument Sans",sans-serif;color:#fff;border-radius:4px;padding:4px 6px;letter-spacing:.3px}
 .ota.Booking\.com{background:var(--bk)}.ota.Agoda{background:var(--ag)}.ota.Trip\.com{background:var(--tr)}.ota.Other{background:#888}
 .st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.st.new{background:#fde9c8;color:#8a5a00}.st.draft{background:#e2ecd9;color:var(--g2)}.st.staff{background:#f7d9cf;color:var(--warn)}.st.replied{background:#eee;color:#777}
+.st.new{background:#fde9c8;color:#8a5a00}.st.draft{background:#e2ecd9;color:var(--g2)}.st.staff{background:#f7d9cf;color:var(--warn)}.st.replied{background:#eee;color:#777}.st.auto{background:#dfe8f7;color:#2a4f8f}
 .stay{font-size:13px;color:var(--mute)}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 /* detail */
@@ -102,7 +102,7 @@ const API='https://script.google.com/macros/s/AKfycbykoSqNavPmz0mYebiPH857V6BSA9
 const T={
  th:{pinT:'กล่องข้อความแขก',pinP:'ใส่ PIN พนักงาน',pinGo:'เข้าสู่ระบบ',pinBad:'PIN ไม่ถูกต้อง',locked:'ใส่ PIN ผิดหลายครั้ง ลองใหม่พรุ่งนี้',
   todo:'ต้องตอบ',staff:'ต้องให้พนักงานดู',replied:'ตอบแล้ว',all:'ทั้งหมด',
-  s_new:'ใหม่',s_draft:'AI ร่างแล้ว',s_staff:'ต้องให้พนักงานดู',s_replied:'ตอบแล้ว',
+  s_new:'ใหม่',s_draft:'AI ร่างแล้ว',s_staff:'ต้องให้พนักงานดู',s_replied:'ตอบแล้ว',s_auto:'AI ส่งแล้ว',
   empty:'ไม่มีข้อความ 🎉',back:'← กลับ',older:'ดูข้อความก่อนหน้า',guest:'แขก',hostel:'โฮสเทล',
   latest:'ข้อความล่าสุดจากแขก',th:'แปลไทย',reply:'คำตอบ (แก้ไขได้ก่อนส่ง)',replyTh:'คำแปลภาษาไทยของคำตอบ AI',
   send:'ส่งถึงแขก',rewrite:'ให้ AI เขียนใหม่',notePh:'บอก AI ว่าจะตอบอะไร เช่น "ฝากกระเป๋าได้ฟรี"',done:'ไม่ต้องตอบ',
@@ -111,7 +111,7 @@ const T={
   foot:'ข้อความส่งผ่าน redpandahostel@gmail.com ไปยังแอป OTA ของแขก · สำหรับพนักงานเท่านั้น',ago:{m:'นาที',h:'ชม.',d:'วัน'}},
  en:{pinT:'Guest Inbox',pinP:'Enter the staff PIN',pinGo:'Open inbox',pinBad:'Wrong PIN',locked:'Too many wrong PINs. Try again tomorrow.',
   todo:'To reply',staff:'Needs staff',replied:'Replied',all:'All',
-  s_new:'New',s_draft:'AI draft',s_staff:'Needs staff',s_replied:'Replied',
+  s_new:'New',s_draft:'AI draft',s_staff:'Needs staff',s_replied:'Replied',s_auto:'AI sent',
   empty:'Nothing here 🎉',back:'← Back',older:'Show earlier messages',guest:'Guest',hostel:'Hostel',
   latest:'Latest guest message',th:'Thai',reply:'Reply (edit before sending)',replyTh:'Thai translation of the AI reply',
   send:'Send to guest',rewrite:'AI rewrite',notePh:'Tell the AI what to say, e.g. "luggage storage is free"',done:'No reply needed',
@@ -148,10 +148,10 @@ $('#pinGo').onclick=()=>{PIN=$('#pinIn').value.trim();if(!PIN)return;try{localSt
 $('#pinIn').onkeydown=e=>{if(e.key==='Enter')$('#pinGo').click();};
 
 function ago(ms){const d=(Date.now()-ms)/6e4,a=t('ago');if(d<60)return Math.max(1,Math.round(d))+' '+a.m;if(d<1440)return Math.round(d/60)+' '+a.h;return Math.round(d/1440)+' '+a.d;}
-const want=s=>TAB==='all'||(TAB==='todo'?s!=='replied':TAB===s);
+const want=s=>TAB==='all'||(TAB==='todo'?(s!=='replied'&&s!=='auto'):TAB==='replied'?(s==='replied'||s==='auto'):TAB===s);
 
 function renderList(){
- const c={todo:0,staff:0,replied:0,all:ITEMS.length};ITEMS.forEach(i=>{if(i.status!=='replied')c.todo++;if(i.status==='staff')c.staff++;if(i.status==='replied')c.replied++;});
+ const c={todo:0,staff:0,replied:0,all:ITEMS.length};ITEMS.forEach(i=>{if(i.status!=='replied'&&i.status!=='auto')c.todo++;if(i.status==='staff')c.staff++;if(i.status==='replied'||i.status==='auto')c.replied++;});
  $('#tabs').innerHTML=['todo','staff','replied','all'].map(k=>`<button class="tab ${TAB===k?'on':''}" data-k="${k}">${t(k)}<b>${c[k]}</b></button>`).join('');
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.k;renderList();});
  const rows=ITEMS.filter(i=>want(i.status));
