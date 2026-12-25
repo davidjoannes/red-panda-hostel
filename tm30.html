@@ -25,7 +25,7 @@ button,input,select{font:inherit;font-size:16px}
 <body>
 <style>
 header{background:var(--red);color:#fff;padding:22px 0 26px}
-.top{display:flex;justify-content:flex-end;margin-bottom:6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.logo{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 10px;line-height:0}.logo img{height:26px;width:auto;display:block}
 .lang{display:inline-flex;border:1px solid rgba(255,255,255,.7);border-radius:999px;overflow:hidden}
 .lang button{background:none;color:#fff;border:0;min-height:40px;padding:0 16px;font-weight:600;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
@@ -33,7 +33,7 @@ header h1{font-size:clamp(30px,6vw,48px)}
 header p{margin:8px 0 0;max-width:64ch;opacity:.95}
 </style>
 <header><div class="wrap">
-<div class="top"><div class="lang" role="group" aria-label="Language"><button id="l-th" aria-pressed="true">ไทย</button><button id="l-en" aria-pressed="false">English</button></div></div>
+<div class="top"><span class="logo"><img src="/images/logos/logo-red-panda.png" alt="Red Panda Hostel &amp; Cafe"></span><div class="lang" role="group" aria-label="Language"><button id="l-th" aria-pressed="true">ไทย</button><button id="l-en" aria-pressed="false">English</button></div></div>
 <h1 data-t="title"></h1>
 <p data-t="intro"></p>
 </div></header>
@@ -121,7 +121,7 @@ h2{font-size:26px;margin:18px 0 6px}
 </section>
 
 <style>footer{margin:30px 0;color:var(--mut);font-size:14px}</style>
-<footer class="wrap" data-t="foot"></footer><p class="wrap note" style="opacity:.6">build 1223-1019</p>
+<footer class="wrap" data-t="foot"></footer><p class="wrap note" style="opacity:.6">build 1225-1627</p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -169,7 +169,7 @@ f:{first:'First name',middle:'Middle name',last:'Last name',gen:'Gender',pass:'P
 th:['First name','Last name','Gender','Passport','Nationality','Birth date','Check-out',''],guest:'Guest',problem:'Problem',remove:'Remove',
 p:{first:'first name missing',gen:'gender missing',pass:'passport number missing',idType:t=>`ID is ${t}, not a passport`,nat:v=>`nationality "${v}" not recognized`,arr:'arrival date missing',dep:'check-out date missing'},
 foot:'Thai guests are skipped automatically. TM30 must be filed within 24 hours of each guest\'s arrival. The eZee file is read only on this device. Passport photos are sent to Claude through the hostel\'s own connection to be read, and are not kept. Closing the page clears everything. Delete each TM30 file after uploading it.'}};
-let L='th'; try{L=localStorage.getItem('tm30lang')||'th';}catch(e){}
+let L='th';
 const t=k=>T[L][k];
 const HEAD=["ชื่อ\nFirst Name *","ชื่อกลาง\nMiddle Name","นามสกุล\nLast Name","เพศ\nGender *","เลขหนังสือเดินทาง\nPassport No. *","สัญชาติ\nNationality *","วัน เดือน ปี เกิด\nBirth Date\nDD/MM/YYYY(ค.ศ. / A.D.) \nเช่น 17/06/1985 หรือ 10/00/1985 หรือ 00/00/1985","วันที่แจ้งออกจากที่พัก\nCheck-out Date\nDD/MM/YYYY(ค.ศ. / A.D.) \nเช่น 14/06/2023","เบอร์โทรศัพท์\nPhone No."];
 const $=i=>document.getElementById(i);
