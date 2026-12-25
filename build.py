@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261225a'
+VER = '20261225b'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -306,7 +306,7 @@ def bookbar():
 <label>{t('Guests', 'ผู้เข้าพัก')}<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
 <a class="btn" data-direct href="{DIRECT}">{t('Check rates &amp; book', 'เช็คราคาและจอง', '查看价格并预订')}</a>
 </form>
-<p class="bookbar-note">{t('Free breakfast with every stay · <span data-nights>2</span> nights selected · Questions or groups: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้าฟรีทุกการเข้าพัก · <span data-nights>2</span> คืน · สอบถามหรือจองกลุ่ม: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', '每次入住含免费早餐 · 已选 <span data-nights>2</span> 晚 · 团体或问题请致电 <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> 或邮件 <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
+<p class="bookbar-note">{t('Free breakfast with every stay · <span data-nights>2</span> <span data-nw>nights</span> selected · Questions or groups: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้าฟรีทุกการเข้าพัก · <span data-nights>2</span> คืน · สอบถามหรือจองกลุ่ม: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', '每次入住含免费早餐 · 已选 <span data-nights>2</span> 晚 · 团体或问题请致电 <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> 或邮件 <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
 <p class="bookbar-also">{t('Best price when you book here, at least 10% below Agoda and Booking.com. Also on', 'ราคาดีที่สุดเมื่อจองที่นี่ ถูกกว่า Agoda และ Booking.com อย่างน้อย 10% หรือจองผ่าน', '在这里预订最划算，比 Agoda 和 Booking.com 至少便宜10%。也可在')} <a data-ota="agoda" href="{LINKS['agoda']}" target="_blank" rel="noopener">Agoda</a> · <a data-ota="booking" href="{LINKS['booking']}" target="_blank" rel="noopener">Booking.com</a> · <a data-ota="trip" href="{LINKS['trip']}" target="_blank" rel="noopener">Trip.com</a></p>
 </div>'''
 

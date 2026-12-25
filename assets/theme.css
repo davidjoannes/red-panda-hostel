@@ -139,7 +139,7 @@ input:focus,select:focus{outline:2px solid var(--sage-mist);border-color:var(--s
 .bookbar input,.bookbar select{border:0;padding:4px 0;font:600 18px var(--body);color:var(--ink);background:transparent;border-radius:0;letter-spacing:0;text-transform:none;min-width:0}
 .bookbar input:focus,.bookbar select:focus{outline:none}
 .bookbar label:focus-within{background:var(--sage-soft)}
-.bookbar .btn{border-radius:0;padding:0 38px;font-size:17px;min-height:76px}
+.bookbar .btn{border-radius:0;padding:0 38px;font-size:17px;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center}
 .bookbar-note{margin:14px 6px 0;font-size:14px;color:var(--muted);text-align:center}
 .bookbar-note a{color:var(--sage-deep)}
 @media (max-width:760px){

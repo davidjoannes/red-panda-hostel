@@ -45,6 +45,7 @@
       var n = Math.round((b - a) / 86400000);
       var g = gEl.value || '1';
       if (nightsEl) nightsEl.textContent = n;
+      box.querySelectorAll('[data-nw]').forEach(function (e) { e.textContent = n === 1 ? 'night' : 'nights'; });
       box.querySelectorAll('[data-ota]').forEach(function (link) {
         var f = OTA[link.getAttribute('data-ota')];
         if (f) link.href = f(inEl.value, outEl.value, g, n);

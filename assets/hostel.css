@@ -193,6 +193,6 @@ body.no-fab .book-fab{display:none}
 
 .site-header .logo{align-items:flex-start}
 .site-header .logo img{width:auto;max-width:none;object-fit:contain}
-.bookbar-also{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.bookbar-also{margin:10px 6px 0;text-align:center;font-size:13px;color:var(--muted)}
 .bookbar-also a{color:inherit;font-weight:700}
 .live-note{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:4px}
