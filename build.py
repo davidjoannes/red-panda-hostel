@@ -147,7 +147,7 @@ def img(name, alt, cls='', eager=False, sm=True):
 
 RATINGS = [
     # key, label, score, out of, count, logo html
-    ('google', 'Google', '4.9', '5', '152', GOOGLE_G),
+    ('google', 'Google', '4.9', '5', '153', GOOGLE_G),
     ('agoda', 'Agoda', '9.1', '10', '224', '<img src="images/logos/logo-agoda.png" alt="Agoda">'),
     ('booking', 'Booking.com', '9.1', '10', '87', '<img src="images/logos/logo-booking.png" alt="Booking.com">'),
     ('trip', 'Trip.com', '9.1', '10', '44', TRIP),
@@ -348,7 +348,7 @@ def home():
 <section class="section">
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow ink">{t("Guest reviews", "รีวิวจากผู้เข้าพัก")}</p><h2 class="h-lg">{t('Rated <span class="hl">4.9</span> on Google', 'คะแนน <span class="hl">4.9</span> บน Google')}</h2>
-<p class="lead">{t("152 Google reviews, and 9.1 on Agoda, Booking.com, and Trip.com.", "152 รีวิวบน Google และคะแนน 9.1 บน Agoda, Booking.com และ Trip.com")}</p></div>
+<p class="lead">{t("153 Google reviews, and 9.1 on Agoda, Booking.com, and Trip.com.", "153 รีวิวบน Google และคะแนน 9.1 บน Agoda, Booking.com และ Trip.com")}</p></div>
 <a href="reviews.html" class="btn btn-dark">{t("Read all reviews", "อ่านรีวิวทั้งหมด")}</a></div>
 </div>
 <div class="marquee"><div class="marquee-track">{marquee}{marquee.replace('<figure class="quote">', '<figure class="quote" aria-hidden="true">')}</div></div>
