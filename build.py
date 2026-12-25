@@ -109,7 +109,7 @@ SCHEMA = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hostel","name":"Red Panda Hostel & Café","image":"https://redpandahostel.com/images/exterior-evening.jpg","url":"https://redpandahostel.com/",
 "address":{"@type":"PostalAddress","streetAddress":"34/5 Hussadhisawee Road, Si Phum","addressLocality":"Mueang Chiang Mai","addressRegion":"Chiang Mai","postalCode":"50200","addressCountry":"TH"},
 "geo":{"@type":"GeoCoordinates","latitude":18.7988155,"longitude":98.9797444},
-"checkinTime":"14:00","checkoutTime":"12:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿535–฿890",
+"checkinTime":"14:00","checkoutTime":"12:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿480–฿800",
 "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Air conditioning","value":true},{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],
 "sameAs":["https://www.instagram.com/redpanda_hostel","https://www.facebook.com/redpandahostel"]}
 </script>'''
