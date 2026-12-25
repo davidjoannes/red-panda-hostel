@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Guest Inbox · Red Panda Hostel</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Anuphan:wght@400;500;600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#5D6A54;--g2:#47523f;--cream:#F6F3EC;--paper:#fff;--ink:#23271f;--mute:#6f7568;--line:#e3dfd4;--warn:#B5532F;--ok:#3f7a4f;
+--bk:#003b95;--ag:#d43a3a;--tr:#287dfa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 "Anuphan","Instrument Sans",system-ui,sans-serif}
+button,textarea,input{font:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:12px 16px calc(12px);display:flex;align-items:center;gap:10px}
+header h1{margin:0;font:800 24px/1 "Sofia Sans Condensed","Anuphan",sans-serif;letter-spacing:.3px;text-transform:uppercase;flex:1}
+header h1 span{background:#fff;color:var(--g);padding:0 6px;border-radius:4px;margin-left:4px}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.hbtn:active{background:rgba(255,255,255,.3)}
+main{max-width:860px;margin:0 auto;padding:12px 12px 120px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.tab{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;white-space:nowrap;cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab b{font-weight:700;margin-left:4px}
+.card{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;cursor:pointer;position:relative}
+.card.unread{border-left:5px solid var(--g)}
+.row{display:flex;align-items:center;gap:8px}
+.name{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.time{color:var(--mute);font-size:13px;white-space:nowrap}
+.prev{color:var(--mute);font-size:14px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ota{font:700 11px/1 "Instrument Sans",sans-serif;color:#fff;border-radius:4px;padding:4px 6px;letter-spacing:.3px}
+.ota.Booking\.com{background:var(--bk)}.ota.Agoda{background:var(--ag)}.ota.Trip\.com{background:var(--tr)}.ota.Other{background:#888}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st.new{background:#fde9c8;color:#8a5a00}.st.draft{background:#e2ecd9;color:var(--g2)}.st.staff{background:#f7d9cf;color:var(--warn)}.st.replied{background:#eee;color:#777}
+.stay{font-size:13px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+/* detail */
+#detail{display:none}
+.back{background:none;border:0;color:var(--g);font-weight:700;cursor:pointer;padding:6px 0;font-size:15px}
+.dhead{display:flex;align-items:center;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.dhead h2{margin:0;font:800 26px/1.1 "Sofia Sans Condensed","Anuphan",sans-serif;flex:1;min-width:0}
+.msg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 8px;max-width:92%;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.msg.h{margin-left:auto;background:#e9eee4;border-color:#d4dccb}
+.msg small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px;white-space:normal}
+.older{color:var(--mute);font-size:13px;background:none;border:0;cursor:pointer;padding:4px 0 8px;text-decoration:underline}
+.latest{background:#fff8e8;border:1.5px solid #f0d9a6}
+.th{margin-top:8px;padding-top:8px;border-top:1px dashed #e2cfa0;color:#5a4a20}
+.alert{background:#fbe6df;color:var(--warn);border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-weight:600;font-size:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:14px}
+.box label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:170px;border:1.5px solid var(--line);border-radius:12px;padding:10px;resize:vertical;background:#fdfcf9}
+textarea:focus,input:focus{outline:2px solid var(--g);border-color:var(--g)}
+.thr{font-size:14px;color:var(--mute);background:#f4f2ec;border-radius:10px;padding:8px 10px;margin-top:8px;white-space:pre-wrap}
+.thr b{color:var(--ink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.send{background:var(--g);color:#fff;flex:1;min-width:150px}
+.btn.send:disabled{opacity:.5}
+.btn.ghost{background:#efece4;color:var(--ink)}
+.note{display:flex;gap:8px;margin-top:10px}
+.note input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+/* pin */
+#pin{display:none;max-width:340px;margin:60px auto;text-align:center}
+#pin h2{font:800 30px/1 "Sofia Sans Condensed","Anuphan",sans-serif;text-transform:uppercase}
+#pin input{width:100%;font-size:26px;text-align:center;letter-spacing:8px;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;display:none;z-index:20;max-width:90%;text-align:center}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+.loading{text-align:center;color:var(--mute);padding:30px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Guest <span>Inbox</span></h1>
+  <button class="hbtn" id="refresh" title="Refresh">↻</button>
+  <button class="hbtn" id="lang">EN</button>
+</header>
+
+<div id="pin">
+  <h2 data-t="pinT"></h2>
+  <p data-t="pinP"></p>
+  <input id="pinIn" type="password" inputmode="numeric" autocomplete="off">
+  <button class="btn send" style="width:100%" id="pinGo" data-t="pinGo"></button>
+  <p id="pinErr" style="color:var(--warn);font-weight:600"></p>
+</div>
+
+<main>
+  <section id="listView">
+    <div class="tabs" id="tabs"></div>
+    <div id="list"><div class="loading"><span class="spin"></span></div></div>
+  </section>
+  <section id="detail"></section>
+</main>
+<div id="toast"></div>
+<footer data-t="foot"></footer>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbykoSqNavPmz0mYebiPH857V6BSA9eYHrFgUou9dgGIhbulBDNTi1DcI5y5wVzTTwM/exec';
+const T={
+ th:{pinT:'กล่องข้อความแขก',pinP:'ใส่ PIN พนักงาน',pinGo:'เข้าสู่ระบบ',pinBad:'PIN ไม่ถูกต้อง',locked:'ใส่ PIN ผิดหลายครั้ง ลองใหม่พรุ่งนี้',
+  todo:'ต้องตอบ',staff:'ต้องให้พนักงานดู',replied:'ตอบแล้ว',all:'ทั้งหมด',
+  s_new:'ใหม่',s_draft:'AI ร่างแล้ว',s_staff:'ต้องให้พนักงานดู',s_replied:'ตอบแล้ว',
+  empty:'ไม่มีข้อความ 🎉',back:'← กลับ',older:'ดูข้อความก่อนหน้า',guest:'แขก',hostel:'โฮสเทล',
+  latest:'ข้อความล่าสุดจากแขก',th:'แปลไทย',reply:'คำตอบ (แก้ไขได้ก่อนส่ง)',replyTh:'คำแปลภาษาไทยของคำตอบ AI',
+  send:'ส่งถึงแขก',rewrite:'ให้ AI เขียนใหม่',notePh:'บอก AI ว่าจะตอบอะไร เช่น "ฝากกระเป๋าได้ฟรี"',done:'ไม่ต้องตอบ',
+  sending:'กำลังส่ง…',sent:'ส่งแล้ว ✓',thinking:'AI กำลังเขียน…',confirm:'ส่งข้อความนี้ถึงแขกทาง {ota}?',
+  err:'มีปัญหา: ',noReply:'ข้อความนี้ไม่ต้องตอบ (เช่น "OK" หรือ "ขอบคุณ")',markedDone:'ทำเครื่องหมายว่าเสร็จแล้ว',
+  foot:'ข้อความส่งผ่าน redpandahostel@gmail.com ไปยังแอป OTA ของแขก · สำหรับพนักงานเท่านั้น',ago:{m:'นาที',h:'ชม.',d:'วัน'}},
+ en:{pinT:'Guest Inbox',pinP:'Enter the staff PIN',pinGo:'Open inbox',pinBad:'Wrong PIN',locked:'Too many wrong PINs. Try again tomorrow.',
+  todo:'To reply',staff:'Needs staff',replied:'Replied',all:'All',
+  s_new:'New',s_draft:'AI draft',s_staff:'Needs staff',s_replied:'Replied',
+  empty:'Nothing here 🎉',back:'← Back',older:'Show earlier messages',guest:'Guest',hostel:'Hostel',
+  latest:'Latest guest message',th:'Thai',reply:'Reply (edit before sending)',replyTh:'Thai translation of the AI reply',
+  send:'Send to guest',rewrite:'AI rewrite',notePh:'Tell the AI what to say, e.g. "luggage storage is free"',done:'No reply needed',
+  sending:'Sending…',sent:'Sent ✓',thinking:'AI is writing…',confirm:'Send this reply to the guest on {ota}?',
+  err:'Problem: ',noReply:'This message needs no reply (e.g. "OK" or "thanks").',markedDone:'Marked as done',
+  foot:'Replies go through redpandahostel@gmail.com to the guest’s OTA app · Staff only',ago:{m:'m',h:'h',d:'d'}}
+};
+let L=(()=>{try{return localStorage.getItem('inboxlang')||'th'}catch(e){return 'th'}})();
+const t=k=>T[L][k]||k;
+let PIN=(()=>{try{return localStorage.getItem('inboxpin')||''}catch(e){return ''}})();
+let ITEMS=[],TAB='todo',CUR=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function paint(){document.documentElement.lang=L;$('#lang').textContent=L==='th'?'EN':'ไทย';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#pinIn').placeholder='••••';
+ if($('#detail').style.display==='block'&&CUR)showThread(CUR);else renderList();}
+$('#lang').onclick=()=>{L=L==='th'?'en':'th';try{localStorage.setItem('inboxlang',L)}catch(e){}paint();};
+
+function toast(m,ms){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(e._t);if(ms!==0)e._t=setTimeout(()=>e.style.display='none',ms||2500);}
+
+async function api(action,extra){
+ const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({pin:PIN,action},extra||{}))});
+ const txt=await r.text();let j;try{j=JSON.parse(txt)}catch(e){throw new Error('(page: '+txt.slice(0,120)+')')}
+ if(j.error==='pin'||j.error==='locked'){askPin(j.error==='locked'?t('locked'):t('pinBad'));throw new Error('pin');}
+ if(j.error)throw new Error(j.error+(j.message?': '+j.message:''));
+ return j;
+}
+
+function askPin(msg){PIN='';try{localStorage.removeItem('inboxpin')}catch(e){}
+ $('main').style.display='none';$('#pin').style.display='block';$('#pinErr').textContent=msg||'';$('#pinIn').value='';$('#pinIn').focus();}
+$('#pinGo').onclick=()=>{PIN=$('#pinIn').value.trim();if(!PIN)return;try{localStorage.setItem('inboxpin',PIN)}catch(e){}
+ $('#pin').style.display='none';$('main').style.display='block';load();};
+$('#pinIn').onkeydown=e=>{if(e.key==='Enter')$('#pinGo').click();};
+
+function ago(ms){const d=(Date.now()-ms)/6e4,a=t('ago');if(d<60)return Math.max(1,Math.round(d))+' '+a.m;if(d<1440)return Math.round(d/60)+' '+a.h;return Math.round(d/1440)+' '+a.d;}
+const want=s=>TAB==='all'||(TAB==='todo'?s!=='replied':TAB===s);
+
+function renderList(){
+ const c={todo:0,staff:0,replied:0,all:ITEMS.length};ITEMS.forEach(i=>{if(i.status!=='replied')c.todo++;if(i.status==='staff')c.staff++;if(i.status==='replied')c.replied++;});
+ $('#tabs').innerHTML=['todo','staff','replied','all'].map(k=>`<button class="tab ${TAB===k?'on':''}" data-k="${k}">${t(k)}<b>${c[k]}</b></button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.k;renderList();});
+ const rows=ITEMS.filter(i=>want(i.status));
+ $('#list').innerHTML=rows.length?rows.map(i=>`<button class="card ${i.unread?'unread':''}" data-id="${i.id}">
+  <div class="row"><span class="ota ${i.ota}">${esc(i.ota)}</span><span class="name">${esc(i.guest||i.subject)}</span><span class="time">${ago(i.at)}</span></div>
+  <div class="prev">${esc(i.preview)}</div>
+  <div class="row" style="margin-top:6px"><span class="st ${i.status}">${t('s_'+i.status)}</span><span class="stay">${esc(i.stay)}</span></div></button>`).join(''):`<div class="empty">${t('empty')}</div>`;
+ document.querySelectorAll('.card').forEach(b=>b.onclick=()=>open(b.dataset.id));
+}
+
+async function load(){
+ if(!PIN)return askPin();
+ $('#list').innerHTML='<div class="loading"><span class="spin"></span></div>';
+ try{const j=await api('list');ITEMS=j.items;renderList();}
+ catch(e){if(e.message!=='pin')$('#list').innerHTML=`<div class="empty">${esc(t('err')+e.message)}</div>`;}
+}
+$('#refresh').onclick=()=>{if($('#detail').style.display==='block'&&CUR)open(CUR.id);else load();};
+
+async function open(id,rewrite,note){
+ $('#listView').style.display='none';const d=$('#detail');d.style.display='block';window.scrollTo(0,0);
+ if(!rewrite)d.innerHTML=`<button class="back">${t('back')}</button><div class="loading"><span class="spin"></span> ${t('thinking')}</div>`;
+ d.querySelector('.back').onclick=back;
+ try{const j=await api(rewrite?'rewrite':'thread',{id,note});CUR=j.thread;showThread(CUR);}
+ catch(e){if(e.message!=='pin'){toast(t('err')+e.message,5000);if(!rewrite)back();}}
+}
+function back(){$('#detail').style.display='none';$('#listView').style.display='block';CUR=null;load();}
+
+function showThread(th){
+ const ms=th.messages||[],lastG=[...ms].reverse().findIndex(m=>!m.fromHostel),li=lastG<0?-1:ms.length-1-lastG;
+ const older=ms.slice(0,Math.max(0,li)),rest=ms.slice(Math.max(0,li));
+ const bub=(m,i)=>{const latest=!m.fromHostel&&ms.indexOf(m)===li&&th.latest&&th.latest.text;
+  return `<div class="msg ${m.fromHostel?'h':''} ${latest?'latest':''}"><small>${m.fromHostel?t('hostel'):t('guest')} · ${new Date(m.at).toLocaleString(L==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${latest?' · <b>'+t('latest')+'</b>':''}</small>${esc(latest?th.latest.text:m.text)}${latest&&th.latest.th&&L==='th'?`<div class="th"><b>${t('th')}:</b> ${esc(th.latest.th)}</div>`:''}</div>`;};
+ const d=$('#detail');
+ d.innerHTML=`<button class="back">${t('back')}</button>
+ <div class="dhead"><span class="ota ${th.ota}">${esc(th.ota)}</span><h2>${esc(th.guest||th.subject)}</h2><span class="stay">${esc(th.stay)}</span></div>
+ ${older.length?`<button class="older" id="olderBtn">${t('older')} (${older.length})</button><div id="olderBox" style="display:none">${older.map(bub).join('')}</div>`:''}
+ ${rest.map(bub).join('')}
+ ${th.latest&&th.latest.needs_staff?`<div class="alert">⚠ ${t('s_staff')}${th.latest.reason?': '+esc(th.latest.reason):''}</div>`:''}
+ <div class="box">
+  <label for="reply">${t('reply')}</label>
+  ${!th.reply&&th.latest?`<div class="thr">${t('noReply')}</div>`:''}
+  <textarea id="reply">${esc(th.reply)}</textarea>
+  ${th.reply_th&&L==='th'?`<div class="thr"><b>${t('replyTh')}:</b>\n${esc(th.reply_th)}</div>`:''}
+  <div class="note"><input id="note" placeholder="${esc(t('notePh'))}"><button class="btn ghost" id="rw">${t('rewrite')}</button></div>
+  <div class="btns"><button class="btn send" id="send">${t('send')}</button><button class="btn ghost" id="done">${t('done')}</button></div>
+ </div>`;
+ d.querySelector('.back').onclick=back;
+ const ob=$('#olderBtn');if(ob)ob.onclick=()=>{$('#olderBox').style.display='block';ob.remove();};
+ $('#rw').onclick=async()=>{const b=$('#rw');b.disabled=true;b.innerHTML='<span class="spin"></span>';toast(t('thinking'),0);
+  await open(th.id,true,$('#note').value.trim());toast(t('thinking'),1);};
+ $('#send').onclick=async()=>{const body=$('#reply').value.trim();if(!body)return;
+  if(!confirm(t('confirm').replace('{ota}',th.ota)))return;
+  const b=$('#send');b.disabled=true;b.innerHTML='<span class="spin"></span> '+t('sending');
+  try{await api('send',{id:th.id,body});toast(t('sent'));back();}catch(e){b.disabled=false;b.textContent=t('send');if(e.message!=='pin')toast(t('err')+e.message,5000);}};
+ $('#done').onclick=async()=>{try{await api('done',{id:th.id});toast(t('markedDone'));back();}catch(e){if(e.message!=='pin')toast(t('err')+e.message,5000);}};
+}
+
+paint();load();
+setInterval(()=>{if($('#listView').style.display!=='none'&&PIN&&document.visibilityState==='visible')api('list').then(j=>{ITEMS=j.items;renderList();}).catch(()=>{});},120000);
+</script>
+</body>
+</html>
