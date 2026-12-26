@@ -310,7 +310,18 @@ def bookbar():
 <p class="bookbar-also">{t('Best price when you book here, at least 10% below Agoda and Booking.com. Also on', 'ราคาดีที่สุดเมื่อจองที่นี่ ถูกกว่า Agoda และ Booking.com อย่างน้อย 10% หรือจองผ่าน', '在这里预订最划算，比 Agoda 和 Booking.com 至少便宜10%。也可在')} <a data-ota="agoda" href="{LINKS['agoda']}" target="_blank" rel="noopener">Agoda</a> · <a data-ota="booking" href="{LINKS['booking']}" target="_blank" rel="noopener">Booking.com</a> · <a data-ota="trip" href="{LINKS['trip']}" target="_blank" rel="noopener">Trip.com</a></p>
 </div>'''
 
+
+MERCH = [
+    ("Plush red pandas", "ตุ๊กตาเรดแพนด้า", "红熊猫毛绒玩具", "Several sizes, including our fluffy red panda and an arm-hug plush.", "มีหลายขนาด รวมถึงตุ๊กตาขนฟูและตุ๊กตากอดแขน", "多种尺寸，包括蓬松款和抱臂款。"),
+    ("Keychains and stickers", "พวงกุญแจและสติกเกอร์", "钥匙扣和贴纸", "Red panda keychains (including a spinning one), stickers, and embroidered patches.", "พวงกุญแจเรดแพนด้า (มีแบบหมุนได้) สติกเกอร์ และตัวรีดปัก", "红熊猫钥匙扣（含旋转款）、贴纸和刺绣贴布。"),
+    ("Bags", "กระเป๋า", "包袋", "Handbags and backpacks in small and large, plus a book bag.", "กระเป๋าถือและกระเป๋าเป้ ขนาดเล็กและใหญ่ และกระเป๋าใส่หนังสือ", "大小号手提包和双肩包，还有书包。"),
+    ("T-shirts", "เสื้อยืด", "T恤", "Red Panda T-shirts in sizes M to XXL.", "เสื้อยืดเรดแพนด้า ไซซ์ M ถึง XXL", "红熊猫T恤，尺码M至XXL。"),
+    ("Posters", "โปสเตอร์", "海报", "Red Panda posters to take home.", "โปสเตอร์เรดแพนด้าเป็นของฝาก", "可带回家的红熊猫海报。"),
+    ("Coffee beans", "เมล็ดกาแฟ", "咖啡豆", "Our dark and medium roasts, in small and medium bags.", "กาแฟคั่วเข้มและคั่วกลางของเรา แบบถุงเล็กและถุงกลาง", "我们的深烘和中烘咖啡豆，小袋和中袋装。"),
+]
+
 def home():
+    MERCH_CARDS = ''.join(f'<div class="feat"><h3>{t(a, b, c)}</h3><p>{t(d, e, f)}</p></div>' for a, b, c, d, e, f in MERCH)
     slides = ''.join(f'<picture style="--i:{i}"><source media="(max-width:700px)" srcset="images/{m}.jpg"><img src="images/{d}.jpg" alt="{alt}"{"" if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)}></picture>' for i, (d, m, alt) in enumerate(SLIDES))
     marquee = ''.join(quote(r) for r in REVIEWS[:10])
     body = f'''
@@ -363,6 +374,14 @@ def home():
 <div class="facts"><div class="fact"><small>{t("Café", "คาเฟ่")}</small><b>8 AM–7 PM</b></div><div class="fact"><small>{t("Check-in", "เช็คอิน")}</small><b>2 PM</b></div><div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>12 PM</b></div></div>
 </div>
 <div class="cafe-pics">{img("breakfast-table", "Guests laughing over breakfast", sm=False)}{img("barista", "Barista at the espresso machine")}{img("iced-coffee", "Iced coffee with honey")}</div>
+</div>
+</section>
+
+<section class="section cream" id="shop">
+<div class="wrap">
+<div class="sec-head"><div><p class="eyebrow ink">{t("Red Panda goods", "ของที่ระลึกเรดแพนด้า", "红熊猫周边")}</p><h2 class="h-lg">{t('Take a little <span class="hl">Red Panda</span> home.', 'พา<span class="hl">เรดแพนด้า</span>กลับบ้าน', '把<span class="hl">红熊猫</span>带回家。')}</h2>
+<p class="lead">{t("Available for purchase at the hostel. Ask at the front desk.", "มีจำหน่ายที่โฮสเทล สอบถามได้ที่เคาน์เตอร์ต้อนรับ", "可在旅舍购买，请到前台咨询。")}</p></div></div>
+<div class="feat-grid">{MERCH_CARDS}</div>
 </div>
 </section>
 
