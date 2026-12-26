@@ -174,5 +174,10 @@ ZH = {
  "Loading teams…": "正在加载团队…",
  "Teams come from WRG's HubSpot. Picking the team marks its beds as requested there, so everyone can see this step is done.": "团队名单来自 WRG 的 HubSpot。选择团队后，会在那里标记为已申请床位，大家都能看到这一步已完成。",
  "2. Stay details": "2. 住宿详情",
- "Trouble with the form? Email": "表单有问题？请发邮件到"
+ "Trouble with the form? Email": "表单有问题？请发邮件到",
+ "Breakfast every morning, ฿150": "每天早餐 ฿150",
+ "Made to order in our café, with fresh juice, fruit, and Thai-grown coffee. Add it to any stay.": "在咖啡馆现点现做，配鲜榨果汁、水果和泰国本地咖啡。任何入住都可以加购。",
+ "A private room for one or two, with a shared bathroom down the hall. Breakfast in the café is ฿150.": "适合一两个人的独立房，卫浴在走廊共用。咖啡馆早餐 ฿150。",
+ "Breakfast ฿150": "早餐 ฿150",
+ "Breakfast is made to order every morning for ฿150. Stay for a latte made with beans from farms near Chiang Mai, homemade sodas, and a quiet table to work at.": "每天早上现点现做的早餐，฿150。还可以留下来喝一杯用清迈附近农场咖啡豆做的拿铁、自制苏打水，找张安静的桌子工作。"
 }

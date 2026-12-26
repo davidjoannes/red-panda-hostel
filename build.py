@@ -111,7 +111,7 @@ SCHEMA = '''<script type="application/ld+json">
 "address":{"@type":"PostalAddress","streetAddress":"34/5 Hussadhisawee Road, Si Phum","addressLocality":"Mueang Chiang Mai","addressRegion":"Chiang Mai","postalCode":"50200","addressCountry":"TH"},
 "geo":{"@type":"GeoCoordinates","latitude":18.7988155,"longitude":98.9797444},
 "checkinTime":"14:00","checkoutTime":"12:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿480–฿800","paymentAccepted":"Cash, Credit Card, Debit Card, Alipay, PromptPay","currenciesAccepted":"THB",
-"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Air conditioning","value":true},{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],
+"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Breakfast available (฿150)","value":true},{"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Air conditioning","value":true},{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],
 "sameAs":["https://www.instagram.com/redpanda_hostel","https://www.facebook.com/redpandahostel"]}
 </script>'''
 
@@ -183,11 +183,11 @@ def avail(dark=False):
 <label>{t('Guests', 'ผู้เข้าพัก')}<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
 </div>
 <div class="ota-grid">{OTAS}</div>
-<p class="avail-note">{t('<b><span data-nights>2</span> nights</b> · Free breakfast with every stay · Groups and mission teams, email <a href="mailto:' + EMAIL + '?subject=Group%20stay%20at%20Red%20Panda%20Hostel">' + EMAIL + '</a>', '<b><span data-nights>2</span> คืน</b> · อาหารเช้าฟรีทุกการเข้าพัก · จองเป็นกลุ่ม อีเมล <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
+<p class="avail-note">{t('<b><span data-nights>2</span> nights</b> · Breakfast ฿150 in our café · Groups and mission teams, email <a href="mailto:' + EMAIL + '?subject=Group%20stay%20at%20Red%20Panda%20Hostel">' + EMAIL + '</a>', '<b><span data-nights>2</span> คืน</b> · อาหารเช้า ฿150 ที่คาเฟ่ · จองเป็นกลุ่ม อีเมล <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
 </div>'''
 
 FEATS = [
-    ('M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', 'Free breakfast every morning', 'อาหารเช้าฟรีทุกเช้า', 'Made to order in our café, with fresh juice, fruit, and Thai-grown coffee.', 'ทำสดในคาเฟ่ พร้อมน้ำผลไม้ ผลไม้ และกาแฟไทย'),
+    ('M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', 'Breakfast every morning, ฿150', 'อาหารเช้าทุกเช้า ฿150', 'Made to order in our café, with fresh juice, fruit, and Thai-grown coffee. Add it to any stay.', 'ทำสดในคาเฟ่ พร้อมน้ำผลไม้ ผลไม้ และกาแฟไทย เพิ่มได้ทุกการเข้าพัก'),
     ('M4 6h16v12H4zM4 10h16M9 6v12', 'Curtains on every bed', 'ม่านปิดทุกเตียง', 'Thick privacy curtains, a reading light, and a locker for each guest.', 'ม่านหนา ไฟอ่านหนังสือ และล็อกเกอร์ส่วนตัวทุกคน'),
     ('M12 3a5 5 0 0 1 5 5v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v2h6V8a3 3 0 0 0-3-3z', 'Keycode entry', 'เข้าออกด้วยรหัส', 'Each floor is locked with a code, and guests rate our security 10/10.', 'ทุกชั้นล็อกด้วยรหัส ผู้เข้าพักให้คะแนนความปลอดภัย 10/10'),
     ('M12 2a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4zm0 10c4.4 0 8 2.2 8 5v3H4v-3c0-2.8 3.6-5 8-5z', 'A whole floor for women', 'ชั้นสำหรับผู้หญิงทั้งชั้น', 'The third floor is female-only, with its own bathrooms.', 'ชั้น 3 สำหรับผู้หญิงเท่านั้น พร้อมห้องน้ำแยก'),
@@ -249,11 +249,11 @@ ROOMS = [
          pics=[('dorm-bunks', 'Eight-bed dorm with bunks'), ('dorm-aisle', 'Dorm aisle'), ('bunk-ab', 'Bunks with a locker and coat rack')]),
     dict(id='private', spec_en='Sleeps 2 · shared bathroom', spec_th='พักได้ 2 คน · ห้องน้ำรวม', tag='', tag_en='Private · sleeps 2', tag_th='ห้องส่วนตัว · พักได้ 2 คน',
          en='Private Room', th='ห้องส่วนตัว', price='665',
-         d_en='A private room for one or two, with a shared bathroom down the hall. Breakfast included, like every stay.',
-         d_th='ห้องส่วนตัวสำหรับ 1–2 คน ใช้ห้องน้ำรวม รวมอาหารเช้าเหมือนทุกการเข้าพัก',
+         d_en='A private room for one or two, with a shared bathroom down the hall. Breakfast in the café is ฿150.',
+         d_th='ห้องส่วนตัวสำหรับ 1–2 คน ใช้ห้องน้ำรวม อาหารเช้าที่คาเฟ่ ฿150',
          pics=[('bed-reading', 'Soft white bedding'), ('lounge', 'Guest lounge with leather sofas'), ('bathroom', 'Shared bathroom')]),
 ]
-TICKS = [('Free breakfast', 'อาหารเช้าฟรี'), ('Air conditioning', 'เครื่องปรับอากาศ'), ('Privacy curtain and reading light', 'ม่านและไฟอ่านหนังสือ'),
+TICKS = [('Breakfast ฿150', 'อาหารเช้า ฿150'), ('Air conditioning', 'เครื่องปรับอากาศ'), ('Privacy curtain and reading light', 'ม่านและไฟอ่านหนังสือ'),
          ('Personal locker', 'ล็อกเกอร์ส่วนตัว'), ('Towels and drinking water', 'ผ้าเช็ดตัวและน้ำดื่ม'), ('Free WiFi', 'WiFi ฟรี')]
 
 def room_full(r):
@@ -267,7 +267,7 @@ def room_full(r):
 <p class="spec">{t(r["spec_en"], r["spec_th"])}</p>
 <p class="muted" style="margin:0">{t(r["d_en"], r["d_th"])}</p>
 <ul class="ticks">{ticks}</ul>
-<div class="room-foot"><span class="from">{t("From about", "เริ่มต้นประมาณ")}<b>฿{r["price"]}<span class="usd">≈ {usd(r["price"])}</span></b>{t("per night, with breakfast", "ต่อคืน รวมอาหารเช้า")}<small class="live-note">{t("Live price for your dates shown at booking", "ราคาจริงตามวันที่จะแสดงตอนจอง", "实际价格将在预订时按日期显示")}</small></span>
+<div class="room-foot"><span class="from">{t("From about", "เริ่มต้นประมาณ")}<b>฿{r["price"]}<span class="usd">≈ {usd(r["price"])}</span></b>{t("per night", "ต่อคืน", "每晚")}<small class="live-note">{t("Live price for your dates shown at booking", "ราคาจริงตามวันที่จะแสดงตอนจอง", "实际价格将在预订时按日期显示")}</small></span>
 <a href="./#book" class="btn">{t("Check dates", "เช็ควันว่าง")}</a></div>
 </div></article>'''
 
@@ -280,7 +280,7 @@ def room_card(r):
 
 # ---------- pages ----------
 AMEN = [
-    ('M4 11h16M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 11v6M19 11v6M8 17h8', 'Free breakfast', 'อาหารเช้าฟรี'),
+    ('M4 11h16M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 11v6M19 11v6M8 17h8', 'Breakfast ฿150', 'อาหารเช้า ฿150'),
     ('M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01', 'Free WiFi', 'WiFi ฟรี'),
     ('M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4', 'Air conditioning', 'เครื่องปรับอากาศ'),
     ('M5 4h14v16H5zM5 12h14M12 8v.01M12 16v.01', 'Personal lockers', 'ล็อกเกอร์ส่วนตัว'),
@@ -306,7 +306,7 @@ def bookbar():
 <label>{t('Guests', 'ผู้เข้าพัก')}<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
 <a class="btn" data-direct href="{DIRECT}">{t('Check rates &amp; book', 'เช็คราคาและจอง', '查看价格并预订')}</a>
 </form>
-<p class="bookbar-note">{t('Free breakfast with every stay · <span data-nights>2</span> <span data-nw>nights</span> selected · Questions or groups: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้าฟรีทุกการเข้าพัก · <span data-nights>2</span> คืน · สอบถามหรือจองกลุ่ม: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', '每次入住含免费早餐 · 已选 <span data-nights>2</span> 晚 · 团体或问题请致电 <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> 或邮件 <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
+<p class="bookbar-note">{t('Breakfast ฿150 · <span data-nights>2</span> <span data-nw>nights</span> selected · Questions or groups: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', 'อาหารเช้า ฿150 · <span data-nights>2</span> คืน · สอบถามหรือจองกลุ่ม: <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> · <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>', '早餐 ฿150 · 已选 <span data-nights>2</span> 晚 · 团体或问题请致电 <a href="tel:' + PHONE_TEL + '">' + PHONE + '</a> 或邮件 <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>')}</p>
 <p class="bookbar-also">{t('Best price when you book here, at least 10% below Agoda and Booking.com. Also on', 'ราคาดีที่สุดเมื่อจองที่นี่ ถูกกว่า Agoda และ Booking.com อย่างน้อย 10% หรือจองผ่าน', '在这里预订最划算，比 Agoda 和 Booking.com 至少便宜10%。也可在')} <a data-ota="agoda" href="{LINKS['agoda']}" target="_blank" rel="noopener">Agoda</a> · <a data-ota="booking" href="{LINKS['booking']}" target="_blank" rel="noopener">Booking.com</a> · <a data-ota="trip" href="{LINKS['trip']}" target="_blank" rel="noopener">Trip.com</a></p>
 </div>'''
 
@@ -359,7 +359,7 @@ def home():
 <div>
 <p class="eyebrow">{t("The café downstairs", "คาเฟ่ชั้นล่าง")}</p>
 <h2 class="h-lg">{t('Coffee first. <span class="hl">Then Chiang Mai.</span>', 'กาแฟก่อน <span class="hl">แล้วค่อยเที่ยวเชียงใหม่</span>')}</h2>
-<p class="lead" style="margin:20px 0 0">{t("Breakfast is made to order every morning and included with every stay. Stay for a latte made with beans from farms near Chiang Mai, homemade sodas, and a quiet table to work at.", "อาหารเช้าทำสดทุกเช้า รวมในทุกการเข้าพัก นั่งต่อกับลาเต้จากเมล็ดกาแฟฟาร์มใกล้เชียงใหม่ โซดาโฮมเมด และโต๊ะเงียบๆ สำหรับทำงาน")}</p>
+<p class="lead" style="margin:20px 0 0">{t("Breakfast is made to order every morning for ฿150. Stay for a latte made with beans from farms near Chiang Mai, homemade sodas, and a quiet table to work at.", "อาหารเช้าทำสดทุกเช้า ราคา ฿150 นั่งต่อกับลาเต้จากเมล็ดกาแฟฟาร์มใกล้เชียงใหม่ โซดาโฮมเมด และโต๊ะเงียบๆ สำหรับทำงาน")}</p>
 <div class="facts"><div class="fact"><small>{t("Café", "คาเฟ่")}</small><b>8 AM–7 PM</b></div><div class="fact"><small>{t("Check-in", "เช็คอิน")}</small><b>2 PM</b></div><div class="fact"><small>{t("Check-out", "เช็คเอาท์")}</small><b>12 PM</b></div></div>
 </div>
 <div class="cafe-pics">{img("breakfast-table", "Guests laughing over breakfast", sm=False)}{img("barista", "Barista at the espresso machine")}{img("iced-coffee", "Iced coffee with honey")}</div>
@@ -410,7 +410,7 @@ def home():
 <div class="row" style="gap:12px;flex-wrap:wrap"><a href="https://redpanda.business" class="btn btn-dark" target="_blank" rel="noopener">{t("Visit redpanda.business", "ไปที่ redpanda.business", "访问 redpanda.business")}</a><a href="https://thefusion.center" class="btn btn-outline" target="_blank" rel="noopener">{t("The Fusion Center", "ฟิวชั่นเซ็นเตอร์", "Fusion Center")}</a></div>
 </div></div></div>
 </section>'''
-    return page('index', 'Red Panda Hostel &amp; Café · Chiang Mai', 'Boutique hostel and café in Chiang Mai: curtained bunks, a female-only floor, free breakfast, and 4.9 stars on Google. Book direct for the best price, at least 10% below Agoda and Booking.com.', body)
+    return page('index', 'Red Panda Hostel &amp; Café · Chiang Mai', 'Boutique hostel and café in Chiang Mai: curtained bunks, a female-only floor, a café breakfast, and 4.9 stars on Google. Book direct for the best price, at least 10% below Agoda and Booking.com.', body)
 
 def rooms():
     body = f'''
@@ -419,7 +419,7 @@ def rooms():
 <div>
 <p class="eyebrow">{t("Rooms · 28 dorm beds and a private room", "ห้องพัก · 28 เตียงหอพักและห้องส่วนตัว")}</p>
 <h1 class="h-xl">{t('Rooms that feel like <span class="hl">yours.</span>', 'ห้องที่รู้สึกเหมือน<span class="hl">บ้าน</span>')}</h1>
-<p class="lead" style="margin:22px 0 0">{t("Men’s dorms on the second floor. A female-only third floor. A private room for couples and friends. Every stay comes with breakfast.", "ห้องรวมชายที่ชั้น 2 ชั้น 3 สำหรับผู้หญิงเท่านั้น และห้องส่วนตัวสำหรับคู่รักหรือเพื่อน ทุกการเข้าพักรวมอาหารเช้า")}</p>
+<p class="lead" style="margin:22px 0 0">{t("Men’s dorms on the second floor. A female-only third floor. A private room for couples and friends. Breakfast in the café is ฿150.", "ห้องรวมชายที่ชั้น 2 ชั้น 3 สำหรับผู้หญิงเท่านั้น และห้องส่วนตัวสำหรับคู่รักหรือเพื่อน อาหารเช้าที่คาเฟ่ ฿150", "二楼是男性宿舍，三楼是女性专用楼层，还有一间适合情侣和朋友的独立房。咖啡馆早餐 ฿150。")}</p>
 <div class="row"><a href="./#book" class="btn">{t("Check availability", "เช็คห้องว่าง")}</a> <a href="beds" class="btn btn-outline">{t("See the bunks in 3D", "ดูเตียงแบบ 3 มิติ", "3D 查看床位")}</a></div>
 </div>
 <div class="photo" style="aspect-ratio:4/3">{img("dorm-friends", "Three friends in a dorm room", sm=False, eager=True)}</div>
@@ -442,14 +442,14 @@ def rooms():
 </div>
 <div class="feat-grid">
 <div class="feat"><h3>{t("Arriving late?", "มาถึงดึก?")}</h3><p>{t("Message us before 5 PM and we’ll get you in smoothly.", "ส่งข้อความหาเราก่อน 17:00 เราจะช่วยให้เข้าพักได้สะดวก")}</p></div>
-<div class="feat"><h3>{t("Free extras", "บริการฟรี")}</h3><p>{t("Breakfast, WiFi, towels, drinking water, lockers, luggage storage, and parking.", "อาหารเช้า WiFi ผ้าเช็ดตัว น้ำดื่ม ล็อกเกอร์ ฝากกระเป๋า และที่จอดรถ")}</p></div>
+<div class="feat"><h3>{t("Free extras", "บริการฟรี")}</h3><p>{t("WiFi, towels, drinking water, lockers, luggage storage, and parking. Breakfast is ฿150.", "WiFi ผ้าเช็ดตัว น้ำดื่ม ล็อกเกอร์ ฝากกระเป๋า และที่จอดรถ อาหารเช้า ฿150", "WiFi、毛巾、饮用水、储物柜、行李寄存和停车。早餐 ฿150。")}</p></div>
 <div class="feat"><h3>{t("House rules", "กฎของที่พัก")}</h3><p>{t("No smoking indoors, no pets, and no outside visitors upstairs, so everyone sleeps well.", "ห้ามสูบบุหรี่ในอาคาร ห้ามนำสัตว์เลี้ยง และห้ามบุคคลภายนอกขึ้นชั้นบน เพื่อให้ทุกคนพักผ่อนได้เต็มที่")}</p></div>
 <div class="feat"><h3>{t("Ways to pay", "ช่องทางชำระเงิน", "付款方式")}</h3><p>{t("Cash, credit and debit cards, Alipay, and Thai QR (PromptPay).", "เงินสด บัตรเครดิตและบัตรเดบิต Alipay และสแกน QR ธนาคารไทย (พร้อมเพย์)", "现金、信用卡和借记卡、支付宝，以及泰国银行二维码（PromptPay）。")}</p></div>
 <div class="feat"><h3>{t("Groups and teams", "กลุ่มและทีม")}</h3><p>{t("Booking a whole dorm or floor? Call or email us for group rates.", "ต้องการจองทั้งห้องหรือทั้งชั้น? โทรหรืออีเมลหาเราเพื่อขอราคากลุ่ม", "要包下整间宿舍或整层楼？请致电或发邮件询问团体价。")} <a href="tel:{PHONE_TEL}" style="color:var(--gold)">{PHONE}</a> · <a href="mailto:{EMAIL}" style="color:var(--gold)">{EMAIL}</a></p></div>
 </div>
 </div>
 </section>'''
-    return page('rooms', 'Rooms · Red Panda Hostel &amp; Café, Chiang Mai', 'Female-only 4-bed and 8-bed dorms, 8-bed male dorms, and a private room in Chiang Mai, all with free breakfast.', body, og='dorm-friends')
+    return page('rooms', 'Rooms · Red Panda Hostel &amp; Café, Chiang Mai', 'Female-only 4-bed and 8-bed dorms, 8-bed male dorms, and a private room in Chiang Mai, with a café breakfast for ฿150.', body, og='dorm-friends')
 
 def reviews():
     cards = []
