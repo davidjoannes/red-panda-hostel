@@ -410,7 +410,7 @@ def home():
 <div class="row" style="gap:12px;flex-wrap:wrap"><a href="https://redpanda.business" class="btn btn-dark" target="_blank" rel="noopener">{t("Visit redpanda.business", "ไปที่ redpanda.business", "访问 redpanda.business")}</a><a href="https://thefusion.center" class="btn btn-outline" target="_blank" rel="noopener">{t("The Fusion Center", "ฟิวชั่นเซ็นเตอร์", "Fusion Center")}</a></div>
 </div></div></div>
 </section>'''
-    return page('index', 'Red Panda Hostel &amp; Café · Chiang Mai', 'Boutique hostel and café in Chiang Mai: curtained bunks, a female-only floor, free breakfast, and 4.9 stars on Google. Book on Booking.com, Agoda, Hostelworld, or Trip.com.', body)
+    return page('index', 'Red Panda Hostel &amp; Café · Chiang Mai', 'Boutique hostel and café in Chiang Mai: curtained bunks, a female-only floor, free breakfast, and 4.9 stars on Google. Book direct for the best price, at least 10% below Agoda and Booking.com.', body)
 
 def rooms():
     body = f'''
