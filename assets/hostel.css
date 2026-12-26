@@ -196,3 +196,9 @@ body.no-fab .book-fab{display:none}
 .bookbar-also{margin:10px 6px 0;text-align:center;font-size:13px;color:var(--muted)}
 .bookbar-also a{color:inherit;font-weight:700}
 .live-note{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:4px}
+
+.merch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;margin-top:36px}
+.merch{margin:0;background:var(--white);border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.merch img,.merch-noimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#EFE7DA}
+.merch-noimg{display:grid;place-items:center;font-weight:800;letter-spacing:-.01em;color:var(--walnut,#5D4A3A);font-size:20px}
+.merch figcaption{padding:12px 14px;font-weight:700;font-size:15px;line-height:1.3}
