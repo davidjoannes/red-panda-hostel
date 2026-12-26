@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261226n'
+VER = '20261226o'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -316,7 +316,7 @@ MERCH = [('Red panda plush #1', 'ตุ๊กตาเรดแพนด้า #
 
 def home():
     MERCH_CARDS = ''.join(
-        f'<figure class="merch">' + (f'<img src="{MERCH_IMG}{im}" alt="{a}" loading="lazy" decoding="async">' if im else '<div class="merch-noimg" aria-hidden="true">Red Panda</div>')
+        f'<figure class="goods">' + (f'<img src="{MERCH_IMG}{im}" alt="{a}" loading="lazy" decoding="async">' if im else '<div class="goods-noimg" aria-hidden="true">Red Panda</div>')
         + f'<figcaption>{t(a, b, c)}</figcaption></figure>' for a, b, c, im in MERCH)
     slides = ''.join(f'<picture style="--i:{i}"><source media="(max-width:700px)" srcset="images/{m}.jpg"><img src="images/{d}.jpg" alt="{alt}"{"" if i == 0 else " loading=" + chr(34) + "lazy" + chr(34)}></picture>' for i, (d, m, alt) in enumerate(SLIDES))
     marquee = ''.join(quote(r) for r in REVIEWS[:10])
@@ -377,7 +377,7 @@ def home():
 <div class="wrap">
 <div class="sec-head"><div><p class="eyebrow ink">{t("Red Panda goods", "ของที่ระลึกเรดแพนด้า", "红熊猫周边")}</p><h2 class="h-lg">{t('Take a little <span class="hl">Red Panda</span> home.', 'พา<span class="hl">เรดแพนด้า</span>กลับบ้าน', '把<span class="hl">红熊猫</span>带回家。')}</h2>
 <p class="lead">{t("Available for purchase at the hostel. Ask at the front desk.", "มีจำหน่ายที่โฮสเทล สอบถามได้ที่เคาน์เตอร์ต้อนรับ", "可在旅舍购买，请到前台咨询。")}</p></div></div>
-<div class="merch-grid">{MERCH_CARDS}</div>
+<div class="goods-grid">{MERCH_CARDS}</div>
 </div>
 </section>
 
