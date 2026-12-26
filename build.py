@@ -110,7 +110,7 @@ SCHEMA = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Hostel","name":"Red Panda Hostel & Café","image":"https://redpandahostel.com/images/exterior-evening.jpg","url":"https://redpandahostel.com/",
 "address":{"@type":"PostalAddress","streetAddress":"34/5 Hussadhisawee Road, Si Phum","addressLocality":"Mueang Chiang Mai","addressRegion":"Chiang Mai","postalCode":"50200","addressCountry":"TH"},
 "geo":{"@type":"GeoCoordinates","latitude":18.7988155,"longitude":98.9797444},
-"checkinTime":"14:00","checkoutTime":"12:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿480–฿800",
+"checkinTime":"14:00","checkoutTime":"12:00","email":"redpandahostel@gmail.com","telephone":"+66986808808","priceRange":"฿480–฿800","paymentAccepted":"Cash, Credit Card, Debit Card, Alipay, WeChat Pay, PromptPay","currenciesAccepted":"THB",
 "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Air conditioning","value":true},{"@type":"LocationFeatureSpecification","name":"Free parking","value":true}],
 "sameAs":["https://www.instagram.com/redpanda_hostel","https://www.facebook.com/redpandahostel"]}
 </script>'''
@@ -444,6 +444,7 @@ def rooms():
 <div class="feat"><h3>{t("Arriving late?", "มาถึงดึก?")}</h3><p>{t("Message us before 5 PM and we’ll get you in smoothly.", "ส่งข้อความหาเราก่อน 17:00 เราจะช่วยให้เข้าพักได้สะดวก")}</p></div>
 <div class="feat"><h3>{t("Free extras", "บริการฟรี")}</h3><p>{t("Breakfast, WiFi, towels, drinking water, lockers, luggage storage, and parking.", "อาหารเช้า WiFi ผ้าเช็ดตัว น้ำดื่ม ล็อกเกอร์ ฝากกระเป๋า และที่จอดรถ")}</p></div>
 <div class="feat"><h3>{t("House rules", "กฎของที่พัก")}</h3><p>{t("No smoking indoors, no pets, and no outside visitors upstairs, so everyone sleeps well.", "ห้ามสูบบุหรี่ในอาคาร ห้ามนำสัตว์เลี้ยง และห้ามบุคคลภายนอกขึ้นชั้นบน เพื่อให้ทุกคนพักผ่อนได้เต็มที่")}</p></div>
+<div class="feat"><h3>{t("Ways to pay", "ช่องทางชำระเงิน", "付款方式")}</h3><p>{t("Cash, credit and debit cards, Alipay, WeChat Pay, and Thai QR (PromptPay).", "เงินสด บัตรเครดิตและบัตรเดบิต Alipay WeChat Pay และสแกน QR ธนาคารไทย (พร้อมเพย์)", "现金、信用卡和借记卡、支付宝、微信支付，以及泰国银行二维码（PromptPay）。")}</p></div>
 <div class="feat"><h3>{t("Groups and teams", "กลุ่มและทีม")}</h3><p>{t("Booking a whole dorm or floor? Call or email us for group rates.", "ต้องการจองทั้งห้องหรือทั้งชั้น? โทรหรืออีเมลหาเราเพื่อขอราคากลุ่ม", "要包下整间宿舍或整层楼？请致电或发邮件询问团体价。")} <a href="tel:{PHONE_TEL}" style="color:var(--gold)">{PHONE}</a> · <a href="mailto:{EMAIL}" style="color:var(--gold)">{EMAIL}</a></p></div>
 </div>
 </div>
