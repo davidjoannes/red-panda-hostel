@@ -66,6 +66,8 @@ textarea:focus,input:focus{outline:2px solid var(--g);border-color:var(--g)}
 #pin{display:none;max-width:340px;margin:60px auto;text-align:center}
 #pin h2{font:800 30px/1 "Sofia Sans Condensed","Anuphan",sans-serif;text-transform:uppercase}
 #pin input{width:100%;font-size:26px;text-align:center;letter-spacing:8px;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+#alertBar{position:fixed;top:0;left:0;right:0;z-index:50;display:none;border:0;padding:16px 20px;font:800 20px/1.2 inherit;color:#fff;background:#C0392B;cursor:pointer;animation:rpPulse 1s ease-in-out infinite;text-align:center}
+@keyframes rpPulse{0%,100%{background:#C0392B}50%{background:#E67E22}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;display:none;z-index:20;max-width:90%;text-align:center}
 .spin{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
 @keyframes s{to{transform:rotate(360deg)}}
@@ -221,11 +223,31 @@ function paintSnd(){sndBtn.textContent=SND?'🔔':'🔕';}
 sndBtn.onclick=()=>{SND=!SND;try{localStorage.setItem('inboxsnd',SND?'on':'off')}catch(e){}paintSnd();if(SND)beep();};
 paintSnd();
 let AC=null;
-function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const now=AC.currentTime;
- [0,0.18].forEach((d,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=i?1320:880;
- g.gain.setValueAtTime(0.0001,now+d);g.gain.exponentialRampToValueAtTime(0.25,now+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,now+d+0.16);
- o.connect(g);g.connect(AC.destination);o.start(now+d);o.stop(now+d+0.18);});}catch(e){}}
-document.addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();}catch(e){}},{once:true});
+// Loud front-desk bell: bright strike with overtones, pushed through a compressor so it cuts through a noisy room.
+function bell(at,pitch){const o=[[1,1],[2.76,.5],[5.4,.25],[8.93,.12]];const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;
+ const master=AC.createGain();master.gain.value=1.0;comp.connect(master);master.connect(AC.destination);
+ o.forEach(([m,a])=>{const osc=AC.createOscillator(),g=AC.createGain();osc.type='sine';osc.frequency.value=pitch*m;
+  g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(a,at+0.008);g.gain.exponentialRampToValueAtTime(0.0001,at+1.6/m+0.4);
+  osc.connect(g);g.connect(comp);osc.start(at);osc.stop(at+2.2);});}
+function beep(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const now=AC.currentTime+0.02;
+ // ding-ding ... ding-ding (two pairs)
+ [0,0.32,1.1,1.42].forEach((d,i)=>bell(now+d,i%2?1568:1175));}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate([300,150,300,400,300,150,300]);}catch(e){}}
+document.addEventListener('click',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();}catch(e){}
+ try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission();}catch(e){}},{once:true});
+// ---- attention mode: banner + flashing tab title + repeat ding every 2 min until someone looks ----
+let ALERT=0,ALERT_T=null,FLASH_T=null;
+function sysNotify(n){try{if(window.Notification&&Notification.permission==='granted'&&document.visibilityState!=='visible'){
+ const x=new Notification(L==='th'?'ข้อความใหม่จากแขก':'New guest message',{body:(L==='th'?'มีข้อความรอตอบ ':'Waiting for a reply: ')+n,tag:'rp-inbox',renotify:true,requireInteraction:true});
+ x.onclick=()=>{window.focus();ackAlert();x.close();};}}catch(e){}}
+function showAlert(n){ALERT=n;let b=document.getElementById('alertBar');
+ if(!b){b=document.createElement('button');b.id='alertBar';b.onclick=ackAlert;document.body.appendChild(b);}
+ b.textContent=(L==='th'?'🔔 ข้อความใหม่จากแขก ':'🔔 New guest message ')+'('+n+') — '+(L==='th'?'แตะเพื่อดู':'tap to view');b.style.display='block';
+ clearInterval(FLASH_T);let on=false;FLASH_T=setInterval(()=>{on=!on;document.title=on?(L==='th'?'🔔 ข้อความใหม่!':'🔔 NEW MESSAGE!'):(todoCount()?'('+todoCount()+') ':'')+'Guest Inbox · Red Panda Hostel';},1000);
+ clearInterval(ALERT_T);ALERT_T=setInterval(()=>{if(ALERT&&SND)beep();},120000);
+ sysNotify(n);}
+function ackAlert(){ALERT=0;clearInterval(ALERT_T);clearInterval(FLASH_T);const b=document.getElementById('alertBar');if(b)b.style.display='none';setTitle();
+ try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}}
 let SEEN=null;
 function todoCount(){return ITEMS.filter(i=>i.status!=='replied'&&i.status!=='auto').length;}
 function setTitle(){const n=todoCount();document.title=(n?'('+n+') ':'')+'Guest Inbox · Red Panda Hostel';}
@@ -233,7 +255,7 @@ async function poll(){
  if(!PIN)return;
  try{const j=await api('list');const before=SEEN;ITEMS=j.items;
   const keys=new Set(ITEMS.filter(i=>i.status!=='replied'&&i.status!=='auto').map(i=>i.id+':'+i.at));
-  if(before){let fresh=0;keys.forEach(k=>{if(!before.has(k))fresh++;});if(fresh&&SND)beep();if(fresh)toast((L==='th'?'ข้อความใหม่ ':'New message ')+'('+fresh+')',4000);}
+  if(before){let fresh=0;keys.forEach(k=>{if(!before.has(k))fresh++;});if(fresh){if(SND)beep();showAlert(fresh+(ALERT||0));}}
   SEEN=keys;setTitle();
   if(document.getElementById('listView').style.display!=='none')renderList();
  }catch(e){}
@@ -241,6 +263,7 @@ async function poll(){
 setInterval(poll,60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')poll();});
 window.addEventListener('focus',poll);
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(ALERT&&document.visibilityState==='visible')setTimeout(()=>{if(ALERT)ackAlert();},8000);}));
 setTimeout(poll,4000);
 </script>
 </body>
