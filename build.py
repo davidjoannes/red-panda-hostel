@@ -51,6 +51,7 @@ def page(slug, title, desc, body, og='exterior-evening'):
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="facebook-domain-verification" content="1ppxxdyovyt1jkaozqh38qao5d59yz" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 {SEARCH if slug == "index" else ""}
