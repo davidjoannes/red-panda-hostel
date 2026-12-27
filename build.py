@@ -2,7 +2,7 @@
 import html, os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '20261226p'
+VER = '20261227a'
 
 from zh import ZH
 MISSING_ZH = set()
@@ -134,6 +134,7 @@ FOOTER = f'''<footer class="site-footer">
 <a href="reviews.html">{t("Reviews", "รีวิว")}</a><br>
 <a href="gallery.html">{t("Photos", "รูปภาพ")}</a><br>
 <a href="location.html">{t("Location", "ที่ตั้ง")}</a><br>
+<a href="privacy.html">{t("Privacy policy", "นโยบายความเป็นส่วนตัว", "Privacy policy")}</a><br>
 <a href="https://redpanda.business" target="_blank" rel="noopener">{t("Red Panda Café at the Fusion Center", "เรดแพนด้าคาเฟ่ ที่ฟิวชั่นเซ็นเตอร์")}</a>
 </div>
 </div>
@@ -686,10 +687,60 @@ def beds():
 {BEDS_JS}'''
     return page('beds', 'Bunk guide · Red Panda Hostel &amp; Café, Chiang Mai', 'See our Chiang Mai dorms in 3D and check which bed letters are top or bottom bunks.', body, og='dorm-bunks')
 
+def privacy():
+    S = [
+      ('who', 'Who we are', 'เราคือใคร',
+       '<p>Red Panda Hostel &amp; Café, 34/5 Hussadhisawee Road, Si Phum, Mueang Chiang Mai 50200, Thailand, is run by Fusion Global Co., Ltd. This policy explains what personal information we collect from guests and people who contact us, how we use it, and the choices you have. Questions? Email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> or call ' + PHONE + '.</p>',
+       '<p>เรดแพนด้า โฮสเทลแอนด์คาเฟ่ เลขที่ 34/5 ถนนหัสดิเสวี ต.ศรีภูมิ อ.เมืองเชียงใหม่ 50200 ดำเนินการโดย บริษัท ฟิวชั่น โกลบอล จำกัด นโยบายนี้อธิบายว่าเราเก็บข้อมูลส่วนบุคคลอะไรจากแขกและผู้ที่ติดต่อเรา ใช้อย่างไร และคุณมีสิทธิ์เลือกอะไรบ้าง มีคำถามติดต่อ <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> หรือโทร ' + PHONE + '</p>'),
+      ('collect', 'What we collect', 'ข้อมูลที่เราเก็บ',
+       '<ul><li><b>Booking details:</b> your name, email, phone number, stay dates, room, and special requests, from our website booking engine or from the booking site you used (Booking.com, Agoda, Trip.com, Hotels.com, or Hostelworld).</li><li><b>Messages:</b> what you send us by email, through booking sites, on Facebook Messenger, on Instagram Direct, or on WhatsApp, along with your name or username on that service.</li><li><b>Check-in details:</b> passport or ID details, nationality, and arrival information, which Thai law requires us to report to Immigration (form TM30).</li><li><b>Payments:</b> handled by our payment providers (such as Stripe for online bookings). We see the amount and the last digits of your card, never the full card number.</li></ul>',
+       '<ul><li><b>ข้อมูลการจอง:</b> ชื่อ อีเมล เบอร์โทร วันที่เข้าพัก ห้อง และคำขอพิเศษ จากระบบจองบนเว็บไซต์ของเรา หรือเว็บไซต์จองที่คุณใช้ (Booking.com, Agoda, Trip.com, Hotels.com หรือ Hostelworld)</li><li><b>ข้อความ:</b> สิ่งที่คุณส่งถึงเราทางอีเมล ผ่านเว็บไซต์จอง Facebook Messenger, Instagram Direct หรือ WhatsApp รวมถึงชื่อหรือชื่อผู้ใช้ของคุณในบริการนั้น</li><li><b>ข้อมูลเช็คอิน:</b> ข้อมูลหนังสือเดินทางหรือบัตรประชาชน สัญชาติ และข้อมูลการเดินทางมาถึง ซึ่งกฎหมายไทยกำหนดให้เราแจ้งตรวจคนเข้าเมือง (แบบ ตม.30)</li><li><b>การชำระเงิน:</b> ดำเนินการโดยผู้ให้บริการชำระเงิน (เช่น Stripe สำหรับการจองออนไลน์) เราเห็นเพียงยอดเงินและเลขท้ายบัตร ไม่เห็นเลขบัตรเต็ม</li></ul>'),
+      ('use', 'How we use it', 'เราใช้ข้อมูลอย่างไร',
+       '<p>We use your information only to run your stay: to confirm and manage bookings, answer your questions, check you in, meet Thai legal reporting rules, take payment, and keep guests and staff safe. We do not sell your information, and we do not use your messages for advertising.</p><p><b>AI-drafted replies.</b> To answer quickly, our staff inbox uses an AI service (Claude, from Anthropic) to read new guest messages and suggest a reply based on our hostel information. Only the conversation it is answering is sent. Staff review the replies, and simple factual answers may be sent automatically.</p>',
+       '<p>เราใช้ข้อมูลของคุณเพื่อการเข้าพักเท่านั้น ได้แก่ ยืนยันและจัดการการจอง ตอบคำถาม เช็คอิน ปฏิบัติตามกฎหมายไทยเรื่องการแจ้งข้อมูล รับชำระเงิน และดูแลความปลอดภัยของแขกและพนักงาน เราไม่ขายข้อมูลของคุณ และไม่ใช้ข้อความของคุณเพื่อการโฆษณา</p><p><b>คำตอบที่ร่างโดย AI</b> เพื่อตอบได้รวดเร็ว กล่องข้อความของทีมงานใช้บริการ AI (Claude จาก Anthropic) อ่านข้อความใหม่ของแขกและร่างคำตอบจากข้อมูลของโฮสเทล โดยส่งเฉพาะบทสนทนาที่กำลังตอบเท่านั้น ทีมงานตรวจคำตอบ และคำตอบข้อเท็จจริงง่าย ๆ อาจส่งอัตโนมัติ</p>'),
+      ('meta', 'Facebook and Instagram messages', 'ข้อความ Facebook และ Instagram',
+       '<p>When you message the Red Panda Hostel Facebook Page or Instagram account, Meta shares that conversation with us, along with your name or username and profile picture. We use it only to reply to you, show it to our staff in our private guest inbox, and draft replies as described above. We do not use it for anything else or share it with anyone outside the services listed below.</p>',
+       '<p>เมื่อคุณส่งข้อความถึงเพจ Facebook หรือบัญชี Instagram ของเรดแพนด้า โฮสเทล Meta จะแบ่งปันบทสนทนานั้นกับเรา พร้อมชื่อหรือชื่อผู้ใช้และรูปโปรไฟล์ของคุณ เราใช้เพื่อตอบคุณ แสดงให้ทีมงานในกล่องข้อความส่วนตัว และร่างคำตอบตามที่อธิบายข้างต้นเท่านั้น ไม่ใช้เพื่อการอื่นหรือแบ่งปันกับผู้อื่นนอกเหนือจากบริการด้านล่าง</p>'),
+      ('share', 'Who we share it with', 'เราแบ่งปันข้อมูลกับใคร',
+       '<p>We share information only with the services that help us run the hostel: our booking system (eZee by Yanolja Cloud Solution), Google (email and storage), Meta (Facebook and Instagram), Anthropic (AI drafts), our payment providers, and the booking site you booked through. We share check-in details with Thai Immigration because the law requires it, and with authorities when legally required.</p>',
+       '<p>เราแบ่งปันข้อมูลเฉพาะกับบริการที่ช่วยดำเนินงานโฮสเทล ได้แก่ ระบบจอง (eZee โดย Yanolja Cloud Solution), Google (อีเมลและการจัดเก็บ), Meta (Facebook และ Instagram), Anthropic (ร่างคำตอบด้วย AI), ผู้ให้บริการชำระเงิน และเว็บไซต์จองที่คุณใช้ เราแจ้งข้อมูลเช็คอินกับตรวจคนเข้าเมืองตามที่กฎหมายกำหนด และกับหน่วยงานราชการเมื่อกฎหมายบังคับ</p>'),
+      ('keep', 'How long we keep it', 'เราเก็บข้อมูลนานเท่าไร',
+       '<p>We keep messages and booking details only as long as we need them to look after your stay and answer follow-up questions. The AI working notes in our staff inbox are deleted after about 25 days. Booking, tax, and check-in records are kept as long as Thai law requires.</p>',
+       '<p>เราเก็บข้อความและข้อมูลการจองเท่าที่จำเป็นเพื่อดูแลการเข้าพักและตอบคำถามต่อเนื่องเท่านั้น บันทึกการทำงานของ AI ในกล่องข้อความทีมงานจะถูกลบหลังประมาณ 25 วัน ข้อมูลการจอง ภาษี และการเช็คอินเก็บตามระยะเวลาที่กฎหมายไทยกำหนด</p>'),
+      ('rights', 'Your rights', 'สิทธิ์ของคุณ',
+       '<p>Under Thailand\'s Personal Data Protection Act (PDPA), you can ask to see the information we hold about you, correct it, or have it deleted, unless we must keep it by law. You can also object to how we use it or withdraw consent. Email us and we will reply within 30 days.</p>',
+       '<p>ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล (PDPA) คุณขอดูข้อมูลที่เรามีเกี่ยวกับคุณ ขอแก้ไข หรือขอให้ลบได้ เว้นแต่กฎหมายกำหนดให้เราต้องเก็บไว้ คุณยังคัดค้านการใช้ข้อมูลหรือถอนความยินยอมได้ ส่งอีเมลถึงเรา แล้วเราจะตอบภายใน 30 วัน</p>'),
+      ('delete', 'How to delete your data', 'วิธีขอลบข้อมูล',
+       '<p>To delete your messages and personal information, email <a href="mailto:' + EMAIL + '?subject=Delete%20my%20data">' + EMAIL + '</a> with the subject "Delete my data". Tell us your name and how you contacted us (for example, your Facebook name or Instagram username, or your booking number). We will delete it within 30 days and confirm by email. You can also delete the conversation on your side in Messenger or Instagram at any time, and remove our access in your Facebook or Instagram settings.</p>',
+       '<p>หากต้องการลบข้อความและข้อมูลส่วนบุคคล ส่งอีเมลถึง <a href="mailto:' + EMAIL + '?subject=Delete%20my%20data">' + EMAIL + '</a> หัวข้อ "Delete my data" แจ้งชื่อและช่องทางที่คุณติดต่อเรา (เช่น ชื่อ Facebook ชื่อผู้ใช้ Instagram หรือหมายเลขการจอง) เราจะลบภายใน 30 วันและยืนยันทางอีเมล คุณยังลบบทสนทนาฝั่งคุณใน Messenger หรือ Instagram ได้ทุกเมื่อ</p>'),
+      ('changes', 'Changes to this policy', 'การเปลี่ยนแปลงนโยบาย',
+       '<p>If we change this policy, we will update this page and the date below.</p>',
+       '<p>หากเราเปลี่ยนแปลงนโยบายนี้ เราจะปรับปรุงหน้านี้และวันที่ด้านล่าง</p>'),
+    ]
+    secs = '\n'.join(f'<h2 id="{k}" class="h-md" style="margin:44px 0 12px">{t(h, hth, h)}</h2>\n<div class="pp">{t(b, bth, b)}</div>' for k, h, hth, b, bth in S)
+    body = f'''
+<section class="page-hero dark" style="padding-bottom:56px">
+<div class="wrap">
+<p class="eyebrow">{t("Red Panda Hostel &amp; Café", "เรดแพนด้า โฮสเทลแอนด์คาเฟ่", "Red Panda Hostel &amp; Café")}</p>
+<h1 class="h-xl">{t('Privacy <span class="hl">policy.</span>', 'นโยบาย<span class="hl">ความเป็นส่วนตัว</span>', 'Privacy <span class="hl">policy.</span>')}</h1>
+<p class="lead" style="margin:22px 0 0">{t("How we look after the information you share with us.", "วิธีที่เราดูแลข้อมูลที่คุณแบ่งปันกับเรา", "How we look after the information you share with us.")}</p>
+</div>
+</section>
+<section class="section" style="padding-top:24px">
+<div class="wrap" style="max-width:760px">
+{secs}
+<p class="updated" style="margin-top:44px">{t("Last updated December 27, 2026", "ปรับปรุงล่าสุด 27 ธันวาคม 2569", "Last updated December 27, 2026")}</p>
+</div>
+</section>
+<style>
+.pp p{{margin:0 0 14px;line-height:1.7}}.pp ul{{margin:0 0 14px;padding-left:22px;line-height:1.7}}.pp li{{margin:0 0 8px}}.pp a{{text-decoration:underline}}
+</style>'''
+    return page('privacy', 'Privacy policy · Red Panda Hostel &amp; Café, Chiang Mai', 'How Red Panda Hostel &amp; Café in Chiang Mai collects, uses, and protects guest information, and how to delete your data.', body)
+
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5D6A54"/><path d="M18 46V18h15a9 9 0 0 1 0 18h-6v10z" fill="#FFF8EC"/><circle cx="46.5" cy="44.5" r="5" fill="#F5C518"/></svg>'
 
 if __name__ == '__main__':
-    for name, fn in [('index', home), ('rooms', rooms), ('reviews', reviews), ('gallery', gallery), ('location', location), ('wrg', wrg), ('beds', beds)]:
+    for name, fn in [('index', home), ('rooms', rooms), ('reviews', reviews), ('gallery', gallery), ('location', location), ('wrg', wrg), ('beds', beds), ('privacy', privacy)]:
         open(os.path.join(OUT, name + '.html'), 'w').write(fn())
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     if MISSING_ZH: print('missing Chinese:', len(MISSING_ZH), sorted(MISSING_ZH)[:10])
