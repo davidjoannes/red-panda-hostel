@@ -73,6 +73,31 @@ textarea:focus,input:focus{outline:2px solid var(--g);border-color:var(--g)}
 @keyframes s{to{transform:rotate(360deg)}}
 .loading{text-align:center;color:var(--mute);padding:30px}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
+
+/* breakfast sidebar */
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;padding:0 12px}
+.wrap main{max-width:none;margin:0;padding:12px 0 120px}
+#bf{position:sticky;top:76px;margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;max-height:calc(100vh - 92px);overflow:auto}
+@media(max-width:1000px){.wrap{display:block}#bf{position:static;max-height:none;margin:0 0 120px}.wrap main{padding-bottom:12px}}
+#bf h3{margin:0;font:800 22px/1.1 "Sofia Sans Condensed","Anuphan",sans-serif;text-transform:uppercase}
+.bfsub{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.bfnote{font-size:13px;background:#e2ecd9;color:var(--g2);border-radius:10px;padding:6px 9px;margin:0 0 8px;font-weight:600}
+.bfnote.closed{background:#fde9c8;color:#8a5a00}
+.bfcount{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.bfcount span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#f0ede6}
+.bfr{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:7px 2px;cursor:pointer}
+.bfr .row{gap:6px}.bfb{font:800 16px/1 "Sofia Sans Condensed",sans-serif;min-width:44px}
+.bfn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.bfm{font-size:12px;color:var(--mute);margin:2px 0 0 50px}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.chip.inc{background:#e2ecd9;color:var(--g2)}.chip.paid{background:#d6ecdc;color:var(--ok)}.chip.no{background:#f4f2ec;color:#999}
+.bfe{background:#f8f6f0;border-radius:12px;padding:8px;margin:4px 0 8px}
+.bfe label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:6px 0 2px}
+.bfe select,.bfe input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;background:#fff;font-size:14px}
+.bfe .ck{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);margin:6px 0 0}
+.bfe .btns{margin-top:8px}.bfe .btn{padding:9px 12px;font-size:14px}
+.bfk{font-size:13px;margin-top:10px;border-top:2px solid var(--line);padding-top:8px}
+.bfk b{display:block;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -91,13 +116,14 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
   <p id="pinErr" style="color:var(--warn);font-weight:600"></p>
 </div>
 
-<main>
+<div class="wrap"><main>
   <section id="listView">
     <div class="tabs" id="tabs"></div>
     <div id="list"><div class="loading"><span class="spin"></span></div></div>
   </section>
   <section id="detail"></section>
 </main>
+<aside id="bf"></aside></div>
 <div id="toast"></div>
 <footer data-t="foot"></footer>
 
@@ -169,7 +195,7 @@ function renderList(){
 async function load(){
  if(!PIN)return askPin();
  $('#list').innerHTML='<div class="loading"><span class="spin"></span></div>';
- try{const j=await api('list');ITEMS=j.items;renderList();if(typeof setTitle==='function')setTitle();}
+ try{const j=await api('list');ITEMS=j.items;renderList();if(typeof bfLoad==='function')bfLoad();if(typeof setTitle==='function')setTitle();}
  catch(e){if(e.message!=='pin')$('#list').innerHTML=`<div class="empty">${esc(t('err')+e.message)}</div>`;}
 }
 $('#refresh').onclick=()=>{if($('#detail').style.display==='block'&&CUR)open(CUR.id);else load();};
@@ -266,6 +292,59 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('focus',poll);
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(ALERT&&document.visibilityState==='visible')setTimeout(()=>{if(ALERT)ackAlert();},8000);}));
 setTimeout(poll,4000);
+</script>
+
+<script>
+// ---- breakfast sidebar (bed list from eZee's 8 AM email; staff add menu + paid) ----
+const BFM={eggs:['Sunny side up','Scrambled egg','Omelette','Fried egg','Boiled egg','Creamy omelette'],
+ toast:['Butter','Honey','Strawberry jam','Peanut butter'],cereal:['Cornflakes','Cocoa cereals','Honey cereals'],
+ drink:['Jasmine tea','Thai black tea','Orange juice'],milk:['Fresh milk','Oat milk']};
+const BFT={th:{t:'อาหารเช้า',tmr:'พรุ่งนี้เช้า',today:'เช้านี้',close:'ปิดรับออเดอร์ 21:00',closed:'ปิดรับแล้ว: รายการนี้สำหรับครัว',
+  free:'ก่อน 10 ม.ค. อาหารเช้ารวมสำหรับทุกคน',inc:'รวมแล้ว',paid:'จ่ายแล้ว',no:'ยังไม่ซื้อ',ord:'สั่งแล้ว',add:'+ เพิ่มแขก',
+  bed:'เตียง',name:'ชื่อ',eggs:'ไข่',saus:'ไส้กรอก',toast:'ขนมปัง',cereal:'ซีเรียล',drink:'เครื่องดื่ม',milk:'นม',apple:'แอปเปิ้ล',
+  paidQ:'จ่าย ฿150 แล้ว',save:'บันทึก',cancel:'ยกเลิก',remove:'ลบ',none:'—',kitchen:'สรุปสำหรับครัว',rep:'รายชื่อจาก eZee',noRep:'ยังไม่มีรายชื่อจาก eZee วันนี้'},
+ en:{t:'Breakfast',tmr:'Tomorrow morning',today:'This morning',close:'Orders close 9 PM',closed:'Orders closed: this is the kitchen list',
+  free:'Until Jan 10 breakfast is included for everyone',inc:'Included',paid:'Paid',no:'Not bought',ord:'Ordered',add:'+ Add guest',
+  bed:'Bed',name:'Name',eggs:'Eggs',saus:'Sausages',toast:'Toast',cereal:'Cereal',drink:'Drink',milk:'Milk',apple:'Apple',
+  paidQ:'Paid ฿150',save:'Save',cancel:'Cancel',remove:'Remove',none:'—',kitchen:'Kitchen totals',rep:'Guest list from eZee',noRep:'No guest list from eZee yet today'}};
+const bt=k=>BFT[L][k]||k;
+let BF=null,BFOPEN=null;
+const bfOpt=(k,cur)=>`<option value="">${bt('none')}</option>`+BFM[k].map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('');
+function bfParse(m){const o={};String(m||'').split(' · ').forEach(p=>{for(const k in BFM)if(BFM[k].includes(p))o[k]=p;if(p==='Sausages')o.saus=1;if(p==='Apple')o.apple=1;});return o;}
+function bfEditor(g){const o=bfParse(g&&g.menu),isNew=!g;
+ return `<div class="bfe">${isNew?`<label>${bt('bed')}</label><input type="text" id="bfBed" placeholder="202F"><label>${bt('name')}</label><input type="text" id="bfName">`:''}
+ ${['eggs','toast','cereal','drink','milk'].map(k=>`<label>${bt(k)}</label><select id="bf_${k}">${bfOpt(k,o[k])}</select>`).join('')}
+ <div class="ck"><input type="checkbox" id="bf_saus" ${o.saus?'checked':''}> ${bt('saus')}</div>
+ <div class="ck"><input type="checkbox" id="bf_apple" ${o.apple?'checked':''}> ${bt('apple')}</div>
+ ${g&&g.abf?'':`<div class="ck"><input type="checkbox" id="bf_paid" ${g&&g.paid?'checked':''}> ${bt('paidQ')}</div>`}
+ <div class="btns"><button class="btn send" id="bfSave">${bt('save')}</button><button class="btn ghost" id="bfCancel">${bt('cancel')}</button>${g&&g.extra?`<button class="btn ghost" id="bfDel">${bt('remove')}</button>`:''}</div></div>`;}
+function bfMenu(){const v=k=>($('#bf_'+k)||{}).value||'';return [v('eggs'),$('#bf_saus')&&$('#bf_saus').checked?'Sausages':'',v('toast'),v('cereal'),v('drink'),v('milk'),$('#bf_apple')&&$('#bf_apple').checked?'Apple':''].filter(Boolean).join(' · ');}
+function renderBF(){const el=$('#bf');if(!el)return;if(!BF){el.innerHTML=`<h3>🍳 ${bt('t')}</h3><div class="loading"><span class="spin"></span></div>`;return;}
+ const d=new Date(BF.date+'T00:00:00'),ds=d.toLocaleDateString(L==='th'?'th-TH':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+ const G=BF.guests,inc=G.filter(g=>g.abf).length,paid=G.filter(g=>!g.abf&&g.paid).length,no=G.length-inc-paid,ord=G.filter(g=>g.menu).length;
+ const tot={};G.forEach(g=>String(g.menu||'').split(' · ').filter(Boolean).forEach(p=>tot[p]=(tot[p]||0)+1));
+ el.innerHTML=`<h3>🍳 ${bt('t')}</h3><div class="bfsub">${BF.morning?bt('today'):bt('tmr')} · ${esc(ds)}</div>
+ ${BF.free?`<div class="bfnote">${bt('free')}</div>`:''}<div class="bfnote ${BF.closed?'closed':''}">${BF.closed?bt('closed'):BF.morning?'':bt('close')}</div>
+ <div class="bfcount"><span>${bt('inc')} ${inc}</span>${BF.free?'':`<span>${bt('paid')} ${paid}</span><span>${bt('no')} ${no}</span>`}<span>${bt('ord')} ${ord}</span></div>
+ ${G.length?'':`<div class="bfsub">${bt('noRep')}</div>`}
+ ${G.map(g=>`<button class="bfr" data-k="${esc(g.key)}"><div class="row"><span class="bfb">${esc(g.bed)}</span><span class="bfn">${esc(g.name)}</span>
+  <span class="chip ${g.abf?'inc':g.paid?'paid':'no'}">${g.abf?bt('inc'):g.paid?bt('paid')+' ✓':bt('no')}</span></div>${g.menu?`<div class="bfm">${esc(g.menu)}</div>`:''}</button>
+  ${BFOPEN===g.key?bfEditor(g):''}`).join('')}
+ ${BFOPEN==='new'?bfEditor(null):`<div class="btns"><button class="btn ghost" id="bfAdd" style="width:100%">${bt('add')}</button></div>`}
+ ${Object.keys(tot).length?`<div class="bfk"><b>${bt('kitchen')}</b>${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,n])=>esc(k)+' ×'+n).join('<br>')}</div>`:''}
+ <div class="bfsub" style="margin-top:8px">${bt('rep')}: ${esc(BF.report||'—')}</div>`;
+ el.querySelectorAll('.bfr').forEach(b=>b.onclick=()=>{BFOPEN=BFOPEN===b.dataset.k?null:b.dataset.k;renderBF();});
+ const add=$('#bfAdd');if(add)add.onclick=()=>{BFOPEN='new';renderBF();const i=$('#bfBed');if(i)i.focus();};
+ const c=$('#bfCancel');if(c)c.onclick=()=>{BFOPEN=null;renderBF();};
+ const del=$('#bfDel');if(del)del.onclick=()=>bfSave({key:BFOPEN,remove:true});
+ const sv=$('#bfSave');if(sv)sv.onclick=()=>{const p=$('#bf_paid');
+  if(BFOPEN==='new'){const bed=$('#bfBed').value.trim();if(!bed)return $('#bfBed').focus();bfSave({add:{bed,name:$('#bfName').value.trim(),menu:bfMenu(),paid:p?p.checked:false}});}
+  else{const x={key:BFOPEN,menu:bfMenu()};if(p)x.paid=p.checked;bfSave(x);}};
+}
+async function bfSave(x){try{const j=await api('bfset',x);BF=j.bf;BFOPEN=null;renderBF();toast('✓');}catch(e){if(e.message!=='pin')toast(t('err')+e.message,5000);}}
+async function bfLoad(){if(!PIN||BFOPEN)return;try{const j=await api('bf');BF=j.bf;renderBF();}catch(e){}}
+renderBF();bfLoad();setInterval(bfLoad,120000);
+const _paint=paint;paint=function(){_paint();renderBF();};
 </script>
 </body>
 </html>
