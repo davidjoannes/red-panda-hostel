@@ -108,7 +108,7 @@ const T={
   todo:'ต้องตอบ',staff:'ต้องให้พนักงานดู',replied:'ตอบแล้ว',all:'ทั้งหมด',
   s_new:'ใหม่',s_draft:'AI ร่างแล้ว',s_staff:'ต้องให้พนักงานดู',s_replied:'ตอบแล้ว',s_auto:'AI ส่งแล้ว',
   empty:'ไม่มีข้อความ 🎉',back:'← กลับ',older:'ดูข้อความก่อนหน้า',guest:'แขก',hostel:'โฮสเทล',
-  latest:'ข้อความล่าสุดจากแขก',th:'แปลไทย',reply:'คำตอบ (แก้ไขได้ก่อนส่ง)',replyTh:'คำแปลภาษาไทยของคำตอบ AI',
+  latest:'ข้อความล่าสุดจากแขก',th:'แปลไทย',reply:'คำตอบ (แก้ไขได้ก่อนส่ง)',replyTh:'คำแปลภาษาไทยของคำตอบ AI',en:'English',replyEn:'English translation of the AI reply',
   send:'ส่งถึงแขก',rewrite:'ให้ AI เขียนใหม่',notePh:'บอก AI ว่าจะตอบอะไร เช่น "ฝากกระเป๋าได้ฟรี"',done:'ไม่ต้องตอบ',
   sending:'กำลังส่ง…',sent:'ส่งแล้ว ✓',thinking:'AI กำลังเขียน…',confirm:'ส่งข้อความนี้ถึงแขกทาง {ota}?',
   err:'มีปัญหา: ',noReply:'ข้อความนี้ไม่ต้องตอบ (เช่น "OK" หรือ "ขอบคุณ")',markedDone:'ทำเครื่องหมายว่าเสร็จแล้ว',
@@ -117,7 +117,7 @@ const T={
   todo:'To reply',staff:'Needs staff',replied:'Replied',all:'All',
   s_new:'New',s_draft:'AI draft',s_staff:'Needs staff',s_replied:'Replied',s_auto:'AI sent',
   empty:'Nothing here 🎉',back:'← Back',older:'Show earlier messages',guest:'Guest',hostel:'Hostel',
-  latest:'Latest guest message',th:'Thai',reply:'Reply (edit before sending)',replyTh:'Thai translation of the AI reply',
+  latest:'Latest guest message',th:'Thai',reply:'Reply (edit before sending)',replyTh:'Thai translation of the AI reply',en:'English',replyEn:'English translation of the AI reply',
   send:'Send to guest',rewrite:'AI rewrite',notePh:'Tell the AI what to say, e.g. "luggage storage is free"',done:'No reply needed',
   sending:'Sending…',sent:'Sent ✓',thinking:'AI is writing…',confirm:'Send this reply to the guest on {ota}?',
   err:'Problem: ',noReply:'This message needs no reply (e.g. "OK" or "thanks").',markedDone:'Marked as done',
@@ -187,7 +187,7 @@ function showThread(th){
  const ms=th.messages||[],lastG=[...ms].reverse().findIndex(m=>!m.fromHostel),li=lastG<0?-1:ms.length-1-lastG;
  const older=ms.slice(0,Math.max(0,li)),rest=ms.slice(Math.max(0,li));
  const bub=(m,i)=>{const latest=!m.fromHostel&&ms.indexOf(m)===li&&th.latest&&th.latest.text;
-  return `<div class="msg ${m.fromHostel?'h':''} ${latest?'latest':''}"><small>${m.fromHostel?t('hostel'):t('guest')} · ${new Date(m.at).toLocaleString(L==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${latest?' · <b>'+t('latest')+'</b>':''}</small>${esc(latest?th.latest.text:m.text)}${latest&&th.latest.th&&L==='th'?`<div class="th"><b>${t('th')}:</b> ${esc(th.latest.th)}</div>`:''}</div>`;};
+  return `<div class="msg ${m.fromHostel?'h':''} ${latest?'latest':''}"><small>${m.fromHostel?t('hostel'):t('guest')} · ${new Date(m.at).toLocaleString(L==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${latest?' · <b>'+t('latest')+'</b>':''}</small>${esc(latest?th.latest.text:m.text)}${latest&&th.latest.th&&L==='th'?`<div class="th"><b>${t('th')}:</b> ${esc(th.latest.th)}</div>`:''}${latest&&th.latest.en&&L!=='th'?`<div class="th"><b>${t('en')}:</b> ${esc(th.latest.en)}</div>`:''}</div>`;};
  const d=$('#detail');
  d.innerHTML=`<button class="back">${t('back')}</button>
  <div class="dhead"><span class="ota ${th.ota}">${esc(th.ota)}</span><h2>${esc(th.guest||th.subject)}</h2><span class="stay">${esc(th.stay)}</span></div>
@@ -200,6 +200,7 @@ function showThread(th){
   ${!th.reply&&th.latest?`<div class="thr">${t('noReply')}</div>`:''}
   <textarea id="reply">${esc(th.reply)}</textarea>
   ${th.reply_th&&L==='th'?`<div class="thr"><b>${t('replyTh')}:</b>\n${esc(th.reply_th)}</div>`:''}
+  ${th.reply_en&&L!=='th'?`<div class="thr"><b>${t('replyEn')}:</b>\n${esc(th.reply_en)}</div>`:''}
   <div class="note"><input id="note" placeholder="${esc(t('notePh'))}"><button class="btn ghost" id="rw">${t('rewrite')}</button></div>
   <div class="btns"><button class="btn send" id="send">${t('send')}</button><button class="btn ghost" id="done">${t('done')}</button></div>
  </div>`;
