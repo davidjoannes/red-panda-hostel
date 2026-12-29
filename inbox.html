@@ -78,7 +78,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
 .arrtabs{display:flex;gap:6px;margin:4px 0 6px}.arrtabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;color:var(--mute)}.arrtabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip.t{background:#dfe8f7;color:#2a4f8f}.chip.q{background:#fde9c8;color:#8a5a00}
 .arrbox{border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px}
-.arre{display:flex;gap:6px;margin:4px 0 8px}.arre input{flex:1;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px}.arre .btn{padding:7px 10px;font-size:13px}
+.arre{display:flex;gap:6px;margin:4px 0 8px}.arre select{flex:1;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px}.arre .btn{padding:7px 10px;font-size:13px}
 .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;padding:0 12px}
 .wrap main{max-width:none;margin:0;padding:12px 0 120px}
 #bf{position:sticky;top:76px;margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;max-height:calc(100vh - 92px);overflow:auto}
@@ -313,6 +313,7 @@ const BFT={th:{t:'อาหารเช้า',tmr:'พรุ่งนี้เ�
   paidQ:'Paid ฿150',save:'Save',cancel:'Cancel',remove:'Remove',none:'—',kitchen:'Kitchen totals',rep:'Guest list from eZee',noRep:'No guest list from eZee yet today',arr:'Arrivals',aToday:'Today',aTmr:'Tomorrow',aNone:'No arrivals',aHint:'Time the guest told us · ? = no answer yet',aSet:'Set time',aClear:'Clear'}};
 const bt=k=>BFT[L][k]||k;
 let BF=null,BFOPEN=null,ARRDAY='today',ARROPEN=null;
+function arrOpts(cur){const c=/^\d\d:\d\d$/.test(cur)?cur:'14:00';let o='';for(let i=0;i<96;i++){const h=String((i/4|0)).padStart(2,'0'),m=String(i%4*15).padStart(2,'0'),v=h+':'+m;o+=`<option ${v===c?'selected':''}>${v}</option>`;}return o;}
 const bfOpt=(k,cur)=>`<option value="">${bt('none')}</option>`+BFM[k].map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('');
 function bfParse(m){const o={};String(m||'').split(' · ').forEach(p=>{for(const k in BFM)if(BFM[k].includes(p))o[k]=p;if(p==='Sausages')o.saus=1;if(p==='Apple')o.apple=1;});return o;}
 function bfEditor(g){const o=bfParse(g&&g.menu),isNew=!g;
@@ -330,8 +331,8 @@ function renderBF(){const el=$('#bf');if(!el)return;if(!BF){el.innerHTML=`<h3>�
  const AR=(BF.arr&&BF.arr[ARRDAY])||[];
  const arrHtml=`<div class="arrbox"><h3>🛬 ${bt('arr')}</h3><div class="arrtabs"><button data-d="today" class="${ARRDAY==='today'?'on':''}">${bt('aToday')} ${(BF.arr&&BF.arr.today||[]).length}</button><button data-d="tomorrow" class="${ARRDAY==='tomorrow'?'on':''}">${bt('aTmr')} ${(BF.arr&&BF.arr.tomorrow||[]).length}</button></div>
  <div class="bfsub">${bt('aHint')}</div>${AR.length?'':`<div class="bfsub">${bt('aNone')}</div>`}
- ${AR.map((g,i)=>`<button class="bfr arr" data-i="${i}"><div class="row"><span class="bfb">${esc(g.bed)}</span><span class="bfn">${esc(g.name)}</span><span class="chip ${g.t?'t':'q'}">${g.t?esc(g.t):'?'}</span></div></button>
- ${ARROPEN===ARRDAY+i?`<div class="arre"><input type="time" id="arrT" value="${esc(/^\d\d:\d\d$/.test(g.t)?g.t:'')}"><button class="btn send" id="arrSave">${bt('aSet')}</button>${g.t?`<button class="btn ghost" id="arrClr">${bt('aClear')}</button>`:''}</div>`:''}`).join('')}</div>`;
+ ${AR.map((g,i)=>`<button class="bfr arr" data-i="${i}"><div class="row"><span class="bfb">${esc(g.bed)}</span><span class="bfn">${esc(g.name)}</span><span class="chip ${g.t?'t':'q'}">${g.t?esc(g.t):'?'}</span></div>${g.t?'':`<div class="bfm">${esc(g.src||'')} · ${esc(g.res||'')}</div>`}</button>
+ ${ARROPEN===ARRDAY+i?`<div class="arre"><select id="arrT">${arrOpts(g.t)}</select><button class="btn send" id="arrSave">${bt('aSet')}</button>${g.t?`<button class="btn ghost" id="arrClr">${bt('aClear')}</button>`:''}</div>`:''}`).join('')}</div>`;
  el.innerHTML=arrHtml+`<h3>🍳 ${bt('t')}</h3><div class="bfsub">${BF.morning?bt('today'):bt('tmr')} · ${esc(ds)}</div>
  ${BF.free?`<div class="bfnote">${bt('free')}</div>`:''}<div class="bfnote ${BF.closed?'closed':''}">${BF.closed?bt('closed'):BF.morning?'':bt('close')}</div>
  <div class="bfcount"><span>${bt('inc')} ${inc}</span>${BF.free?'':`<span>${bt('paid')} ${paid}</span><span>${bt('no')} ${no}</span>`}<span>${bt('ord')} ${ord}</span></div>
