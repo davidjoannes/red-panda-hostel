@@ -607,6 +607,7 @@ def wrg():
 <p class="eyebrow">{t("WRG staff only", "สำหรับทีมงาน WRG เท่านั้น")}</p>
 <h1 class="h-xl">{t('Request a <span class="hl">team stay.</span>', 'ขอจอง<span class="hl">ที่พักสำหรับทีม</span>')}</h1>
 <p class="lead" style="margin:22px 0 0">{t("Pick the team, then send the dates and how many women and men. The hostel blocks the beds and invoices WRG after the stay, so there is nothing to pay now.", "ส่งชื่อทีม วันที่ และจำนวนผู้หญิงและผู้ชาย โฮสเทลจะบล็อกเตียงไว้และออกใบแจ้งหนี้ให้ WRG หลังเข้าพัก ไม่ต้องชำระเงินตอนนี้")}</p>
+<p class="lead" style="margin:14px 0 0"><b>{t("WRG team rate: ฿850 per bed per night, breakfast included.", "ราคาสำหรับทีม WRG: ฿850 ต่อเตียงต่อคืน รวมอาหารเช้า")}</b> {t("Teams book the whole hostel, so no outside guests stay during team dates.", "ทีมจองทั้งโฮสเทล จึงไม่มีแขกภายนอกเข้าพักในช่วงวันที่ของทีม")}</p>
 </div>
 </section>
 <section class="section" style="padding-top:48px">
